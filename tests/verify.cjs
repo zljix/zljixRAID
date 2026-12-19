@@ -1,9 +1,10 @@
 const vm=require('node:vm'); const fs=require('node:fs');const assert=require('node:assert/strict');
 const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');const js=html.match(/<script\b[^>]*>([\s\S]+?)<\/script>/)[1];
 let events={},memory={},nodes={main:{innerHTML:''},headerProgress:{innerHTML:''}};
-const node=(id)=>nodes[id]??(nodes[id]={value:'',textContent:'',reportValidity(){return false;}});
-const document={getElementById:node,querySelectorAll:()=>[],addEventListener:(k,fn)=>events[k]=fn,createElement:()=>({click(){this.clicked=true}})};
-const context=vm.createContext({document,window:{scrollTo(){},print(){}},localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>memory[k]=v},console,confirm:()=>true,Blob,URL,setTimeout,clearTimeout});
+const node=(id)=>nodes[id]??(nodes[id]={value:'',textContent:'',style:{},classList:{toggle(){}},addEventListener(){},setAttribute(){},reportValidity(){return false;}});
+nodes.headerProgress.classList={toggle(){}};
+const document={body:{dataset:{}},getElementById:node,querySelectorAll:()=>[],addEventListener:(k,fn)=>events[k]=fn,createElement:()=>({click(){this.clicked=true}})};
+const context=vm.createContext({document,window:{location:{hash:''},addEventListener(){},scrollTo(){},print(){}},requestAnimationFrame:fn=>fn(),localStorage:{getItem:k=>memory[k]||null,setItem:(k,v)=>memory[k]=v},console,confirm:()=>true,Blob,URL,setTimeout,clearTimeout});
 const run=code=>vm.runInContext(code,context);
 run(js);
 console.log('selfTest',JSON.stringify(run('testResult')));assert.equal(run('testResult.failures.length'),0);

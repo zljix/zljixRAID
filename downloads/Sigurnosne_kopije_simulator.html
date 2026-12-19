@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Samostalni offline simulator sigurnosnih kopija i povrata podataka za nastavu Operacijskih sustava."><title>Sigurnosne kopije — offline laboratorij</title><style>
+:root{color-scheme:light;--bg:#edf2f7;--panel:#fff;--ink:#172538;--muted:#52657b;--line:#d5dfe9;--blue:#1264bc;--blue-soft:#e5f1ff;--green:#107348;--green-soft:#e2f5eb;--red:#a12e38;--red-soft:#fbe9e9;--amber:#885300;--amber-soft:#fff1cf;--purple:#6644a3;--purple-soft:#efe7ff;--nav:#102943;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:9px 13px;font-weight:650;line-height:1.2}button:hover:not(:disabled){background:var(--blue-soft);border-color:#91bce9}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ee9e2a;outline-offset:2px}.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover:not(:disabled){background:#095094;color:white}.danger{color:var(--red);border-color:#efb5b8}.quiet{background:transparent}.selected{background:var(--blue-soft);border-color:var(--blue);color:#084e96;box-shadow:inset 0 0 0 1px var(--blue)}.success{background:var(--green-soft);color:var(--green);border-color:#9fd9b6}a{color:var(--blue)}h1,h2,h3,h4,p{margin:0 0 12px}h1{font-size:clamp(23px,3vw,34px);line-height:1.1;letter-spacing:-.03em}h2{font-size:23px;line-height:1.2;letter-spacing:-.02em}h3{font-size:19px;line-height:1.25}h4{font-size:16px}small,.small{font-size:13px;color:var(--muted)}.muted{color:var(--muted)}header{background:var(--nav);color:white;padding:22px max(16px,calc((100vw - 1380px)/2));border-bottom:4px solid #3ba5ed}.headerline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.subhead{color:#bbd2e7;font-size:14px;margin:6px 0 0}.progress-badge{display:flex;align-items:center;gap:10px;border:1px solid #4f6880;padding:9px 13px;border-radius:10px;color:#dcf0ff;background:#183c5b}.progress-badge strong{font-size:20px;white-space:nowrap}nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;box-shadow:0 3px 8px #162b4510}nav .navinner{max-width:1380px;margin:auto;padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap}nav button{border:0;background:transparent;padding:12px 15px}nav button.active{background:var(--blue-soft);color:#084e96}main{max-width:1380px;margin:auto;padding:20px 16px 48px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 2px 6px #19344a08;margin-bottom:16px;min-width:0}.panel:last-child{margin-bottom:0}.toolbar,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.toolbar{margin:12px 0}.split{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px;align-items:start}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.metric{border:1px solid var(--line);border-radius:10px;background:#f7fafc;padding:12px;min-width:0}.metric b{display:block;font-size:clamp(18px,2.1vw,25px);line-height:1.15;margin:5px 0}.metric span{display:block;font-size:12px;color:var(--muted)}.track{height:20px;background:#e5ebf2;display:flex;border-radius:7px;overflow:hidden;border:1px solid #cbd6e1}.track .use{background:#267acf}.track .redundancy{background:#b3a0d8}.key{display:inline-flex;align-items:center;gap:5px;font-size:13px;margin:8px 10px 0 0}.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #8a9db3}.data-color{background:var(--blue-soft)}.p-color{background:var(--amber-soft)}.q-color{background:var(--purple-soft)}.copy-color{background:var(--green-soft)}.fail-color{background:var(--red-soft)}.diskwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0}.diskgrid{display:grid;grid-template-columns:minmax(54px,.55fr) repeat(6,minmax(94px,1fr));gap:2px;min-width:650px;background:#d6e0e9;padding:2px}.diskhead{background:#edf4fa;padding:8px 4px;text-align:center;min-height:77px;display:flex;flex-direction:column;justify-content:center;gap:5px}.diskhead.failed{background:var(--red-soft)}.diskhead span{font-size:12px;font-weight:700}.diskhead button{font-size:12px;padding:7px 3px}.stripe-label{background:#f4f7fa;border:0;border-radius:0;font-size:12px;padding:6px 3px;text-align:center;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}.stripe-label.active{background:#d1e6ff;color:#075294;box-shadow:inset 3px 0 0 var(--blue)}.cell{min-height:70px;text-align:center;padding:6px 4px;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:12px;cursor:pointer;background:var(--blue-soft)}.cell strong{font:700 19px/1.1 ui-monospace,Consolas,monospace}.cell .unit{font-size:11px;color:var(--muted)}.cell.P{background:var(--amber-soft)}.cell.Q{background:var(--purple-soft)}.cell.M{background:var(--green-soft)}.cell.failed{background:repeating-linear-gradient(135deg,#f9e1e2,#f9e1e2 7px,#fdf1f1 7px,#fdf1f1 14px);color:var(--red)}.cell.rebuilt{box-shadow:inset 0 0 0 2px var(--green)}.cell.active{border-bottom:3px solid var(--blue)}.cell:focus-visible{outline-offset:-3px}.callout{border-left:4px solid var(--blue);border-radius:7px;background:var(--blue-soft);padding:12px 14px;margin:12px 0;overflow-wrap:anywhere}.callout.good{border-color:var(--green);background:var(--green-soft)}.callout.bad{border-color:var(--red);background:var(--red-soft)}.callout.warn{border-color:#bb7800;background:var(--amber-soft)}.callout p:last-child{margin-bottom:0}.tag{display:inline-block;font-size:12px;font-weight:750;border-radius:5px;padding:3px 7px;background:#e9eef4;color:#40546a}.tag.good{background:var(--green-soft);color:var(--green)}.tag.bad{background:var(--red-soft);color:var(--red)}.tag.warn{background:var(--amber-soft);color:var(--amber)}.formula{font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f2f6fa;border:1px solid var(--line);border-radius:8px;padding:11px;overflow-wrap:anywhere;margin:8px 0;white-space:pre-wrap}.steps{padding-left:22px;margin-top:8px}.steps li{margin:8px 0}.label{display:block;font-weight:650;font-size:13px;margin-bottom:4px}.fields{display:flex;flex-wrap:wrap;gap:8px}.bytefield{width:90px}input[type=number],input[type=text],select{border:1px solid #aebed0;padding:8px;border-radius:7px;min-height:40px;max-width:100%;background:#fff;color:var(--ink)}input[type=number]{width:100%}.wide{width:100%}.inputnum{width:130px}.log{max-height:160px;overflow:auto;padding-left:20px;margin:7px 0;color:var(--muted);font-size:13px}.missionlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.missioncard{display:block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:140px}.missioncard:hover:not(:disabled){border-color:var(--blue)}.missioncard b{display:block;font-size:18px;margin:8px 0}.missioncard span{display:block;font-size:13px;line-height:1.4;color:var(--muted)}.stagebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 18px}.stagebar button{font-size:13px;text-align:left;padding:10px;display:flex;flex-direction:column;gap:4px}.stagebar b{font-size:12px}.question{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}.question fieldset{margin:0;padding:0;border:0;min-width:0}.question legend{font-weight:750;margin:0 0 10px;padding:0}.option{display:flex;align-items:start;gap:10px;margin:5px 0;border:1px solid var(--line);padding:10px;border-radius:8px;cursor:pointer;font-size:15px}.option:has(input:checked){background:var(--blue-soft);border-color:var(--blue)}.option:has(input:disabled){cursor:default}.option input{margin-top:5px;flex:none;accent-color:var(--blue)}.feedback{margin:10px 0 0}.sequence{display:grid;gap:6px;margin:8px 0}.sequence button{text-align:left;white-space:normal;line-height:1.4}.sequence-output{border:1px dashed #8299b1;border-radius:9px;padding:10px;min-height:48px}.experiment{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}.experiment table{margin-top:10px}.resulttable{border-collapse:collapse;width:100%;font-size:14px}.resulttable th,.resulttable td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.resulttable th{background:#f1f5f9}.scrolltable{overflow-x:auto}.files{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:12px 0}.filedisk{border:1px solid #a3d0b6;border-radius:9px;background:var(--green-soft);padding:10px 6px;text-align:center}.filedisk strong{display:block;font-size:20px}.snapshot{border:2px dashed #8369aa;background:var(--purple-soft);border-radius:12px;padding:16px;margin:16px 0}.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.timeline div{border-top:4px solid var(--blue);background:#f1f6fc;padding:9px;border-radius:6px}.hide{display:none!important}.spacer{flex:1}.footer{margin-top:24px;color:var(--muted);font-size:13px}.right{margin-left:auto}.nowrap{white-space:nowrap}.check{color:var(--green);font-weight:750}.pill{border-radius:20px;padding:5px 9px;border:1px solid var(--line);font-size:12px;background:#fff}.progressline{height:8px;background:#dce7f1;border-radius:8px;overflow:hidden;margin-top:8px}.progressline i{display:block;background:var(--blue);height:100%}.answer-row{display:flex;gap:5px;flex-wrap:wrap}.answer-row button{font-size:13px}.stagehead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}.mission-title{font-size:25px}.compact{margin-bottom:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inlineform{display:flex;align-items:end;gap:8px;flex-wrap:wrap}.notice{font-size:14px;margin-top:8px}.badge-score{font-size:14px;color:var(--green);font-weight:750}.help{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.diskgrid .stripe-label{font-weight:700}.diskgrid .stripe-label small{font-size:10px}.valueformat{display:flex;gap:4px;flex-wrap:wrap}.valueformat button{font-size:12px;padding:7px}.diskgrid .unit{overflow-wrap:anywhere}.cell strong.bin{font-size:14px}.reportnotes{font-size:13px;color:var(--muted)}@media(max-width:980px){.split{grid-template-columns:1fr}.missionlist{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){main{padding:12px 8px 40px}.panel{padding:12px}.metrics{grid-template-columns:1fr 1fr}.columns,.two{grid-template-columns:1fr}.missionlist{grid-template-columns:1fr}.stagebar{grid-template-columns:1fr 1fr}.files{grid-template-columns:repeat(3,minmax(0,1fr))}.timeline{grid-template-columns:1fr}nav .navinner{padding:5px}nav button{font-size:13px;padding:10px 9px}header{padding:17px 12px}.diskgrid{min-width:630px}}@media print{nav,button,header .progress-badge{display:none!important}body{background:white}main{max-width:none;padding:0}.panel{box-shadow:none;break-inside:avoid}.split{display:block}.diskwrap{overflow:visible}.diskgrid{min-width:0}.footer{display:none}}
+
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:center;background:linear-gradient(120deg,#102943,#164c72);color:#fff;border:0;padding:27px}.hero p{color:#d7e8f4}.hero .eyebrow{letter-spacing:.1em;font-size:12px;text-transform:uppercase;color:#9bd8f1}.hero h2{font-size:clamp(25px,3vw,36px)}.hero .primary{background:#fff;color:#103653}.hero-steps{display:grid;gap:8px}.hero-steps div{padding:10px 12px;border:1px solid #ffffff35;border-radius:8px;background:#ffffff0b}.hero-steps b{margin-right:8px;color:#99e4ed}.daystrip{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:12px 0}.daystrip button{padding:12px 6px;font-size:13px}.daystrip small{display:block}.backupcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.backupcard{border:2px solid var(--line);border-radius:11px;padding:12px;min-width:0;background:#f8fafc}.backupcard.chosen{border-color:var(--blue);background:var(--blue-soft)}.backupcard.lost{border-style:dashed;background:var(--red-soft);border-color:#d9949c}.backupcard h3{display:flex;justify-content:space-between;align-items:center}.backupcard .mini{min-height:45px;font-size:13px;color:var(--muted)}.backupcard label{display:flex;align-items:center;gap:8px;font-weight:650;margin-bottom:8px}.backupcard input{width:18px;height:18px;accent-color:var(--blue)}.backupcard button{font-size:12px;padding:7px 9px}.filelist{display:grid;gap:7px}.fileitem{background:#f4f8fc;border:1px solid var(--line);border-radius:8px;padding:9px 11px}.fileitem summary{cursor:pointer;overflow-wrap:anywhere}.fileitem summary strong{font-size:14px}.fileitem p{font-size:13px;margin:8px 0 0}.fileitem.removed{background:var(--red-soft);border-color:#ebc0c5}.fileitem .tag{float:right;margin-left:6px}.ledger{margin:8px 0;padding-left:22px;font-size:14px}.ledger li{margin:6px 0}.bars{display:grid;gap:11px;margin:15px 0}.barrow{display:grid;grid-template-columns:125px 1fr 85px;gap:8px;align-items:center;font-size:13px}.bar{height:20px;background:#e5edf5;border-radius:4px;overflow:hidden}.bar i{display:block;background:var(--blue);height:100%}.progress-badge small{color:#d0e7f7}.zonegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.zone{border:2px solid var(--line);padding:16px;border-radius:12px;background:#f6fafc}.zone.ok{border-color:#89c9a7;background:var(--green-soft)}.zone.bad{border-color:#d9949c;background:var(--red-soft)}.bigicon{font-size:30px;font-weight:800}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.formgrid input,.formgrid select{width:100%}.timebar{height:33px;display:flex;margin:14px 0;border-radius:6px;overflow:hidden;border:1px solid var(--line)}.timebar span{display:flex;align-items:center;justify-content:center;min-width:1px;font-size:12px}.timebar .safe{background:#c9e6d7;color:#15462c}.timebar .gap{background:#f7d8ac;color:#653c0a}.flowline{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}.flowline span{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#e5f1ff;font-size:14px}.live{min-height:1em}.summaryline{margin:12px 0;font-size:14px}.scrolltable th{white-space:nowrap}nav button.active{box-shadow:inset 0 -3px 0 var(--blue)}.storewarn{padding:10px 16px;background:#fff1cf;color:#654000;font-size:14px}.onboarding{max-width:640px;margin:auto}.stateli{color:var(--muted);font-size:13px}.footer details{margin:12px 0}.footer summary{cursor:pointer}.footer a{overflow-wrap:anywhere}.daystrip .selected small{color:#084e96}.question legend{line-height:1.4}.review{border-top:1px solid var(--line);padding:12px 0}.statusdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:6px}.statusdot.bad{background:var(--red)}.reportonly{display:none}.table-note{font-size:13px;color:var(--muted);margin:7px 0}.resultbox{border:2px solid #88c7a6}.screen-reader{position:absolute;left:-10000px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-steps{grid-template-columns:repeat(3,1fr)}.backupcards,.zonegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.hero{padding:20px}.hero-steps,.backupcards,.zonegrid,.formgrid{grid-template-columns:1fr}.daystrip{grid-template-columns:repeat(3,1fr)}.barrow{grid-template-columns:95px 1fr 65px}.progress-badge{width:100%;justify-content:space-between}.option{font-size:14px}}
+@media print{header{background:#fff;color:#000;padding:0 0 12px;border-bottom:1px solid #333}.subhead{color:#333}.storewarn,.noprint,input[type=file]{display:none!important}.reportonly{display:block}.panel,.question{break-inside:avoid}.scrolltable{overflow:visible}.resulttable{font-size:11px}.metrics{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body><header><div class="headerline"><div><h1>Sigurnosne kopije</h1><p class="subhead">Operacijski sustavi · od izgubljene datoteke do provjerenog povrata</p></div><div class="progress-badge" id="headerProgress" aria-live="polite"></div></div></header>
+<div id="storageWarning" class="storewarn hide" role="status"></div>
+<nav aria-label="Glavna navigacija"><div class="navinner"><button data-nav="missions">Uči i istraži</button><button data-nav="lab">Kopije i povrat</button><button data-nav="risk">Gdje čuvati kopije?</button><button data-nav="plan">Raspored i oporavak</button><button data-nav="final">Završni izazov</button><button data-nav="report">Moj rad</button></div></nav>
+<main id="main"></main><noscript><p>Omogući JavaScript za rad simulatora. Internet i instalacija nisu potrebni.</p></noscript>
+<script>
+/* Educational file-level backup model. No real files, network or cryptography. */
+const BackupModel = (() => {
+  "use strict";
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+  function freeze(value) {
+    if (value && typeof value === "object" && !Object.isFrozen(value)) {
+      Object.freeze(value); Object.values(value).forEach(freeze);
+    }
+    return value;
+  }
+  const days = freeze([
+    {day:0,label:"Nedjelja",hour:0,event:"Početno stanje: pet datoteka i prva puna kopija."},
+    {day:1,label:"Ponedjeljak",hour:24,event:"Projekt dobiva v2 (24 MB); nastaje nova datoteka Rezultati (8 MB)."},
+    {day:2,label:"Utorak",hour:48,event:"Bilješke dobivaju v2 (6 MB); Privremeno se briše."},
+    {day:3,label:"Srijeda",hour:72,event:"Projekt dobiva v3 (28 MB), a Fotografija v2 (55 MB)."},
+    {day:4,label:"Četvrtak",hour:96,event:"Rezultati se brišu; Privremeno se ponovno stvara s novim sadržajem (v2, 3 MB)."},
+    {day:5,label:"Petak",hour:120,event:"Projekt dobiva v4 (32 MB); Raspored dobiva v2 (3 MB)."}
+  ]);
+  const file=(name,rev,size,text)=>({name,rev,size,text});
+  const first={
+    projekt:file("Projekt.docx",1,20,"Projekt v1: ideja i početni plan."),
+    biljeske:file("Biljeske.txt",1,4,"Bilješke v1: osnovni pojmovi."),
+    raspored:file("Raspored.xlsx",1,2,"Raspored v1: prezentacija u ponedjeljak."),
+    fotografija:file("Fotografija.png",1,50,"Fotografija v1: izvorni prikaz školskog projekta."),
+    privremeno:file("Privremeno.txt",1,5,"Privremeno v1: stara skica koju ćemo obrisati.")
+  };
+  const states=[clone(first)];
+  function next(change){const s=clone(states[states.length-1]);change(s);states.push(s);}
+  next(s=>{
+    s.projekt=file("Projekt.docx",2,24,"Projekt v2: dopunjeni ciljevi i podjela poslova.");
+    s.rezultati=file("Rezultati.csv",1,8,"Rezultati v1: mjerenja 12, 14 i 13.");
+  });
+  next(s=>{s.biljeske=file("Biljeske.txt",2,6,"Bilješke v2: osnovni pojmovi i objašnjeni primjeri.");delete s.privremeno;});
+  next(s=>{
+    s.projekt=file("Projekt.docx",3,28,"Projekt v3: dovršena analiza i zaključak.");
+    s.fotografija=file("Fotografija.png",2,55,"Fotografija v2: novi prikaz s oznakama dijelova.");
+  });
+  next(s=>{delete s.rezultati;s.privremeno=file("Privremeno.txt",2,3,"Privremeno v2: nova skica, različita od obrisane nedjeljne.");});
+  next(s=>{
+    s.projekt=file("Projekt.docx",4,32,"Projekt v4: konačni tekst za predaju u petak.");
+    s.raspored=file("Raspored.xlsx",2,3,"Raspored v2: prezentacija je premještena na utorak.");
+  });
+  const snapshots=freeze(states);
+  const note="Nastavni model kopira cijele nove ili izmijenjene datoteke. MB su zadane nastavne veličine, ne stvarna veličina prikazanog teksta. Nema kompresije, deduplikacije ni mjerenja brzine. Zapisi o brisanju čuvaju se, ali je njihov prostor zanemaren. Kopije su napravljene nakon navedenih dnevnih promjena.";
+  const equalFile=(a,b)=>!!a&&!!b&&a.name===b.name&&a.rev===b.rev&&a.size===b.size&&a.text===b.text;
+  const sizeOf=state=>Object.values(state).reduce((s,f)=>s+f.size,0);
+  function delta(before,after){
+    const put=Object.create(null),del=[];
+    Object.keys(after).forEach(k=>{if(!own(before,k)||!equalFile(before[k],after[k]))put[k]=clone(after[k]);});
+    Object.keys(before).forEach(k=>{if(!own(after,k))del.push(k);});
+    return {put,del};
+  }
+  function buildSets(strategy,lastDay=5){
+    if(!["full","inc","diff"].includes(strategy))throw Error("Nepoznata vrsta kopije.");
+    if(!Number.isInteger(lastDay)||lastDay<0||lastDay>=snapshots.length)throw Error("Dan mora biti od 0 do 5.");
+    return snapshots.slice(0,lastDay+1).map((state,day)=>{
+      const type=day===0?"full":strategy;
+      const id=(type==="full"?"F":type==="inc"?"I":"D")+day;
+      const baseId=type==="full"?id:"F0";
+      const parentId=type==="full"?null:type==="diff"?"F0":day===1?"F0":"I"+(day-1);
+      const ops=type==="full"?{put:clone(state),del:[]}:delta(snapshots[type==="inc"?day-1:0],state);
+      return {id,type,day,label:days[day].label,baseId,parentId,ops,size:sizeOf(ops.put)};
+    });
+  }
+  function catalog(sets){
+    if(!Array.isArray(sets)||!sets.length)throw Error("Katalog kopija je prazan.");
+    const map=new Map();
+    for(const s of sets){
+      if(!s||typeof s.id!=="string"||!s.id||map.has(s.id))throw Error("Katalog ima nevaljanu ili ponovljenu oznaku kopije.");
+      if(!["full","inc","diff"].includes(s.type)||!Number.isInteger(s.day)||s.day<0)throw Error("Katalog ima nevaljanu vrstu ili dan kopije.");
+      map.set(s.id,s);
+    }
+    return map;
+  }
+  function neededIds(sets,targetDay){
+    if(!Number.isInteger(targetDay)||targetDay<0)throw Error("Nevaljan ciljni dan.");
+    const map=catalog(sets),targets=sets.filter(s=>s.day===targetDay);
+    if(targets.length!==1)throw Error(targets.length?"Ciljni dan ima više različitih kopija; odaberi jedan katalog.":"Za ciljni dan nema kopije u ovom katalogu.");
+    const seen=new Set(),chain=[];
+    function walk(s){
+      if(seen.has(s.id))throw Error("Katalog ima kružnu ovisnost kopija.");
+      seen.add(s.id);
+      if(s.type!=="full"){
+        const key=s.type==="diff"?s.baseId:s.parentId,p=map.get(key);
+        if(!p)throw Error("U katalogu nedostaje potrebna prethodna kopija "+key+".");
+        if(p.day>=s.day)throw Error("Prethodna kopija mora biti starija od odabrane kopije.");
+        if(s.type==="diff"&&p.type!=="full")throw Error("Diferencijalna kopija mora upućivati na punu kopiju.");
+        if(s.type==="inc"&&p.type!=="full"&&p.type!=="inc")throw Error("Inkrementalni niz ima neodgovarajuću prethodnu kopiju.");
+        walk(p);
+        if(s.baseId!==chain[0])throw Error("Kopije ne pripadaju istoj početnoj punoj kopiji.");
+      }
+      chain.push(s.id);
+    }
+    walk(targets[0]);
+    return chain;
+  }
+  function validOps(s){
+    if(!s.ops||!s.ops.put||typeof s.ops.put!=="object"||Array.isArray(s.ops.put)||!Array.isArray(s.ops.del))throw Error("Kopija "+s.id+" nema ispravan zapis sadržaja.");
+    if(s.type==="full"&&s.ops.del.length)throw Error("Puna kopija ne smije sadržavati zapis brisanja.");
+    if(s.ops.del.some(k=>typeof k!=="string"||own(s.ops.put,k)))throw Error("Kopija "+s.id+" ima proturječne zapise o brisanju.");
+    for(const f of Object.values(s.ops.put)){
+      if(!f||typeof f.name!=="string"||typeof f.text!=="string"||!Number.isInteger(f.rev)||f.rev<1||!Number.isFinite(f.size)||f.size<0)throw Error("Kopija "+s.id+" ima nevaljan sadržaj datoteke.");
+    }
+  }
+  function restore(sets,selectedIds,targetDay,unavailableIds=[]){
+    const result={ok:false,state:null,needed:[],applied:[],trace:[],error:"",size:0};
+    try{
+      const map=catalog(sets);result.needed=neededIds(sets,targetDay);
+      if(!Array.isArray(selectedIds)||selectedIds.some(id=>typeof id!=="string"))throw Error("Odaberi oznake potrebnih kopija.");
+      if(!Array.isArray(unavailableIds))throw Error("Popis nedostupnih kopija nije valjan.");
+      const selected=new Set(selectedIds),unavailable=new Set(unavailableIds);
+      if(selected.size!==selectedIds.length)throw Error("Ista kopija odabrana je više puta.");
+      const unknown=selectedIds.filter(id=>!map.has(id));
+      if(unknown.length)throw Error("Nepoznata kopija: "+unknown.join(", ")+".");
+      const missing=result.needed.filter(id=>!selected.has(id));
+      const extra=selectedIds.filter(id=>!result.needed.includes(id));
+      const broken=result.needed.filter(id=>unavailable.has(id));
+      if(broken.length)throw Error("Potreban sadržaj nije dostupan: "+broken.join(", ")+". Potpun povrat ovog stanja nije moguć iz dostupnih kopija.");
+      if(missing.length||extra.length)throw Error([missing.length?"Nedostaju odabrane kopije: "+missing.join(", ")+".":"",extra.length?"Za najmanji skup povrata ukloni višak: "+extra.join(", ")+".":""].filter(Boolean).join(" "));
+      let state=Object.create(null),size=0;
+      for(const id of result.needed){
+        const s=map.get(id);validOps(s);
+        if(s.type==="full")state=Object.create(null);
+        const puts=Object.entries(s.ops.put);
+        for(const [key,f] of puts)state[key]=clone(f);
+        for(const key of s.ops.del)delete state[key];
+        size+=sizeOf(s.ops.put);
+        result.applied.push(id);
+        result.trace.push(id+": "+(s.type==="full"?"početno potpuno stanje":"primjena promjena")+"; zapisano "+puts.length+" datoteka, primijenjeno "+s.ops.del.length+" zapisa o brisanju. Stanje sada: "+Object.keys(state).length+" datoteka, "+sizeOf(state)+" MB.");
+      }
+      result.ok=true;result.state=clone(state);result.size=size;
+      result.trace.push("Sadržaj je sastavljen samo iz odabranih kopija, u redoslijedu "+result.applied.join(" → ")+". Otvori vraćene datoteke i provjeri inačice.");
+      return result;
+    }catch(error){
+      result.state=null;result.applied=[];result.trace=[];result.size=0;
+      result.error=error.message;result.trace.push(error.message);
+      return result;
+    }
+  }
+  function compareStates(a,b){
+    if(!a||!b)return {equal:false,rows:[]};
+    const keys=[...new Set([...Object.keys(a),...Object.keys(b)])].sort();
+    const rows=keys.map(id=>({id,name:(b[id]||a[id]).name,expected:a[id]?clone(a[id]):null,actual:b[id]?clone(b[id]):null,equal:own(a,id)&&own(b,id)&&equalFile(a[id],b[id])}));
+    return {equal:rows.every(r=>r.equal),rows};
+  }
+  function incident(location,event,offline=false){
+    if(!["same","usb","offsite"].includes(location)||!["delete","disk","malware","fire"].includes(event))throw Error("Nepoznat incident ili mjesto pohrane.");
+    // A copy on the active source disk cannot be detached independently.
+    const isolated=location!=="same"&&!!offline;
+    let backupAvailable=true,reason="";
+    if(event==="delete")reason="Brisanje izvorne datoteke ne mijenja ranije verzionirane kopije. Možeš vratiti stanje koje je bilo spremljeno.";
+    if(event==="disk"){
+      backupAvailable=location!=="same";
+      reason=backupAvailable?"Izvorni disk je otkazao. Kopija na drugom uređaju ostaje dostupna.":"Izvor i kopija bili su na istom fizičkom disku; kvar je zahvatio oba.";
+    }
+    if(event==="malware"){
+      backupAvailable=isolated;
+      reason=backupAvailable?"U ovom scenariju napad mijenja sve dostupne zapise. Odspojena ili pristupom izolirana kopija ostaje sačuvana.":"U ovom scenariju napad mijenja i sve dostupne kopije. Sama druga lokacija ne štiti kopiju kojoj napadač može pristupiti.";
+    }
+    if(event==="fire"){
+      backupAvailable=location==="offsite";
+      reason=backupAvailable?"Požar zahvaća lokalno računalo i lokalne uređaje. Kopija na drugoj lokaciji ostaje sačuvana.":"Požar zahvaća računalo i lokalne uređaje; odspajanje USB uređaja ne štiti ga od požara na istoj lokaciji.";
+    }
+    return {sourceAvailable:false,backupAvailable,reason,isolated};
+  }
+  return freeze({days,snapshots,note,buildSets,neededIds,restore,compareStates,incident,sizeOf});
+})();
+if(typeof module!=="undefined"&&module.exports)module.exports=BackupModel;
+
+</script>
+<script>
+// Nastavni sadržaj za samostalni offline simulator.
+const LESSONS = [
+  {
+    "id": "m1",
+    "name": "Kopija čuva prethodno stanje",
+    "goal": "Razlikovati aktivne podatke, spremljenu verziju, RAID i sigurnosnu kopiju.",
+    "intro": "Zamisli školski projekt koji danas dopunjuješ, a sutra greškom prepišeš. Aktivna datoteka tada sadrži pogrešan tekst. Ako si raniju verziju odvojeno sačuvao i ona se nije promijenila, možeš je vratiti. Ovaj simulator radi samo s izmišljenim datotekama; ne čita ni ne mijenja dokumente na tvojem računalu.",
+    "terms": "Izvor je skup datoteka koje koristimo. Verzija je sadržaj datoteke u određenom trenutku. Sigurnosna kopija (backup) pohranjuje stanje za kasniji povrat (restore). Zrcaljenje u RAID-u održava jednake aktualne podatke na više diskova. Sinkronizacija usklađuje promjene među mjestima; bez zasebne povijesti verzija može prenijeti i pogrešno brisanje.",
+    "miscon": "Više jednakih aktualnih primjeraka ne znači da je sačuvana jučerašnja verzija. RAID i obična sinkronizacija sami po sebi nisu povijest datoteke.",
+    "base": {
+      "text": "Projekt je prepisan pogrešnim tekstom. Svi diskovi RAID 1 polja rade. Što nam nedostaje za povrat prethodnog teksta?",
+      "options": [
+        "Još jedan disk s istim aktualnim sadržajem.",
+        "Sačuvana prethodna verzija iz vremena prije pogreške.",
+        "Novo slovo pogona za postojeći volumen.",
+        "Ponovno izračunat paritet aktualnih podataka."
+      ],
+      "answer": 1,
+      "why": "Ispravni diskovi čuvaju aktualni, ovdje pogrešan sadržaj. Za raniji tekst trebamo sačuvanu raniju verziju.",
+      "hint": "Razlikuj ispravnost uređaja od ispravnosti sadržaja."
+    },
+    "example": [
+      [
+        "Početak",
+        "Projekt postoji kao v1: „Prva verzija projekta”."
+      ],
+      [
+        "Odvojena kopija",
+        "Spremamo v1. Kopija ostaje takva dok je namjerno ne ažuriramo."
+      ],
+      [
+        "Izmjena pa brisanje",
+        "Izvor prepišemo u v2, a zatim ga obrišemo. Kopiju nismo mijenjali."
+      ],
+      [
+        "Povrat",
+        "Iz kopije vraćamo v1. Izmjene koje su postojale samo u v2 nisu spremljene u toj kopiji."
+      ]
+    ],
+    "order": [
+      "Stvori projekt s verzijom v1.",
+      "Spremi odvojenu kopiju verzije v1.",
+      "Prepiši izvor u v2, a zatim ga obriši.",
+      "Vrati v1 iz prethodno spremljene kopije."
+    ],
+    "compare": {
+      "text": "Bez kopije povrat nije uspio, a s odvojenom kopijom v1 jest. Zašto se nije vratila v2?",
+      "options": [
+        "Brisanje uvijek vraća najstariju verziju.",
+        "RAID dopušta povrat samo prve verzije.",
+        "Za v2 bi bila potrebna dva dodatna diska.",
+        "v2 je nastala nakon kopiranja i nije bila sadržaj spremljene kopije."
+      ],
+      "answer": 3,
+      "why": "Kopija čuva stanje iz trenutka kada je nastala. Kasnije izmjene nisu u njoj ako se ne napravi nova kopija.",
+      "hint": "Usporedi trenutak kopiranja s trenutkom nastanka v2."
+    },
+    "q1": {
+      "text": "Dvije mape sinkroniziraju se tako da se brisanje odmah prenosi. Povijest verzija je isključena. Je li druga mapa dovoljna zaštita od pogrešnog brisanja?",
+      "options": [
+        "Ne, brisanje se prenosi i nema sačuvane prethodne verzije.",
+        "Da, jer su nazivi mapa različiti.",
+        "Da, jer su oba primjerka uvijek jednaka.",
+        "Ne, jer sigurnosne kopije smiju sadržavati samo tekst."
+      ],
+      "answer": 0,
+      "why": "Sinkronizacija bez povijesti može ukloniti oba aktualna primjerka. Potrebna je odgovarajuće sačuvana verzija.",
+      "hint": "Prati što se nakon brisanja događa na drugom mjestu."
+    },
+    "q2": {
+      "text": "Kopiju projekta izradio si u 09:00. U 11:00 dodao si novu stranicu, a u 12:00 izgubio izvor. Što pouzdano očekuješ iz kopije u 09:00?",
+      "options": [
+        "Cijeli projekt sa stranicom iz 11:00.",
+        "Praznu datoteku s istim nazivom.",
+        "Projekt u stanju u kojem je bio pri kopiranju u 09:00.",
+        "Sve buduće verzije čim ponovno pokreneš računalo."
+      ],
+      "answer": 2,
+      "why": "Kopija u 09:00 ne sadrži rad koji još nije nastao. To je razlog za planiranje učestalosti kopiranja.",
+      "hint": "Kopija ne može zabilježiti buduću izmjenu."
+    },
+    "transfer": [
+      {
+        "text": "Novi slučaj: fotografija je trajno prepisana lošijom obradom. Zrcaljeni diskovi rade, a odvojena kopija od jučer je čitljiva. Koji postupak najbolje odgovara problemu?",
+        "options": [
+          "Zamijeniti jedan ispravan disk praznim.",
+          "Vratiti jučerašnju fotografiju iz kopije na drugo mjesto i provjeriti je.",
+          "Ponovno sinkronizirati lošiju fotografiju na sva mjesta.",
+          "Preimenovati lošiju fotografiju u stari naziv."
+        ],
+        "answer": 1,
+        "why": "Problem je izgubljena verzija sadržaja. Odvojena kopija omogućuje njezin povrat i provjeru bez dodatnog prepisivanja.",
+        "hint": "Traži izvor koji još sadrži fotografiju prije pogrešne obrade."
+      },
+      {
+        "text": "Zašto je odabrani postupak primjeren?",
+        "options": [
+          "Promjena naziva uvijek vraća sadržaj.",
+          "Kvar diska automatski poništava zadnju obradu.",
+          "RAID čuva sve ranije obrade svake fotografije.",
+          "Kopija sadrži raniji sadržaj, dok zrcala čuvaju aktualnu verziju."
+        ],
+        "answer": 3,
+        "why": "RAID osigurava određenu otpornost na fizičke kvarove, a spremljene verzije omogućuju povrat ranijeg sadržaja.",
+        "hint": "Dostupnost aktualnih podataka i povijest sadržaja imaju različitu svrhu."
+      }
+    ]
+  },
+  {
+    "id": "m2",
+    "name": "Puna, inkrementalna i diferencijalna",
+    "goal": "Objasniti što svaka vrsta kopije sprema i koji skup treba za povrat.",
+    "intro": "Kada se od jučer promijeni samo nekoliko datoteka, ne moraš svaki put kopirati sve. Možeš spremiti cijelo današnje stanje ili samo promjene u odnosu na točno određenu osnovu. Prije usporedbe uvijek treba znati prema kojoj se kopiji promjene računaju.",
+    "terms": "Puna kopija sprema cijeli odabrani skup. Inkrementalna sprema promjene od prethodne uspješne kopije u nizu. Diferencijalna sprema promjene od posljednje pune kopije. U našem modelu nedjelja je početna puna kopija; svaki sljedeći dan ima jednu uspješnu kopiju. Kopira se cijela izmijenjena datoteka, a ne samo promijenjena slova. Veličine su nastavne MB, bez kompresije, deduplikacije i veličine metapodataka.",
+    "miscon": "Inkrementalna i diferencijalna kopija nemaju istu osnovu. Diferencijalna nije samo „još manja inkrementalna”. Njezina veličina ovisi o promjenama; ne mora strogo rasti svakoga dana.",
+    "base": {
+      "text": "Puna kopija je od nedjelje. U srijedu radimo diferencijalnu kopiju. S kojim stanjem uspoređujemo srijedu?",
+      "options": [
+        "Isključivo s utorkom.",
+        "S praznim diskom.",
+        "S nedjeljnom punom kopijom.",
+        "S budućom petkovom kopijom."
+      ],
+      "answer": 2,
+      "why": "Osnova diferencijalne kopije ostaje posljednja puna kopija, u ovom primjeru nedjeljna.",
+      "hint": "Ime osnove važnije je od toga koji je dan jučer."
+    },
+    "example": [
+      [
+        "Nedjeljna osnova",
+        "Puna kopija sprema sve odabrane datoteke."
+      ],
+      [
+        "Ponedjeljak",
+        "Nakon izmjene projekta spremamo ponedjeljne promjene. U ovom trenutku inkrementalna i diferencijalna kopija imaju istu osnovu."
+      ],
+      [
+        "Utorak",
+        "Nakon nove promjene inkrementalna uspoređuje utorak s ponedjeljkom. Diferencijalna uspoređuje utorak s nedjeljom."
+      ],
+      [
+        "Povrat utorka",
+        "Za inkrementalni niz trebaju nedjelja, ponedjeljak i utorak. Za diferencijalni trebaju nedjelja i utorak. Današnja puna kopija bila bi dovoljna sama."
+      ]
+    ],
+    "order": [
+      "Spremi početno stanje kao punu kopiju.",
+      "Promijeni datoteke nakon početne pune kopije.",
+      "Usporedi novo stanje s osnovom odabrane vrste kopije.",
+      "Spremi utvrđene promjene i podatak o potrebnoj osnovi."
+    ],
+    "compare": {
+      "text": "Usporedio si tri strategije nad istim promjenama. Koji zaključak vrijedi za potpuni povrat odabranog dana u ovom modelu?",
+      "options": [
+        "Puna: kopija toga dana; inkrementalna: puna i sve do toga dana; diferencijalna: puna i diferencijalna toga dana.",
+        "Za sve tri strategije dovoljna je samo posljednja datoteka kopije.",
+        "Diferencijalna uvijek zahtijeva sve prethodne diferencijalne kopije.",
+        "Inkrementalna se vraća samo iz početne pune kopije."
+      ],
+      "answer": 0,
+      "why": "Uspoređujemo ovisnosti: puna je samostalna, inkrementalne čine niz, a diferencijalna se oslanja izravno na punu.",
+      "hint": "Prati strelice od svake kopije prema njezinoj osnovi."
+    },
+    "q1": {
+      "text": "Projekt od 8 MB promijenio se za jednu rečenicu. U ovom modelu kopiramo cijele izmijenjene datoteke. Koliki podatkovni sadržaj tog projekta ulazi u novu kopiju?",
+      "options": [
+        "Samo broj promijenjenih slova.",
+        "0 MB, jer naziv nije promijenjen.",
+        "Uvijek 1 MB.",
+        "8 MB ako je i nova datoteka veličine 8 MB."
+      ],
+      "answer": 3,
+      "why": "Ovo je model kopiranja cijelih datoteka. Ne simulira kopiranje promijenjenih blokova ni kompresiju.",
+      "hint": "Razlikuj promjenu unutar datoteke od jedinice koja se kopira."
+    },
+    "q2": {
+      "text": "Diferencijalna kopija sadrži projekt v3. Projekt je više puta mijenjan od pune kopije. Mora li ta diferencijalna kopija sadržavati i v1 i v2 kao zasebne datoteke?",
+      "options": [
+        "Da, inače nije diferencijalna.",
+        "Ne, za željeno stanje sprema aktualnu promjenu prema punoj osnovi; starije verzije ovise o ranije sačuvanim kopijama.",
+        "Da, uvijek po jedan primjerak za svaki pritisak na Spremi.",
+        "Ne, jer diferencijalna nikada ne sprema izmijenjene datoteke."
+      ],
+      "answer": 1,
+      "why": "Diferencijalna kopija nije popis svakog uređivanja. Za odabrani trenutak sprema razliku prema punoj osnovi.",
+      "hint": "Pitaj se vraćaš li jedno stanje ili cijelu povijest uređivanja."
+    },
+    "transfer": [
+      {
+        "text": "Novi slučaj: nedjeljna puna kopija je čitljiva, a treba vratiti četvrtak. Sve četvrtkove kopije uspješno su nastale. Koji minimalni skup vrijedi za diferencijalnu strategiju?",
+        "options": [
+          "Samo srijedina diferencijalna.",
+          "Sve diferencijalne od ponedjeljka do četvrtka, bez pune.",
+          "Nedjeljna puna i četvrtkova diferencijalna.",
+          "Nedjeljna puna i ponedjeljna diferencijalna."
+        ],
+        "answer": 2,
+        "why": "Četvrtkova diferencijalna opisuje stanje četvrtka u odnosu na nedjeljnu punu kopiju.",
+        "hint": "Odabrani dan mora biti četvrtak, a osnova posljednja puna kopija."
+      },
+      {
+        "text": "Zašto ranije diferencijalne kopije nisu potrebne za taj povrat?",
+        "options": [
+          "Četvrtkova diferencijalna izravno se oslanja na punu osnovu i sadrži promjene potrebne za četvrtak.",
+          "Svaka diferencijalna kopija sadrži sve datoteke čak i kad se nisu promijenile.",
+          "Ranije kopije automatski se brišu kad nastane nova.",
+          "Datoteke u diferencijalnoj strategiji ne mogu biti obrisane."
+        ],
+        "answer": 0,
+        "why": "Ovisnost je puna kopija → odabrana diferencijalna, a ne niz svih međudana.",
+        "hint": "Usporedi diferencijalnu osnovu s osnovom inkrementalne kopije."
+      }
+    ]
+  },
+  {
+    "id": "m3",
+    "name": "Potpun niz i točan povrat",
+    "goal": "Odabrati potrebne kopije i objasniti zašto se bilježe izmjene i brisanja.",
+    "intro": "Kopije možemo zamisliti kao upute za slaganje stanja. Puna daje početni sadržaj, a dodatne kopije govore što zamijeniti, dodati ili ukloniti. Ako preskočimo potrebnu uputu, rezultat možda izgleda uvjerljivo, ali nije dokazano jednak traženom stanju.",
+    "terms": "Lanac kopija je uređeni skup ovisnih kopija. Oznaka brisanja govori da datoteka u traženom stanju više ne postoji; nije sadržaj obrisane datoteke. Ciljni dan je stanje koje želimo vratiti. Potpun povrat zahtijeva dostupne potrebne kopije, ispravan redoslijed i provjeru sadržaja. Simulator vraća podatke iz odabranih kopija, a izvorno stanje koristi za usporedbu rezultata.",
+    "miscon": "Čitljiva posljednja inkrementalna kopija sama ne jamči potpuni povrat. Također, vraćanje svih ikad spremljenih datoteka bez oznaka brisanja ne daje nužno stanje odabranog dana.",
+    "base": {
+      "text": "Inkrementalni niz ima punu kopiju, zatim ponedjeljak, utorak i srijedu. Utorak nedostaje. Možemo li proglasiti potpuno stanje srijede uspješno vraćenim iz preostalih članova?",
+      "options": [
+        "Da, posljednja kopija uvijek je dovoljna.",
+        "Da, ako ručno dodamo prazne datoteke.",
+        "Da, jer su nedjelja i srijeda udaljene samo tri dana.",
+        "Ne, nedostaje potreban član niza za potvrđen potpuni povrat."
+      ],
+      "answer": 3,
+      "why": "Srijedina inkrementalna sadrži samo promjene nakon utorka. Ne zamjenjuje sadržaj utorkove kopije.",
+      "hint": "Prati ovisnost srijede o prethodnom stanju."
+    },
+    "example": [
+      [
+        "Početno stanje",
+        "Puna kopija sadrži datoteke projekt i bilješke."
+      ],
+      [
+        "Nove upute",
+        "Ponedjeljna kopija mijenja projekt. Utorak bilježi brisanje bilješki."
+      ],
+      [
+        "Sastavljanje",
+        "Najprije vratimo punu kopiju, zatim ponedjeljnu izmjenu, pa utorkovu oznaku brisanja."
+      ],
+      [
+        "Provjera",
+        "Utorkovo stanje sadrži izmijenjeni projekt, a bilješke više ne postoje. Samo isti nazivi postojećih datoteka ne dokazuju isti sadržaj."
+      ]
+    ],
+    "order": [
+      "Odredi ciljni dan i pronađi njegovu punu osnovu.",
+      "Provjeri dostupnost svih kopija potrebnih za taj dan.",
+      "Primijeni kopije redom u zasebno odredište za povrat.",
+      "Usporedi vraćeni sadržaj i prisutnost datoteka s očekivanim stanjem."
+    ],
+    "compare": {
+      "text": "Za odabrani kasniji dan nedostaje utorkova inkrementalna, ali dostupne su puna i posljednja diferencijalna kopija. Zašto se ishodi dviju strategija razlikuju?",
+      "options": [
+        "Diferencijalna kopija automatski popravlja oštećene diskove.",
+        "Inkrementalni niz ovisi o utorku; posljednja diferencijalna oslanja se izravno na punu kopiju.",
+        "Inkrementalne kopije ne mogu sadržavati tekstualne datoteke.",
+        "Nedostatak utorka jednako onemogućuje svaki povrat, bez obzira na strategiju."
+      ],
+      "answer": 1,
+      "why": "Za kasnije stanje u inkrementalnom nizu potreban je utorak. Odabrana diferencijalna ne ovisi o prethodnim diferencijalnim kopijama.",
+      "hint": "Razlikuj prethodnu kopiju od posljednje pune kopije."
+    },
+    "q1": {
+      "text": "Datoteka je bila u punoj kopiji, ali je obrisana prije ciljnog dana. Što treba učiniti povrat koji rekonstruira točno stanje ciljnog dana?",
+      "options": [
+        "Vratiti je jer je jednom postojala.",
+        "Preimenovati je u „obrisano”.",
+        "Primijeniti oznaku brisanja, tako da je u vraćenom stanju nema.",
+        "Dodati praznu datoteku istog naziva."
+      ],
+      "answer": 2,
+      "why": "Točno stanje uključuje i odsutnost obrisanih datoteka. Za povrat same obrisane datoteke odabrali bismo raniju verziju ili raniji dan.",
+      "hint": "Razlikuj povrat cijelog stanja od traženja ranije obrisane datoteke."
+    },
+    "q2": {
+      "text": "Vraćena datoteka ima očekivani naziv i veličinu. Je li to samo po sebi dovoljan dokaz da sadrži očekivani tekst?",
+      "options": [
+        "Ne, potrebno je provjeriti i sadržaj; različit tekst može imati istu veličinu.",
+        "Da, sadržaj je određen nazivom.",
+        "Da, sve datoteke jednake veličine su identične.",
+        "Ne, ali sadržaj se ne može provjeriti ni na koji način."
+      ],
+      "answer": 0,
+      "why": "Naziv i veličina korisne su provjere, ali nisu dokaz jednakosti sadržaja. U ovom modelu možemo usporediti i tekst i verziju.",
+      "hint": "Dvije različite riječi mogu imati jednak broj slova."
+    },
+    "transfer": [
+      {
+        "text": "Novi slučaj: puna kopija sadrži plan v1; ponedjeljna inkrementalna plan v2; utorkova briše plan. Želiš potpuno utorkovo stanje. Kakav je točan rezultat?",
+        "options": [
+          "Plan v1 mora ostati.",
+          "Plan v2 mora ostati.",
+          "Treba ostaviti oba plana.",
+          "Plan ne postoji u vraćenom utorkovu stanju."
+        ],
+        "answer": 3,
+        "why": "Najprije nastaje v1, zatim v2, a oznaka brisanja na kraju uklanja plan iz utorkova stanja.",
+        "hint": "Primijeni događaje njihovim vremenskim redoslijedom."
+      },
+      {
+        "text": "Zašto rezultat bez plana ne znači da je povrat pogriješio?",
+        "options": [
+          "Povrat uvijek briše sve dokumente.",
+          "Cilj je utorak, a plan je tada već bio obrisan; za plan v2 treba odabrati ranije stanje.",
+          "Utorkove kopije ne podržavaju dokumente.",
+          "Puna kopija nakon jednog dana prestaje vrijediti."
+        ],
+        "answer": 1,
+        "why": "Uspješnost procjenjujemo prema odabranom cilju. Potpuno stanje utorka i dohvat ranije verzije dva su različita zahtjeva.",
+        "hint": "Provjeri što smo izričito zatražili vratiti."
+      }
+    ]
+  },
+  {
+    "id": "m4",
+    "name": "Gdje kopija mora preživjeti?",
+    "goal": "Povezati mjesto i dostupnost kopije s kvarom diska, zlonamjernom izmjenom i gubitkom lokacije.",
+    "intro": "Kopija može biti potpuno ispravna, a ipak nestati zajedno s izvorom. Dvije mape na istom disku dijele kvar tog diska. Dva uređaja u istoj sobi mogu stradati u istom požaru. Zato uz broj primjeraka provjeravamo koji ih događaj može istodobno pogoditi.",
+    "terms": "Pravilo 3–2–1: tri primjerka ukupno, uključujući izvor; pohrana na dvije vrste medija; najmanje jedan primjerak izvan glavne lokacije. Izvan lokacije (offsite) govori gdje je kopija. Izvan mrežnog pristupa (offline) znači da trenutačno nije dostupna sustavu za pisanje. To nisu sinonimi. Ransomware je zlonamjerni program koji može učiniti dostupne podatke neuporabljivima. Ovdje samo simuliramo njegov učinak na zadane dostupne kopije.",
+    "miscon": "Drugi volumen istog diska nije zaštita od njegova fizičkog kvara. Odspojeni disk u istoj sobi može preživjeti zlonamjernu izmjenu računala, ali ne i požar koji uništi cijelu sobu. Udaljena kopija dostupna napadaču nije automatski zaštićena.",
+    "base": {
+      "text": "Izvor je na C:, a jedina kopija na D:. Oba su volumena na istom fizičkom disku. Što se događa kad taj disk potpuno otkaže?",
+      "options": [
+        "D: ostaje siguran jer ima drugo slovo.",
+        "Kopija se automatski premješta u RAM.",
+        "Izvor i kopija postaju nedostupni zajedno.",
+        "Puna kopija ne može biti pogođena fizičkim kvarom."
+      ],
+      "answer": 2,
+      "why": "Slovo volumena ne stvara neovisan fizički uređaj. Oba volumena dijele kvar istog diska.",
+      "hint": "Promatraj fizički uređaj ispod slova pogona."
+    },
+    "example": [
+      [
+        "Jedna zajednička opasnost",
+        "Izvor i kopija na istom disku mogu nestati jednim kvarom."
+      ],
+      [
+        "Zaseban uređaj",
+        "Kopija na zasebnom USB disku odvaja rizik kvara izvornog diska."
+      ],
+      [
+        "Odvojeni pristup i lokacija",
+        "Dodatnu provjerenu kopiju odspojimo i pohranimo izvan glavne lokacije. Time odvajamo pristup i lokacijski rizik."
+      ],
+      [
+        "Provjera nakon incidenta",
+        "Ovisno o događaju provjerimo koja kopija stvarno postoji, je li čitljiva i koliko je stara. Ni dobra lokacija ne zamjenjuje test povrata."
+      ]
+    ],
+    "order": [
+      "Prepoznaj događaje koji mogu istodobno pogoditi izvor i kopiju.",
+      "Spremi kopiju na neovisan uređaj i provjeri njezin sadržaj.",
+      "Izdvojenu provjerenu kopiju odspoji i pohrani na drugoj lokaciji.",
+      "Nakon incidenta utvrdi koja je kopija preživjela i iz nje provjeri povrat."
+    ],
+    "compare": {
+      "text": "Kvar izvornog diska i požar cijele sobe dali su različite rezultate. Koja je najvažnija razlika?",
+      "options": [
+        "Svaki zaseban USB disk zaštićen je od svih događaja.",
+        "Dodatna mapa uvijek ima istu zaštitu kao druga lokacija.",
+        "Požar utječe samo na izvorne datoteke, ne na kopije.",
+        "Zaseban uređaj odvaja kvar izvornog diska, a druga lokacija odvaja i gubitak cijele sobe."
+      ],
+      "answer": 3,
+      "why": "Potrebno je razdvojiti domene kvara: disk, pristup i lokaciju. Kopija u istoj sobi može stradati zajedno s računalom.",
+      "hint": "Pitaj se što je zajedničko svim uređajima koje incident pogađa."
+    },
+    "q1": {
+      "text": "Imaš izvor na računalu i dvije zasebno pohranjene sigurnosne kopije. Koliko je to primjeraka prema pravilu 3–2–1?",
+      "options": [
+        "Dva, jer se izvor ne broji.",
+        "Tri, jer se izvor također broji.",
+        "Četiri, jer se naziv pravila pribraja.",
+        "Jedan, jer je sadržaj sličan."
+      ],
+      "answer": 1,
+      "why": "Prva brojka uključuje produkcijski izvor i dvije sigurnosne kopije. Ostale uvjete pravila provjeravamo zasebno.",
+      "hint": "Broj primjeraka nije isto što i broj sigurnosnih kopija."
+    },
+    "q2": {
+      "text": "Kopija je na udaljenom poslužitelju, ali račun zaraženog računala ima pravo brisati je. Koji zaključak je opravdan?",
+      "options": [
+        "Izvan lokacije ne jamči zaštitu od zlonamjernog brisanja dostupnim računom.",
+        "Udaljenost automatski onemogućuje svaki napad.",
+        "Udaljena kopija nužno je offline.",
+        "Zasebna lokacija nema nikakvu korist ni kod požara."
+      ],
+      "answer": 0,
+      "why": "Druga lokacija pomaže protiv lokacijskog događaja, ali pristup za pisanje stvara zaseban rizik.",
+      "hint": "Razlikuj mjesto pohrane od prava pristupa."
+    },
+    "transfer": [
+      {
+        "text": "Novi slučaj: školska soba i svi uređaji u njoj izgubljeni su u požaru. Koji primjerak može poslužiti za povrat prema zadanim uvjetima?",
+        "options": [
+          "Kopija na drugom volumenu računala u sobi.",
+          "Odspojeni USB disk u ladici iste sobe.",
+          "Provjerena kopija pohranjena u drugoj, nepogođenoj zgradi.",
+          "Zrcalni disk u istom računalu."
+        ],
+        "answer": 2,
+        "why": "Svi primjerci u pogođenoj sobi dijele lokacijski gubitak. Kopija u nepogođenoj zgradi odvojena je od tog događaja.",
+        "hint": "U scenariju je izgubljena cijela soba, a ne samo jedan uređaj."
+      },
+      {
+        "text": "Što još treba provjeriti prije proglašavanja oporavka uspješnim?",
+        "options": [
+          "Samo boju kućišta udaljenog uređaja.",
+          "Samo broj mapa na izvornom računalu prije požara.",
+          "Samo činjenicu da se uređaj nalazi daleko.",
+          "Čitljivost, potrebne kopije, starost podataka i stvarni rezultat povrata."
+        ],
+        "answer": 3,
+        "why": "Preživjeti incident nije isto što i dokazati uporabljiv povrat. Kopija može biti prestara ili nepotpuna.",
+        "hint": "Lokacija je jedan uvjet; povrat mora potvrditi sadržaj."
+      }
+    ]
+  },
+  {
+    "id": "m5",
+    "name": "Koliko rada i vremena smijemo izgubiti?",
+    "goal": "Razlikovati ciljeve RPO i RTO od opaženog gubitka najnovijeg rada i trajanja oporavka.",
+    "intro": "Prije izrade rasporeda treba odrediti koliko najnovijeg rada smije nedostajati i koliko dugo korisnici mogu čekati povrat u rad. To su dva različita zahtjeva. Često kopiranje može smanjiti gubitak rada, ali dugo traženje medija ili spor povrat i dalje mogu produžiti prekid.",
+    "terms": "RPO je cilj najvećeg prihvatljivog gubitka najnovijeg rada izražen vremenom. RTO je cilj najduljeg prihvatljivog trajanja prekida do obnove tražene usluge. Cilj nije mjerenje. U pokusu računamo dob vraćenog stanja pri kvaru i uspoređujemo je s RPO-om. Stvarno trajanje oporavka uključuje potrebne pripreme, povrat i provjere, a ne samo kopiranje bajtova. Pokus pretpostavlja uspješne kopije u točno navedenim trenutcima.",
+    "miscon": "RPO od 6 sati ne znači da kopiranje traje 6 sati. RTO od 2 sata ne znači da svaka kopija mora nastajati svaka 2 sata. Učestalost kopiranja sama ne jamči da su oba cilja ostvarena.",
+    "base": {
+      "text": "Škola prihvaća gubitak najviše 6 sati najnovijeg rada i prekid najviše 2 sata. Koje je ispravno povezivanje?",
+      "options": [
+        "RPO = 6 sati; RTO = 2 sata.",
+        "RPO = 2 sata; RTO = 6 sati.",
+        "Oba broja su kapacitet diska.",
+        "RPO i RTO moraju uvijek biti jednaki."
+      ],
+      "answer": 0,
+      "why": "RPO opisuje prihvatljivi gubitak najnovijeg rada, a RTO prihvatljivo trajanje prekida.",
+      "hint": "Najprije razdvoji starost vraćenih podataka od čekanja da sustav proradi."
+    },
+    "example": [
+      [
+        "Zahtjev",
+        "RPO je 6 sati: prihvaćamo da nedostaje najviše 6 sati najnovijeg rada."
+      ],
+      [
+        "Raspored",
+        "Kopije uspješno nastaju u 00:00, 06:00, 12:00 i 18:00."
+      ],
+      [
+        "Kvar",
+        "Računalo otkazuje u 23:00. Posljednje dostupno stanje je od 18:00."
+      ],
+      [
+        "Usporedba s ciljem",
+        "Razlika je 5 sati, pa ovaj opaženi slučaj zadovoljava RPO od 6 sati. Za RTO zasebno mjerimo koliko traje oporavak."
+      ]
+    ],
+    "order": [
+      "Odredi najveći prihvatljivi gubitak rada kao cilj RPO.",
+      "Izvedi kopije prema odabranom rasporedu.",
+      "Pri kvaru utvrdi vrijeme posljednjeg dostupnog stanja.",
+      "Izračunaj njegovu starost pri kvaru i usporedi je s ciljem RPO."
+    ],
+    "compare": {
+      "text": "Kvar je u 23:00. Dnevna kopija zadnja je nastala u 00:00, a kopiranje svakih 6 sati zadnje u 18:00. Što pokus pokazuje?",
+      "options": [
+        "Oba stanja stara su 6 sati.",
+        "Dnevna kopija uvijek daje brži oporavak.",
+        "Starost stanja je 23 sata odnosno 5 sati; drugi raspored u ovom slučaju čuva noviji rad.",
+        "RTO iznosi 23 sata odnosno 5 sati."
+      ],
+      "answer": 2,
+      "why": "Računamo vremensku razliku kvar − posljednje stanje. To nije izmjereno trajanje oporavka.",
+      "hint": "Oduzmi vremena kopija od 23:00, a RTO ostavi za zasebno mjerenje."
+    },
+    "q1": {
+      "text": "Cilj RTO je 2 sata. Priprema, povrat i provjera zajedno trajali su 3 sata. Kako opisati rezultat?",
+      "options": [
+        "RTO je postao 3 sata i cilj je automatski ispunjen.",
+        "Opaženi oporavak trajao je 3 sata i premašio zadani RTO od 2 sata.",
+        "RPO je nužno 3 sata.",
+        "Cilj je ispunjen ako je sama kopija bila velika."
+      ],
+      "answer": 1,
+      "why": "Zadani cilj ostaje 2 sata. Mjerenje od 3 sata pokazuje da cilj nije ostvaren u ovom testu.",
+      "hint": "Ne mijenjaj cilj samo zato što je mjereni rezultat veći."
+    },
+    "q2": {
+      "text": "Kopije su planirane svakih 6 sati, ali je posljednje uspješno kopiranje bilo prije 14 sati. Što treba koristiti pri procjeni mogućeg gubitka najnovijeg rada?",
+      "options": [
+        "Uvijek 6 sati jer tako piše u rasporedu.",
+        "Nulu jer je raspored uključen.",
+        "Vrijeme trajanja programa za kopiranje.",
+        "Vrijeme posljednjeg stvarno dostupnog uspješnog stanja, ovdje starog 14 sati."
+      ],
+      "answer": 3,
+      "why": "Planirana kopija koja nije uspjela ne daje novu točku povrata. Treba pratiti uspješnost i dostupnost kopija.",
+      "hint": "Raspored je namjera; za povrat treba stvarna kopija."
+    },
+    "transfer": [
+      {
+        "text": "Novi slučaj: RPO je 4 sata. Kvar je u 15:00, posljednje provjereno stanje u 12:00. Zadovoljava li taj slučaj cilj gubitka najnovijeg rada?",
+        "options": [
+          "Da, razlika je 3 sata i ne prelazi RPO od 4 sata.",
+          "Ne, jer RPO mora biti točno jednak razlici.",
+          "Da, jer RTO nikada nije važan.",
+          "Ne može se izračunati bez veličine diska."
+        ],
+        "answer": 0,
+        "why": "Od 12:00 do 15:00 prošla su 3 sata. To je unutar zadanog RPO-a, uz pretpostavku da je stanje stvarno obnovljivo.",
+        "hint": "RPO je gornja prihvatljiva granica, a ne vrijednost koju moraš točno dosegnuti."
+      },
+      {
+        "text": "Možemo li samo iz tih podataka zaključiti da je ostvaren i RTO?",
+        "options": [
+          "Da, RTO uvijek ima istu vrijednost kao starost kopije.",
+          "Da, jer je kopija od podneva.",
+          "Ne, potrebno je znati cilj RTO i stvarno trajanje oporavka.",
+          "Ne, jer RTO vrijedi samo za RAID 6."
+        ],
+        "answer": 2,
+        "why": "Znamo starost stanja, ali ne i koliko je trebalo za povrat u rad. To su odvojene mjere.",
+        "hint": "Novija kopija ne govori koliko dugo traje njezin povrat."
+      }
+    ]
+  },
+  {
+    "id": "m6",
+    "name": "Vrati, provjeri, tek onda nastavi",
+    "goal": "Odabrati primjeren način oporavka i provjeriti vraćeni sadržaj prije zamjene izvora.",
+    "intro": "Izgubljen dokument i Windows koji se ne pokreće nisu isti problem. Prije odabira alata treba utvrditi što nedostaje. Učenikov dokument vraćamo iz odgovarajuće kopije ili povijesti verzija. Oporavak sistemskih postavki i pokretanje okruženja za popravak imaju druge uloge.",
+    "terms": "Povrat datoteka vraća sadržaj iz odabrane kopije. Točka vraćanja sustava (System Restore) služi vraćanju određenih sistemskih postavki i promjena, primjerice nakon problematičnog upravljačkog programa; nije sigurnosna kopija osobnih datoteka. Medij za oporavak pomaže pokrenuti alate za oporavak; sam po sebi nije kopija učenikovih dokumenata. Povrat u zasebnu mapu omogućuje provjeru prije prepisivanja postojećeg rada.",
+    "miscon": "Poruka „kopiranje završeno” nije dokaz da se potrebna verzija može vratiti. Točka vraćanja sustava i medij za pokretanje oporavka nisu zamjena za sigurnosne kopije osobnih datoteka.",
+    "base": {
+      "text": "Dokument je prepisan, ali Windows se normalno pokreće. Sačuvana je ranija verzija u sigurnosnoj kopiji. Koji je prvi smisleni izbor?",
+      "options": [
+        "Ponovna instalacija cijelog operacijskog sustava.",
+        "Povrat tražene verzije dokumenta u zasebnu mapu i provjera sadržaja.",
+        "Formatiranje izvornog diska prije provjere kopije.",
+        "Točka vraćanja sustava kao zajamčen povrat dokumenta."
+      ],
+      "answer": 1,
+      "why": "Potrebno je vratiti sadržaj dokumenta. Zasebna mapa čuva postojeći rad dok provjeravamo ispravnost odabrane verzije.",
+      "hint": "Odaberi postupak koji rješava stvarno izgubljeni sadržaj uz najmanje nepotrebnih promjena."
+    },
+    "example": [
+      [
+        "Prepoznaj problem",
+        "Projekt je prepisan pogrešnim tekstom. Sustav se normalno pokreće."
+      ],
+      [
+        "Odaberi kopiju",
+        "Pronađi provjerenu verziju projekta iz vremena prije pogreške. Sačuvaj izvornu kopiju."
+      ],
+      [
+        "Vrati odvojeno",
+        "Vrati projekt u zasebnu mapu. Ne prepisuj odmah jedini postojeći primjerak."
+      ],
+      [
+        "Provjeri i odluči",
+        "Otvori dokument, provjeri sadržaj i verziju. Tek zatim odluči treba li njime zamijeniti postojeći rad."
+      ]
+    ],
+    "order": [
+      "Utvrdi koji podatak ili funkcija nedostaje.",
+      "Odaberi odgovarajuću dostupnu kopiju i sačuvaj je.",
+      "Vrati traženi sadržaj u zasebno odredište.",
+      "Provjeri sadržaj prije zamjene postojećeg rada."
+    ],
+    "compare": {
+      "text": "Verzionirana sigurnosna kopija vratila je stari tekst dokumenta, a točka vraćanja sustava nije. Koji zaključak odgovara pokusu?",
+      "options": [
+        "Točka vraćanja uvijek je neispravna.",
+        "Sigurnosna kopija uvijek popravlja svaki uzrok nepokretanja sustava.",
+        "Oba postupka imaju potpuno istu svrhu.",
+        "Za osobni dokument treba sačuvana verzija sadržaja; točka vraćanja ima drugu, sistemsku svrhu."
+      ],
+      "answer": 3,
+      "why": "Alat biramo prema vrsti problema. System Restore nije opća kopija osobnih datoteka.",
+      "hint": "Razdvoji sadržaj dokumenta od konfiguracije operacijskog sustava."
+    },
+    "q1": {
+      "text": "Zašto probni povrat radimo u zasebnu mapu?",
+      "options": [
+        "Da provjerimo odabranu verziju bez neposrednog prepisivanja postojećeg rada.",
+        "Jer se u izvornoj mapi ne mogu otvoriti tekstualne datoteke.",
+        "Da svaka kopija automatski postane novija.",
+        "Jer zasebna mapa na istom disku štiti od kvara cijelog diska."
+      ],
+      "answer": 0,
+      "why": "Zasebno odredište smanjuje rizik dodatnog prepisivanja tijekom provjere. Samo po sebi ne odvaja rizik fizičkog diska.",
+      "hint": "Sigurnost postupka povrata nije isto što i otpornost mjesta pohrane."
+    },
+    "q2": {
+      "text": "Imaš USB medij koji pokreće okruženje za oporavak, ali na njemu nema kopije tvojeg projekta. Što je točno?",
+      "options": [
+        "Medij sigurno sadrži sve ranije dokumente.",
+        "Pokretanje oporavka automatski stvara izgubljenu verziju.",
+        "Medij može pomoći pri pokretanju alata, ali projekt treba vratiti iz dostupne kopije koja ga sadrži.",
+        "Svi USB uređaji imaju povijest verzija računala."
+      ],
+      "answer": 2,
+      "why": "Mogućnost pokretanja alata i pohranjen korisnički sadržaj dvije su različite stvari.",
+      "hint": "Provjeri postoji li traženi sadržaj, a ne samo alat za rad s njim."
+    },
+    "transfer": [
+      {
+        "text": "Novi slučaj: nakon problematičnog upravljačkog programa Windows radi nestabilno. Dokumenti su očuvani, a odgovarajuća točka vraćanja dostupna. Što ima smisla razmotriti?",
+        "options": [
+          "Brisanje svih osobnih dokumenata.",
+          "Povrat stare verzije jednog školskog projekta kao rješenje drivera.",
+          "Kopiranje prazne mape preko svih podataka.",
+          "Oporavak sistemske konfiguracije odgovarajućim postupkom, uz zasebno očuvanje osobnih podataka."
+        ],
+        "answer": 3,
+        "why": "Simptom je nastao nakon sistemske promjene. Odgovarajući sistemski oporavak može biti primjeren, a osobni podaci ostaju zaseban predmet zaštite.",
+        "hint": "Poveži uzrok problema s razinom na kojoj alat djeluje."
+      },
+      {
+        "text": "Zašto i tada treba zasebno brinuti o kopiji osobnih dokumenata?",
+        "options": [
+          "Jer se osobni dokumenti nikada ne mogu kopirati.",
+          "Jer sistemski oporavak nije zamjena za sačuvane i provjerene verzije osobnih datoteka.",
+          "Jer svaki upravljački program sadrži sve dokumente.",
+          "Jer točka vraćanja nužno dodaje neograničen prostor disku."
+        ],
+        "answer": 1,
+        "why": "Različiti mehanizmi štite različite vrste podataka i problema. Kopija dokumenata i sistemski oporavak mogu se nadopunjavati.",
+        "hint": "Jedan alat ne rješava sve vrste gubitka podataka."
+      }
+    ]
+  }
+];
+
+const FINAL_QUESTIONS = [
+  {
+    "text": "Arhiva fotografija je na RAID 5 polju. Korisnik trajno obriše mapu, a svi diskovi rade. Koji podatak najviše pomaže pri planiranju povrata?",
+    "options": [
+      "Broj okretaja ventilatora.",
+      "Boja kućišta diskova.",
+      "Postoji li dostupna, provjerena verzija mape nastala prije brisanja.",
+      "Ima li polje još slobodnog prostora."
+    ],
+    "answer": 2,
+    "why": "Za logički obrisan sadržaj trebamo raniju sačuvanu verziju. Sam RAID ne predstavlja povijest datoteka.",
+    "hint": "Razmisli što je izgubljeno: disk ili raniji sadržaj."
+  },
+  {
+    "text": "Puna kopija nastala je u subotu, a zatim dnevne inkrementalne u nedjelju, ponedjeljak i utorak. Koji je minimalni skup za potpuno utorkovo stanje?",
+    "options": [
+      "Subotnja puna i sve tri navedene inkrementalne, redom.",
+      "Samo utorkova inkrementalna.",
+      "Subotnja puna i utorkova inkrementalna, bez međudana.",
+      "Samo ponedjeljna i utorkova inkrementalna."
+    ],
+    "answer": 0,
+    "why": "Svaka inkrementalna u ovom nizu opisuje promjene nakon prethodne kopije. Za potpun povrat treba cijeli niz od pune osnove.",
+    "hint": "Traži početnu osnovu i sve ovisne promjene."
+  },
+  {
+    "text": "Puna kopija nastala je prvog dana, a diferencijalne drugog, trećeg i četvrtog dana. Kopija trećeg dana izgubljena je. Puna i četvrta su čitljive. Možeš li potpuno vratiti četvrti dan?",
+    "options": [
+      "Ne, nedostaje bilo koja ranija kopija pa je sve izgubljeno.",
+      "Da, ali samo ako dodamo prazne datoteke.",
+      "Ne, diferencijalna kopija vrijedi samo jedan dan.",
+      "Da, puna osnova i diferencijalna četvrtog dana dovoljne su za to stanje."
+    ],
+    "answer": 3,
+    "why": "Odabrana diferencijalna oslanja se na punu osnovu, ne na prethodne diferencijalne.",
+    "hint": "Prati izravnu osnovu četvrte kopije."
+  },
+  {
+    "text": "Pri povratu utorka jedna mapa ponovno se pojavila, iako je bila obrisana u ponedjeljak. Program je primijenio samo dodavanja i izmjene. Što nedostaje njegovu postupku?",
+    "options": [
+      "Promjena sata računala.",
+      "Primjena zabilježenih brisanja u odgovarajućem redoslijedu.",
+      "Još jedan primjerak iste pune kopije.",
+      "Preimenovanje datoteka nasumce."
+    ],
+    "answer": 1,
+    "why": "Točno stanje uključuje i brisanja. Bez njih mogu se vratiti datoteke kojih na ciljni dan više nije bilo.",
+    "hint": "Povrat nije samo zbrajanje svih ikad viđenih datoteka."
+  },
+  {
+    "text": "Izvor i dvije kopije nalaze se na tri uređaja, ali sva tri su u istom kabinetu. Koji dio pravila 3–2–1 očito nije ispunjen?",
+    "options": [
+      "Najmanje jedan primjerak izvan glavne lokacije.",
+      "Ukupno tri primjerka.",
+      "Mogućnost zapisivanja datoteka.",
+      "Isti nazivi dokumenata u kopijama."
+    ],
+    "answer": 0,
+    "why": "Broj primjeraka može biti dovoljan, ali sva tri dijele gubitak lokacije. Vrste medija trebalo bi također zasebno provjeriti.",
+    "hint": "Broj uređaja i broj lokacija nisu ista stvar."
+  },
+  {
+    "text": "Jučerašnja kopija bila je provjerena i odspojena prije današnjeg napada na računalo. Današnja kopija bila je stalno dostupna zaraženom računu za pisanje. Koji je opravdan zaključak?",
+    "options": [
+      "Novija kopija automatski je sigurnija od svakog napada.",
+      "Odspojena kopija sadrži i sav današnji rad.",
+      "Provjerena odspojena kopija može sačuvati jučerašnje stanje, uz mogući gubitak današnjih promjena.",
+      "Napad nužno mijenja svaki odspojeni medij."
+    ],
+    "answer": 2,
+    "why": "Odvajanje pristupa može sačuvati kopiju, ali njezina starost ograničava koliko novog rada možemo vratiti.",
+    "hint": "Odvojeno procijeni dostupnost napadu i vrijeme nastanka kopije."
+  },
+  {
+    "text": "Cilj RPO je 8 sati. Kvar je u 20:00, a posljednje obnovljivo stanje od 10:00. Kako ocjenjuješ taj slučaj?",
+    "options": [
+      "Cilj je ispunjen jer je kopija nastala isti dan.",
+      "RTO je automatski 10 sati.",
+      "Cilj se automatski mijenja na 10 sati.",
+      "Starost je 10 sati i premašuje zadani RPO od 8 sati."
+    ],
+    "answer": 3,
+    "why": "Razlika 20:00 − 10:00 iznosi 10 sati. Zadani cilj od 8 sati nije ostvaren u ovom slučaju.",
+    "hint": "Usporedi opaženi razmak sa zadanom granicom."
+  },
+  {
+    "text": "Cilj RTO je 90 minuta. Pronalaženje kopije traje 20, povrat 50, a provjera i povrat usluge u rad 30 minuta. Je li cilj ostvaren?",
+    "options": [
+      "Da, jer samo kopiranje traje 50 minuta.",
+      "Ne, ukupno je potrebno 100 minuta, što prelazi 90.",
+      "Da, jer je kopija puna.",
+      "Ne može se računati jer minute nisu sati."
+    ],
+    "answer": 1,
+    "why": "Trajanje potrebnog oporavka obuhvaća sve navedene korake, ukupno 20 + 50 + 30 = 100 minuta.",
+    "hint": "Ne računaj samo prijenos podataka."
+  },
+  {
+    "text": "Datoteka je uspješno vraćena, ali učenik je otvorio i utvrdio da je to pogrešna verzija. Što treba zaključiti?",
+    "options": [
+      "Povrat tražene verzije još nije dokazan; treba odabrati odgovarajuću kopiju i ponovno provjeriti.",
+      "Uspjeh je dokazan jer naziv postoji.",
+      "Sve kopije treba odmah izbrisati.",
+      "Pogrešna verzija postaje ispravna promjenom nastavka datoteke."
+    ],
+    "answer": 0,
+    "why": "Uspjeh se procjenjuje prema zadanom sadržaju i vremenu, a ne samo prema tome je li datoteka nastala.",
+    "hint": "Usporedi rezultat s ciljem povrata."
+  },
+  {
+    "text": "Pripremljen je medij za pokretanje oporavka Windowsa. Učenik misli da više ne treba kopirati svoje projekte. Koje je najbolje objašnjenje?",
+    "options": [
+      "Medij za oporavak jamči sve prethodne verzije projekata.",
+      "Osobni projekti ne mogu se izgubiti ako Windows ima lozinku.",
+      "Alati za oporavak i kopije sadržaja projekata imaju različite uloge; projekte treba zasebno kopirati i provjeriti povrat.",
+      "Sigurnosna kopija potrebna je samo za fotografije."
+    ],
+    "answer": 2,
+    "why": "Mogućnost pokretanja alata ne znači da je osobni sadržaj pohranjen na tom mediju.",
+    "hint": "Pitaj se gdje se nalazi stvarna kopija traženog projekta."
+  }
+];
+
+</script>
+<script>
+'use strict';
+const B=BackupModel, main=document.getElementById('main');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>Number(n).toLocaleString('hr-HR',{maximumFractionDigits:2});
+const titles={full:'Puna',inc:'Inkrementalna',diff:'Diferencijalna'};
+const PTS={base:10,seq:20,compare:20,q1:10,q2:10,transfer:30};
+const stageNames=['Razumij','Pogledaj primjer','Isprobaj','Provjeri'], gates=['base','seq','compare'];
+const STORE='backup-laboratorij-2026-v1';
+const blank=()=>({schema:1,name:'',level:'standard',records:{},hints:{},experiments:{},exam:null,history:[]});
+let progress=blank(),storeOK=true,current='missions',missionId=null,stage=0,exStep=0,sequence=[],draft={},predictions={},feedback={},notice='';
+let lab={strategy:'inc',day:3,target:3,selected:[],lost:[],detail:'F0',detailOpen:false,result:null,verified:false};
+let risk={location:'usb',offline:false,event:'disk',result:null};
+let plan={interval:24,failure:23,rpo:6,rto:60,volume:1200,speed:20,setup:15,validation:10};
+function cleanProgress(p){
+ if(!p||p.schema!==1||typeof p.name!=='string'||p.name.length>100)throw Error('Nerozpoznatljiv format izvještaja.');
+ const clean=blank();clean.name=p.name.trim();clean.level=['guided','standard','advanced'].includes(p.level)?p.level:'standard';
+ for(const m of LESSONS)for(const k of Object.keys(PTS)){
+  const key=m.id+':'+k,r=p.records?.[key];
+  if(r&&typeof r==='object'){
+   const tries=Number.isInteger(r.tries)?Math.min(99999,Math.max(1,r.tries)):1;
+   clean.records[key]={correct:r.correct===true,tries,firstCorrect:r.firstCorrect===true,firstHelp:r.firstHelp===true,firstLevel:['guided','standard','advanced'].includes(r.firstLevel)?r.firstLevel:'standard',answer:Array.isArray(r.answer)?r.answer.slice(0,8):r.answer};
+  }
+  if(p.hints?.[key]===true)clean.hints[key]=true;
+ }
+ for(const m of LESSONS)for(let i=0;i<conditions(m.id).length;i++){
+  const key=m.id+':'+i,r=p.experiments?.[key];
+  if(r&&['yes','no'].includes(r.prediction))clean.experiments[key]=runExperiment(m.id,i,r.prediction);
+ }
+ // Points are derived from known, completed tasks; arbitrary imported totals are ignored.
+ for(const m of LESSONS)for(const k of Object.keys(PTS)){
+  const key=m.id+':'+k,r=clean.records[key];if(!r?.correct)continue;
+  if(!validAnswer(m,k,r.answer))r.correct=false;
+  if(k==='compare'&&!conditions(m.id).every((_,i)=>clean.experiments[m.id+':'+i]))r.correct=false;
+ }
+ if(Array.isArray(p.history))clean.history=p.history.slice(-30).filter(h=>Array.isArray(h.answers)&&h.answers.length===FINAL_QUESTIONS.length&&h.answers.every(x=>Number.isInteger(x)&&x>=0&&x<4)).map(h=>({answers:h.answers,score:examScore(h.answers),time:typeof h.time==='string'?h.time.slice(0,50):''}));
+ if(p.exam&&Array.isArray(p.exam.answers)&&p.exam.answers.length===FINAL_QUESTIONS.length&&p.exam.answers.every(x=>x===null||(Number.isInteger(x)&&x>=0&&x<4)))clean.exam={answers:p.exam.answers,submitted:p.exam.submitted===true&&p.exam.answers.every(x=>x!==null),time:typeof p.exam.time==='string'?p.exam.time.slice(0,50):''};
+ return clean;
+}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(progress));storeOK=true;}catch(e){storeOK=false;}header();}
+function has(id,k){return progress.records[id+':'+k]?.correct===true;}
+function missionScore(id){return Object.entries(PTS).reduce((s,[k,v])=>s+(has(id,k)?v:0),0);}
+function complete(id){return Object.keys(PTS).every(k=>has(id,k));}
+function xp(){return LESSONS.reduce((s,m)=>s+missionScore(m.id),0);}
+function examScore(answers){return FINAL_QUESTIONS.reduce((s,q,i)=>s+(answers[i]===q.answer?10:0),0);}
+function bestExam(){return progress.history.reduce((s,h)=>Math.max(s,examScore(h.answers)),0);}
+function header(){
+ document.getElementById('headerProgress').innerHTML='<div><small>'+esc(progress.name||'Tvog rada još nema')+'</small><br><strong>'+xp()+' / 600 XP</strong></div><div><small>Misije</small><br><strong>'+LESSONS.filter(m=>complete(m.id)).length+' / 6</strong></div>';
+ const w=document.getElementById('storageWarning');w.classList.toggle('hide',storeOK);w.textContent=storeOK?'':'Preglednik ne dopušta lokalno spremanje. Rad možeš nastaviti, ali prije zatvaranja izvezi JSON u odjeljku Moj rad.';
+}
+function panel(title,body,cls=''){return '<section class="panel '+cls+'">'+(title?'<h2>'+title+'</h2>':'')+body+'</section>';}
+function callout(text,cls=''){return '<div class="callout '+cls+'">'+text+'</div>';}
+function metric(label,value,sub=''){return '<div class="metric"><span>'+label+'</span><b>'+value+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</div>';}
+function fileHTML(state){if(!state)return '<p class="muted">Nema rekonstruiranog sadržaja.</p>';if(!Object.keys(state).length)return '<p>Prazna mapa.</p>';return '<div class="filelist">'+Object.values(state).map(f=>'<details class="fileitem"><summary><span class="tag">v'+esc(f.rev)+' · '+num(f.size)+' MB</span><strong>'+esc(f.name)+'</strong></summary><p>'+esc(f.text)+'</p></details>').join('')+'</div>';}
+function sumState(s){return Object.values(s).reduce((n,f)=>n+f.size,0);}
+function dayLabel(day){return B.days[day].label;}
+function labSets(){return B.buildSets(lab.strategy);}
+function restoreSummary(res){return res.ok?callout('<strong>Povrat sastavljen iz odabranih kopija.</strong><p>Primijenjeno: '+res.applied.map(esc).join(' → ')+'. Sadržaj je u zasebnoj mapi POVRAT; provjeri ga prije uporabe.</p>','good'):callout('<strong>Povrat nije potvrđen.</strong><p>'+esc(res.error)+'</p>','bad');}
+function resetLab(strategy=lab.strategy){lab={strategy,day:3,target:3,selected:[],lost:[],detail:'F0',detailOpen:false,result:null,verified:false};}
+function invalidate(){lab.result=null;lab.verified=false;}
+function labHTML(){
+ const sets=labSets(),focus=sets.find(s=>s.id===lab.detail)||sets[lab.day],needed=B.neededIds(sets,lab.target);
+ const source=B.snapshots[lab.day],base=lab.strategy==='inc'&&lab.day>0?B.snapshots[lab.day-1]:B.snapshots[0];
+ const daily=sets[lab.day],total=sets.reduce((n,s)=>n+s.size,0);
+ const desc={full:'Svaka kopija sadrži cijelu odabranu mapu tog dana.',inc:'Nedjeljom nastaje puna kopija. Zatim spremamo promjene od prethodne uspješne kopije.',diff:'Nedjeljom nastaje puna kopija. Zatim spremamo promjene u odnosu na tu punu kopiju.'};
+ let out=panel('Kopije i povrat', '<p>Istraži isti školski projekt kroz šest dana. Prvo pogledaj izvor i kopiju, zatim odaberi točku povrata i potrebne kopije.</p><div class="toolbar">'+Object.entries(titles).map(([v,t])=>'<button data-strategy="'+v+'" class="'+(v===lab.strategy?'selected':'')+'" aria-pressed="'+(v===lab.strategy)+'">'+t+'</button>').join('')+'</div>'+callout(desc[lab.strategy])+'<p class="small">Veličine su zadane nastavne vrijednosti u MB. Kopira se cijela izmijenjena datoteka, bez kompresije, deduplikacije i veličine metapodataka. Ovo su odvojene, već izrađene kopije; promjena strategije započinje novi pokus.</p>');
+ out+=panel('1. Što se mijenja tijekom tjedna?', '<div class="daystrip">'+B.days.map((d,i)=>'<button data-day="'+i+'" class="'+(lab.day===i?'selected':'')+'" aria-pressed="'+(lab.day===i)+'">'+esc(d.label)+'<small>'+num(sets[i].size)+' MB u kopiji</small></button>').join('')+'</div>'+callout('<strong>'+esc(dayLabel(lab.day))+'</strong><p>'+esc(B.days[lab.day].event)+'</p>')+'<div class="columns"><div><h3>Izvorna mapa tog dana</h3>'+fileHTML(source)+'</div><div><h3>Kopija '+esc(daily.id)+' · '+titles[daily.type]+'</h3><p class="small">'+(daily.type==='full'?'Cjelovit sadržaj.':lab.strategy==='inc'?'Usporedba s prethodnim danom.':'Usporedba s nedjeljnom punom kopijom.')+'</p>'+fileHTML(daily.ops.put)+(daily.ops.del.length?callout('<strong>Zapis o brisanju</strong><p>'+daily.ops.del.map(id=>esc(base[id]?.name||id)).join(', ')+'</p><p class="small">Pri povratu ovaj zapis uklanja datoteku iz vraćenog stanja. Starije kopije i dalje ostaju sačuvane.</p>','warn'):'')+'</div></div><div class="metrics">'+metric('Izvor tog dana',num(sumState(source))+' MB')+metric('Sadržaj kopije',num(daily.size)+' MB')+metric('Sve kopije tjedna',num(total)+' MB')+metric('Zapisi o brisanju',daily.ops.del.length,'Metapodaci nisu pribrojeni MB')+'</div>');
+ out+=panel('2. Odaberi kopije za povrat', '<div class="inlineform"><div><label class="label" for="targetDay">Želim stanje na kraju dana</label><select id="targetDay">'+B.days.map((d,i)=>'<option value="'+i+'" '+(lab.target===i?'selected':'')+'>'+esc(d.label)+'</option>').join('')+'</select></div><button id="showNeeded">Pokaži potrebni niz</button><button id="resetLab">Ponovi pokus</button></div><p class="small">Označi najmanji potpuni skup kopija za odabrani dan. Gumb „Onemogući” simulira izgubljenu ili nečitljivu kopiju. Višak kopija se odbija da bi izbor bio jednoznačan.</p><div class="backupcards">'+sets.map(s=>{const lost=lab.lost.includes(s.id);return '<article class="backupcard '+(lost?'lost':lab.selected.includes(s.id)?'chosen':'')+'"><h3>'+esc(s.id)+' <span class="tag">'+titles[s.type]+'</span></h3><label><input type="checkbox" data-select-set="'+s.id+'" '+(lab.selected.includes(s.id)?'checked':'')+' '+(lost?'disabled':'')+'>'+esc(dayLabel(s.day))+'</label><p class="mini">'+num(s.size)+' MB · datoteke: '+Object.keys(s.ops.put).length+(s.ops.del.length?' · brisanja: '+s.ops.del.length:'')+'<br>'+ (lost?'× Kopija nije dostupna':'✓ Kopija je čitljiva')+'</p><div class="toolbar"><button data-detail="'+s.id+'">Sadržaj</button><button data-lost="'+s.id+'" class="'+(lost?'':'danger')+'">'+(lost?'Ponovno omogući':'Onemogući')+'</button></div></article>';}).join('')+'</div><div id="neededHint" class="live" aria-live="polite"></div><div class="toolbar"><button id="restore" class="primary">Vrati odabrano stanje</button><span class="small">Odabrano: '+(lab.selected.join(' + ')||'ništa')+'</span></div><details class="help" '+(lab.detailOpen?'open':'')+'><summary>Sadržaj pregledane kopije: '+esc(focus.id)+'</summary>'+fileHTML(focus.ops.put)+(focus.ops.del.length?'<p>Zapisi o brisanju: '+focus.ops.del.map(esc).join(', ')+'</p>':'<p class="small">Nema zapisa o brisanju.</p>')+'</details>');
+ if(lab.result){out+=panel('3. Povrat i provjera sadržaja',restoreSummary(lab.result)+'<ol class="ledger">'+lab.result.trace.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'+(lab.result.ok?'<div class="columns"><div><h3>Mapa POVRAT · '+esc(dayLabel(lab.target))+'</h3>'+fileHTML(lab.result.state)+'</div><div><h3>Kontrolna provjera</h3><p>Postojanje naziva datoteke nije dovoljno. Usporedi popis, verzije, veličine i sadržaj s očekivanim stanjem odabranog dana.</p><button id="verifyRestore" class="primary">Provjeri vraćeni sadržaj</button>'+(lab.verified?callout('<strong>Provjera uspješna.</strong><p>Sve datoteke, njihove verzije, veličine i sadržaj odgovaraju odabranoj točki povrata. Uvažena su i brisanja.</p>','good'):'')+'<p class="small">Samo kontrola smije usporediti rezultat s nastavnim izvornikom. Sam povrat čita isključivo odabrane kopije.</p></div></div>':'') ,'resultbox');}
+ const comparisons=['full','inc','diff'].map(t=>{const ss=B.buildSets(t),ids=B.neededIds(ss,lab.target);return {t,total:ss.reduce((n,s)=>n+s.size,0),ids,read:ss.filter(s=>ids.includes(s.id)).reduce((n,s)=>n+s.size,0)};});
+ out+=panel('Usporedi iste podatke, različite strategije','<div class="scrolltable"><table class="resulttable"><thead><tr><th>Strategija</th><th>Sve kopije tjedna</th><th>Za povrat: '+esc(dayLabel(lab.target))+'</th><th>Čitanje pri povratu</th></tr></thead><tbody>'+comparisons.map(c=>'<tr><td>'+titles[c.t]+'</td><td>'+num(c.total)+' MB</td><td>'+c.ids.join(' + ')+'</td><td>'+num(c.read)+' MB</td></tr>').join('')+'</tbody></table></div><p class="table-note">Podaci za usporedbu pretpostavljaju sve kopije čitljive. MB nisu mjerenje brzine. Diferencijalna kopija često raste, ali brisanje ili smanjenje datoteka može smanjiti njezinu veličinu.</p>');
+ return out;
+}
+function riskHTML(){
+ const locations={same:'Druga mapa na istom fizičkom disku',usb:'Zaseban USB disk u istoj prostoriji',offsite:'Zaseban uređaj na drugoj lokaciji'};
+ const events={delete:'Slučajno brisanje izvora',disk:'Kvar izvornog fizičkog diska',malware:'Zlonamjerni program mijenja dostupne kopije',fire:'Požar u prostoriji s računalom'};
+ let out=panel('Gdje čuvati kopije?','<p>Odvojen uređaj, druga lokacija i nedostupnost napadaču rješavaju različite rizike. U pokusu postoji provjerena verzionirana kopija v1, a izvor je već v2.</p><div class="formgrid"><div><label class="label" for="riskLocation">Mjesto kopije</label><select id="riskLocation">'+Object.entries(locations).map(([v,t])=>'<option value="'+v+'" '+(risk.location===v?'selected':'')+'>'+t+'</option>').join('')+'</select></div><div><label class="label" for="riskOffline">Dostupnost kopije</label><select id="riskOffline" '+(risk.location==='same'?'disabled':'')+'><option value="no" '+(!risk.offline?'selected':'')+'>Dostupna za pisanje s računala</option><option value="yes" '+(risk.offline?'selected':'')+'>Odspojena / izvan mrežnog dosega</option></select></div><div><label class="label" for="riskEvent">Incident</label><select id="riskEvent">'+Object.entries(events).map(([v,t])=>'<option value="'+v+'" '+(risk.event===v?'selected':'')+'>'+t+'</option>').join('')+'</select></div></div><div class="toolbar"><button id="runRisk" class="primary">Izvedi incident</button><button id="clearRisk">Vrati početno stanje</button></div>');
+ const r=risk.result;
+ out+=panel('Što ostaje nakon incidenta?','<div class="zonegrid"><div class="zone '+(r?(r.sourceAvailable?'ok':'bad'):'')+'"><div class="bigicon">PC</div><h3>Izvorni dokument</h3><p>'+(r?(r.sourceAvailable?'✓ v2 je dostupna':'× Izvorna v2 nije dostupna'):'v2 · trenutačni rad')+'</p><small>Računalo u učionici</small></div><div class="zone '+(r?(r.backupAvailable?'ok':'bad'):'')+'"><div class="bigicon">KOPIJA</div><h3>Sačuvana verzija v1</h3><p>'+(r?(r.backupAvailable?'✓ Kopija ostaje dostupna za povrat':'× Kopija je izgubljena ili kompromitirana'):'Čitljiva, prethodno provjerena kopija')+'</p><small>'+locations[risk.location]+'</small></div><div class="zone"><div class="bigicon">POVRAT</div><h3>'+(r?(r.backupAvailable?'Moguća v1':'Nije moguć iz ove kopije'):'Čeka incident')+'</h3><p>'+(r?(r.backupAvailable?'Iz kopije vraćamo v1. Promjene nastale u v2 nisu u toj kopiji.':'Odabrana kopija ne pruža pouzdan povrat.'): 'Kopija ne sadrži izmjene nastale nakon njezine izrade.')+'</p></div></div>'+(r?callout(esc(r.reason),r.backupAvailable?'good':'bad'):'')+'<p class="small">Model pretpostavlja: brisanje se ne prenosi na verzionirani backup; zlonamjerni program može mijenjati sve kopije dostupne za pisanje; požar uništava sve uređaje u istoj prostoriji. Druga lokacija sama po sebi ne sprječava udaljeni napad.</p>');
+ out+=panel('Pravilo 3–2–1 i dodatna zaštita','<div class="timeline"><div><h3>3 primjerka</h3><p>Izvornik + dvije sigurnosne kopije.</p></div><div><h3>2 vrste medija</h3><p>Različite vrste pohrane smanjuju zajedničke rizike. Dvije mape jednog diska nisu dva neovisna medija.</p></div><div><h3>1 druga lokacija</h3><p>Barem jedna kopija izvan zgrade s izvornikom.</p></div></div>'+callout('<strong>Offline nije isto što i druga lokacija.</strong><p>Odspojena kopija u istoj sobi može preživjeti mrežni napad, ali stradati u požaru. Udaljena kopija dostupna za pisanje može stradati u napadu. Dodaj odspojenu ili odgovarajuće nepromjenjivu kopiju i redovito testiraj povrat.</p>')+'<p class="small">Ovaj pokus uspoređuje jednu kopiju radi jasnoće; sam po sebi ne predstavlja cijeli plan 3–2–1.</p>');return out;
+}
+function planValues(p=plan){const last=Math.floor(p.failure/p.interval)*p.interval,age=p.failure-last;const transfer=p.volume/p.speed/60,total=p.setup+transfer+p.validation;return {last,age,transfer,total,okRpo:age<=p.rpo,okRto:total<=p.rto,worstOK:p.interval<=p.rpo};}
+function planHTML(){const v=planValues();return panel('Raspored i oporavak','<p><strong>RPO</strong> je cilj: koliko vremena najnovijih podataka smijemo izgubiti. <strong>RTO</strong> je cilj: koliko dugo usluga smije biti nedostupna. Stvarni gubitak i trajanje uspoređuju se s tim ciljevima.</p><div class="formgrid"><div><label class="label" for="interval">Kopija svakih</label><select id="interval">'+[1,3,6,12,24].map(n=>'<option value="'+n+'" '+(plan.interval===n?'selected':'')+'>'+n+' h</option>').join('')+'</select></div>'+[['failure','Kvar u satu dana (0–23)',0,23,1],['rpo','Cilj RPO (h)',0,48,1],['rto','Cilj RTO (min)',1,1440,1],['volume','Podaci koje treba pročitati (MB)',1,1000000,1],['speed','Modelirana brzina (MB/s)',0.1,1000,0.1],['setup','Otkrivanje + priprema (min)',0,1440,1],['validation','Provjera + povrat usluge (min)',0,1440,1]].map(([id,label,min,max,step])=>'<div><label class="label" for="'+id+'">'+label+'</label><input id="'+id+'" type="number" min="'+min+'" max="'+max+'" step="'+step+'" value="'+plan[id]+'" required></div>').join('')+'</div><div class="toolbar"><button id="calculatePlan" class="primary">Izračunaj i usporedi ciljeve</button><button data-preset="24">Pokus A · 24 h</button><button data-preset="6">Pokus B · 6 h</button></div><p id="planError" class="live" role="status"></p>')+panel('Što bi se dogodilo u ovom slučaju?','<div class="timebar" aria-label="Posljednja kopija u '+v.last+' sati, kvar u '+plan.failure+' sati"><span class="safe" style="width:'+v.last/24*100+'%">'+(v.last>2?v.last+' h':'')+'</span><span class="gap" style="width:'+v.age/24*100+'%">'+(v.age>2?v.age+' h':'')+'</span></div><p class="small">0:00 · posljednja kopija '+String(v.last).padStart(2,'0')+':00 · kvar '+String(plan.failure).padStart(2,'0')+':00</p><div class="metrics">'+metric('Starost točke povrata',num(v.age)+' h','Cilj RPO ≤ '+plan.rpo+' h')+metric('Prijenos podataka',num(v.transfer)+' min')+metric('Ukupan prekid u modelu',num(v.total)+' min','Cilj RTO ≤ '+plan.rto+' min')+metric('Interval kopiranja',plan.interval+' h','Najveći razmak točaka povrata')+'</div>'+callout('<strong>'+(v.okRpo?'✓':'×')+' RPO u odabranom incidentu '+(v.okRpo?'je zadovoljen.':'nije zadovoljen.')+'</strong><p>Posljednja kopija stara je '+v.age+' h. Promjene nakon nje nisu obuhvaćene; to ne znači da je cijelo to vrijeme netko stvarno radio.</p>',v.okRpo?'good':'bad')+callout('<strong>'+(v.worstOK?'✓':'×')+' Procjena rasporeda za proizvoljan trenutak kvara</strong><p>'+(v.worstOK?'Interval je najviše jednak dopuštenom RPO-u.':'Odabrani interval veći je od RPO-a: povoljan pojedinačni primjer ne dokazuje da raspored uvijek zadovoljava cilj.')+'</p>',v.worstOK?'good':'warn')+callout('<strong>'+(v.okRto?'✓':'×')+' RTO u ovom modelu '+(v.okRto?'je zadovoljen.':'nije zadovoljen.')+'</strong><p>'+plan.setup+' min pripreme + '+num(v.transfer)+' min čitanja + '+plan.validation+' min provjere = '+num(v.total)+' min.</p>',v.okRto?'good':'bad')+'<p class="small">Pojednostavljenje: kopije uspijevaju i točka povrata nastaje trenutačno u 00:00 pa u zadanim razmacima. Kvar točno u tom satu događa se nakon dovršene kopije. Model brzine nije mjerenje računala. U stvarnom radu uključuju se i trajanje izrade kopije, neuspjeli poslovi, ovisnosti i čekanje opreme.</p>');}
+function conditions(id){return ({
+ m1:[{label:'A · Bez sigurnosne kopije',question:'Možeš li nakon prepisivanja i brisanja vratiti v1 iz ovog pokusa?'},{label:'B · Sa sačuvanom kopijom v1',question:'Možeš li nakon prepisivanja i brisanja vratiti v1 iz ovog pokusa?'}],
+ m2:[{label:'A · Pune kopije',question:'Jesu li za povrat petka dovoljne najviše dvije kopije?'},{label:'B · Inkrementalne kopije',question:'Jesu li za povrat petka dovoljne najviše dvije kopije?'},{label:'C · Diferencijalne kopije',question:'Jesu li za povrat petka dovoljne najviše dvije kopije?'}],
+ m3:[{label:'A · Cijeli inkrementalni niz',question:'Može li se potpuno vratiti petak?'},{label:'B · Nedostaje utorak I2',question:'Može li se potpuno vratiti petak iz preostalog inkrementalnog niza?'},{label:'C · Nedostaje utorak D2',question:'Može li se potpuno vratiti petak uz F0 i D5, iako D2 nedostaje?'}],
+ m4:[{label:'A · Isti disk; kvar diska',question:'Ostaje li kopija dostupna za povrat?'},{label:'B · Zaseban USB disk; kvar izvornog diska',question:'Ostaje li kopija dostupna za povrat?'},{label:'C · Odspojeni USB u istoj sobi; požar',question:'Ostaje li kopija dostupna za povrat?'},{label:'D · Odspojeni uređaj na drugoj lokaciji; požar',question:'Ostaje li kopija dostupna za povrat?'}],
+ m5:[{label:'A · Kopija svakih 24 h; kvar u 23:00',question:'Zadovoljava li ovaj slučaj cilj RPO od 6 sati?'},{label:'B · Kopija svakih 6 h; kvar u 23:00',question:'Zadovoljava li ovaj slučaj cilj RPO od 6 sati?'}],
+ m6:[{label:'A · Povrat spremljene verzije',question:'Može li se osobni dokument v4 vratiti na sačuvanu v1?'},{label:'B · Točka vraćanja sustava (System Restore)',question:'Vraća li ovaj postupak prepisani osobni dokument s v4 na v1?'}]
+ })[id]||[];}
+function runExperiment(id,n,prediction){
+ let possible=false,description='',trace=[],facts=[],state=null;
+ if(id==='m1'){
+  const sets=n===1?B.buildSets('full',0):[],res=B.restore(sets,n===1?['F0']:[],0);
+  possible=res.ok;state=res.state;trace=['Projekt v1 postoji u izvoru.',n===1?'Napravljena je odvojena puna kopija F0.':'Nije napravljena sigurnosna kopija.','Izvor je prepisan novom verzijom pa izbrisan.',...res.trace];
+  description=res.ok?'Vraćena je spremljena v1; kasnije izmjene nisu u kopiji.':'U ovom pokusu nema sačuvane kopije. Izvor se ne koristi kao skrivena rezerva.';
+ }
+ if(id==='m2'||id==='m3'){
+  const strategy=id==='m2'?['full','inc','diff'][n]:n===2?'diff':'inc',sets=B.buildSets(strategy),needed=B.neededIds(sets,5),lost=id==='m3'?(n===1?['I2']:n===2?['D2']:[]):[],res=B.restore(sets,needed,5,lost);
+  possible=id==='m2'?res.ok&&needed.length<=2:res.ok;state=res.state;trace=res.trace;
+  facts=[['Vrsta',titles[strategy]],['Sve kopije tjedna',num(sets.reduce((s,c)=>s+c.size,0))+' MB'],['Potreban niz',needed.join(' + ')],['Nedostupno',lost.join(', ')||'Ništa'],['Povrat',res.ok?'Uspješno sastavljen':'Nije moguć kao potpuno stanje']];
+  description=id==='m2'?'Potreban broj kopija za povrat petka: '+needed.length+'. Čita se '+res.size+' MB sadržaja odabranih kopija.':res.ok?'Odabrane čitljive kopije dovoljne su za potpuno stanje petka.':'I2 sadrži promjene potrebne za cijelo stanje. Čitljivi kasniji članovi ne nadomještaju automatski izgubljeni sadržaj.';
+ }
+ if(id==='m4'){
+  const cfg=[['same','disk',false],['usb','disk',false],['usb','fire',true],['offsite','fire',true]][n],res=B.incident(...cfg);
+  possible=res.backupAvailable;description=res.reason;facts=[['Izvor','Nedostupan'],['Kopija',possible?'Sačuvana':'Izgubljena'],['Moguća verzija',possible?'v1':'Nema pouzdanog povrata']];
+ }
+ if(id==='m5'){
+  const interval=n===0?24:6,v=planValues({...plan,interval,failure:23,rpo:6});possible=v.okRpo;description='Posljednja točka povrata je u '+v.last+':00, a kvar u 23:00. Starost je '+v.age+' h; cilj RPO je najviše 6 h.';facts=[['Interval',interval+' h'],['Starost točke povrata',v.age+' h'],['Cilj RPO','6 h'],['Cilj u ovom slučaju',possible?'Zadovoljen':'Nije zadovoljen']];
+ }
+ if(id==='m6'){
+  if(n===0){const res=B.restore(B.buildSets('full',0),['F0'],0);state=res.state;possible=res.ok;trace=res.trace;description='Iz kopije F0 u zasebnu mapu vraća se Projekt.docx v1. Možeš provjeriti spremljeni tekst.';}
+  else{possible=false;description='System Restore vraća sistemske postavke i povezane promjene. Prepisani osobni dokument ostaje v4; taj alat nije povrat njegove starije verzije.';facts=[['Dokument prije postupka','v4'],['Dokument poslije postupka','v4'],['Željeni dokument','v1']];}
+ }
+ return {prediction,possible,description,trace,facts,state,done:true};
+}
+function shuffled(items,key){let a=items.slice(),s=[...key].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,2166136261);for(let i=a.length-1;i>0;i--){s=(Math.imul(s,1664525)+1013904223)>>>0;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function mission(){return LESSONS.find(m=>m.id===missionId);}
+function availableStage(m,s){return s===0||gates.slice(0,s).every(k=>has(m.id,k));}
+function validAnswer(m,k,a){if(k==='seq')return Array.isArray(a)&&a.length===m.order.length&&a.every((x,i)=>x===i);if(k==='transfer')return Array.isArray(a)&&a.length===2&&a.every((x,i)=>x===m.transfer[i].answer);return a===m[k].answer;}
+function answerHTML(m,k,q,suffix=''){
+ const key=m.id+':'+k,group=key+suffix,locked=has(m.id,k);let opts=q.options.map((s,i)=>({s,i}));
+ if(progress.level==='guided')opts=[opts[q.answer],opts.find(o=>o.i!==q.answer)];
+ opts=shuffled(opts,group);const value=locked?q.answer:draft[group];
+ return '<fieldset><legend>'+esc(q.text)+'</legend>'+opts.map(o=>'<label class="option"><input type="radio" name="'+group+'" data-answer="'+group+'" value="'+o.i+'" '+(value===o.i?'checked':'')+' '+(locked?'disabled':'')+'><span>'+esc(o.s)+'</span></label>').join('')+'</fieldset>';
+}
+function feedbackHTML(m,k,q){const key=m.id+':'+k;if(has(m.id,k))return callout('<strong>✓ Točno · '+PTS[k]+' XP</strong><p>'+esc(q.why)+'</p>','good');if(feedback[key]==='empty')return callout('Najprije odaberi sve tražene odgovore.','warn');if(feedback[key]==='wrong')return callout('<strong>Pokušaj ponovno.</strong><p>'+esc(progress.level==='advanced'&&!progress.hints[key]?'Prati događaje i razmotri koji su podaci doista ostali dostupni. Natuknica je sada otključana.':q.why)+'</p>','warn');if(progress.hints[key])return callout('<strong>Natuknica</strong><p>'+esc(q.hint||q.why)+'</p>');return '';}
+function questionBlock(m,k,q){return '<div class="question">'+answerHTML(m,k,q)+(!has(m.id,k)?'<div class="toolbar"><button class="primary" data-check="'+k+'">Provjeri odgovor</button><button data-hint="'+k+'" '+(progress.level==='advanced'&&!progress.records[m.id+':'+k]?'disabled':'')+'>Natuknica</button></div>':'')+feedbackHTML(m,k,q)+'</div>';}
+function transferBlock(m){const q={why:m.transfer.map(q=>q.why).join(' '),hint:m.transfer.map(q=>q.hint).join(' ')};return '<div class="question"><h3>Novi slučaj · ishod i razlog</h3><p class="small">Oba odgovora moraju biti točna u istom pokušaju.</p>'+m.transfer.map((q,i)=>answerHTML(m,'transfer',q,'-'+i)).join('<hr>')+(!has(m.id,'transfer')?'<div class="toolbar"><button class="primary" data-check="transfer">Provjeri oba odgovora</button><button data-hint="transfer" '+(progress.level==='advanced'&&!progress.records[m.id+':transfer']?'disabled':'')+'>Natuknica</button></div>':'')+feedbackHTML(m,'transfer',q)+'</div>';}
+function recordAnswer(m,k,answer){const key=m.id+':'+k;if(has(m.id,k))return;const correct=validAnswer(m,k,answer),old=progress.records[key];progress.records[key]={correct,tries:(old?.tries||0)+1,firstCorrect:old?old.firstCorrect:correct,firstHelp:old?old.firstHelp:progress.level==='guided'||!!progress.hints[key],firstLevel:old?.firstLevel||progress.level,answer};feedback[key]=correct?'correct':'wrong';save();}
+function exampleHTML(m){const x=m.example[exStep],locked=has(m.id,'seq'),chosen=locked?m.order.map((_,i)=>i):sequence;return '<h3>Riješeni primjer · događaj '+(exStep+1)+' / '+m.example.length+'</h3>'+callout('<strong>'+esc(x[0])+'</strong><p>'+esc(x[1])+'</p>')+'<div class="progressline"><i style="width:'+((exStep+1)/m.example.length*100)+'%"></i></div><div class="toolbar"><button id="prevEx" '+(exStep===0?'disabled':'')+'>← Prethodni</button><button id="nextEx" '+(exStep===m.example.length-1?'disabled':'')+'>Sljedeći događaj →</button></div><div class="question"><h3>Složi redoslijed postupka</h3><p>Klikni događaje redom od početnog stanja do provjerenog rezultata.</p><div class="sequence-output">'+(chosen.length?chosen.map((n,i)=>'<div>'+(i+1)+'. '+esc(m.order[n])+'</div>').join(''):'Još nema odabranih događaja.')+'</div>'+(!locked?'<div class="sequence">'+shuffled(m.order.map((s,i)=>({s,i})),m.id+'order').filter(o=>!chosen.includes(o.i)).map(o=>'<button data-seq="'+o.i+'">'+esc(o.s)+'</button>').join('')+'</div><div class="toolbar"><button id="checkSeq" class="primary" '+(chosen.length!==m.order.length||exStep!==m.example.length-1?'disabled':'')+'>Provjeri redoslijed</button><button id="clearSeq">Ispočetka</button></div><p class="small">Za provjeru pregledaj cijeli primjer. '+(progress.level==='guided'?'Prvi korak već je postavljen.':'')+'</p>':'')+feedbackHTML(m,'seq',{why:'Svaka radnja oslanja se na prethodnu; od početnog stanja dolazimo do ciljnog ishoda.',hint:'Što mora postojati prije sljedeće radnje?'})+'</div>';}
+function experimentHTML(m,i){const c=conditions(m.id)[i],key=m.id+':'+i,r=progress.experiments[key],p=predictions[key]??r?.prediction;return '<article class="experiment"><h3>'+esc(c.label)+'</h3><p>'+esc(c.question)+'</p><p class="small">Najprije predvidi. Pogrešno predviđanje ne oduzima bodove.</p><div class="toolbar"><button data-predict="'+i+':yes" class="'+(p==='yes'?'selected':'')+'" aria-pressed="'+(p==='yes')+'">Da</button><button data-predict="'+i+':no" class="'+(p==='no'?'selected':'')+'" aria-pressed="'+(p==='no')+'">Ne</button><button data-run-exp="'+i+'" class="primary" '+(!p?'disabled':'')+'>Izvedi pokus</button></div>'+(r?callout('<strong>Opažanje: '+(r.possible?'DA':'NE')+'</strong><p>'+esc(r.description)+'</p><p class="small">Predviđanje pri izvođenju: '+(r.prediction==='yes'?'DA':'NE')+'. '+((r.prediction==='yes')===r.possible?'Podudara se s opažanjem.':'Razlikuje se od opažanja. Razmotri uzrok prije zaključka.')+'</p>',r.possible?'good':'warn')+(r.facts.length?'<div class="scrolltable"><table class="resulttable"><tbody>'+r.facts.map(([a,b])=>'<tr><th>'+esc(a)+'</th><td>'+esc(b)+'</td></tr>').join('')+'</tbody></table></div>':'')+(r.trace.length?'<details><summary>Prati postupak povrata</summary><ol class="ledger">'+r.trace.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></details>':'')+(r.state?'<details><summary>Pregledaj dobivene datoteke</summary>'+fileHTML(r.state)+'</details>':''):'')+'</article>';}
+function onboarding(){return panel('Započni svoj rad','<p>Šest misija vodi od prve kopije do provjerenog povrata. Rad se sprema u ovaj preglednik; izvještaj možeš izvesti i poslije ponovno učitati.</p><label class="label" for="studentStart">Ime i prezime ili dogovorena oznaka učenika</label><input id="studentStart" type="text" maxlength="100" class="wide" placeholder="Npr. ime i prezime" autocomplete="name"><div class="toolbar"><button id="startStudent" class="primary">Započni učenje</button><button data-nav="lab">Samo istraži simulator</button></div><p id="nameError" class="live" role="status"></p><p class="small">Unos imena nije prijava niti dokaz identiteta. Slobodni simulator možeš koristiti i bez unosa.</p>','onboarding');}
+function missionHTML(){
+ if(!progress.name)return onboarding();
+ if(!missionId)return panel('', '<div><p class="eyebrow">Offline laboratorij · 6 misija</p><h2>Kopija je korisna kada iz nje možeš vratiti podatke.</h2><p>Predvidi što će se dogoditi, izvedi pokus i objasni rezultat. Početak je jednostavan: sačuvaj jučerašnji projekt.</p><button class="primary" data-mission="'+(LESSONS.find(m=>!complete(m.id))?.id||'m1')+'">'+(xp()?'Nastavi učenje':'Kreni od prve kopije')+' →</button></div><div class="hero-steps"><div><b>01</b>Razumij i pogledaj</div><div><b>02</b>Predvidi i isprobaj</div><div><b>03</b>Vrati i provjeri</div></div>','hero')+panel('Tvoje misije','<div class="stagehead"><p>Svaka misija donosi 100 XP. Pokušaji i pomoć ne oduzimaju bodove; isti zadatak boduje se samo jednom.</p><div><label class="label" for="level">Podrška pri učenju</label><select id="level"><option value="guided" '+(progress.level==='guided'?'selected':'')+'>Vođeno</option><option value="standard" '+(progress.level==='standard'?'selected':'')+'>Samostalno</option><option value="advanced" '+(progress.level==='advanced'?'selected':'')+'>Izazovno</option></select></div></div><p class="small">Vođeno: dva odgovora i početak redoslijeda. Samostalno: sve opcije i natuknice. Izazovno: natuknica nakon prvog pokušaja. Ciljevi i bodovi su jednaki.</p><div class="missionlist">'+LESSONS.map(m=>'<button class="missioncard" data-mission="'+m.id+'"><span>'+missionScore(m.id)+' / 100 XP '+(complete(m.id)?'· DOVRŠENO':'')+'</span><b>'+esc(m.name)+'</b><span>'+esc(m.goal)+'</span><div class="progressline"><i style="width:'+missionScore(m.id)+'%"></i></div></button>').join('')+'</div>')+panel('Kako rasporediti rad?','<p>Za jedan dvosat: 10 min uvod i primjer, 25 min kopije i povrat, 15 min pohrana i raspored, 30 min učenički pokusi i provjere, 10 min završni osvrt. Tempo prilagodi učenicima; rad se može nastaviti idući put.</p><p class="small">Temelj 10 + redoslijed 20 + usporedba pokusa 20 + dvije provjere 20 + novi slučaj 30 = 100 XP po misiji. Završni izazov zasebno prikazuje rezultat /100.</p>');
+ const m=mission();let body='';
+ if(stage===0)body='<h3>Cilj</h3><p>'+esc(m.goal)+'</p><p>'+esc(m.intro)+'</p>'+callout('<strong>Pojmovi i pravilo</strong><p>'+esc(m.terms)+'</p>')+callout('<strong>Česta zabluda</strong><p>'+esc(m.miscon)+'</p>','warn')+questionBlock(m,'base',m.base);
+ if(stage===1)body=exampleHTML(m);
+ if(stage===2){const all=conditions(m.id).every((_,i)=>progress.experiments[m.id+':'+i]);body='<h3>Predviđanje → opažanje → usporedba</h3><p>Svaki uvjet kreće iz zadanog početnog stanja. Izvedi sve uvjete i tek zatim provjeri zajednički zaključak.</p>'+conditions(m.id).map((_,i)=>experimentHTML(m,i)).join('')+(all?questionBlock(m,'compare',m.compare):callout('Izvedi sve uvjete za otključavanje provjere zaključka.','warn'));}
+ if(stage===3)body=questionBlock(m,'q1',m.q1)+questionBlock(m,'q2',m.q2)+transferBlock(m)+(complete(m.id)?callout('<strong>Misija dovršena · 100 XP.</strong><p>Primjere i pokuse možeš ponavljati. Bodovi se ne umnažaju.</p>','good'):'');
+ return panel('', '<div class="stagehead"><button id="missionBack">← Sve misije</button><span class="pill">'+missionScore(m.id)+' / 100 XP</span></div><h2 style="margin-top:14px">'+esc(m.name)+'</h2><div class="stagebar">'+stageNames.map((s,i)=>'<button data-stage="'+i+'" class="'+(i===stage?'selected':'')+'" '+(!availableStage(m,i)?'disabled':'')+'><b>'+(i+1)+'. '+s+'</b><span>'+(i===0?'Temelj':i===1?'Uzrok i posljedica':i===2?'Usporedi uvjete':'Primijeni')+'</span></button>').join('')+'</div>'+body+'<div class="toolbar">'+(stage<3?'<button data-stage="'+(stage+1)+'" class="primary" '+(!availableStage(m,stage+1)?'disabled':'')+'>Sljedeće: '+stageNames[stage+1]+' →</button>':'<button id="missionBackBottom" class="primary">Pregled misija</button>')+'</div>');
+}
+function finalHTML(){
+ if(!progress.name)return onboarding();
+ const count=LESSONS.filter(m=>complete(m.id)).length;
+ if(count<6)return panel('Završni izazov', '<p>Deset novih problemskih pitanja provjerava prijenos naučenoga. Za početak dovrši svih šest misija.</p>'+callout('Dovršeno '+count+' / 6 misija. Preostalo: '+LESSONS.filter(m=>!complete(m.id)).map(m=>esc(m.name)).join(' · '))+ '<button data-nav="missions" class="primary">Nastavi učenje</button>');
+ const exam=progress.exam;
+ if(!exam)return panel('Završni izazov','<p>10 pitanja · 100 bodova. Odaberi sve odgovore pa predaj. Tijekom pokušaja nema natuknica ni povratne informacije o točnosti. Pokušaj možeš pauzirati i nastaviti.</p><p>Pitanja u ponovljenom pokušaju ostaju ista; ponavljanje služi učenju, a nije novi neovisni test.</p><button id="startExam" class="primary">Započni izazov</button>');
+ let out=panel('Završni izazov',exam.submitted?callout('<strong>Rezultat: '+examScore(exam.answers)+' / 100</strong><p>Najbolji rezultat: '+bestExam()+' / 100. Pregledaj objašnjenje uz svako pitanje.</p>','good'):'<p id="examCount">Odgovoreno '+exam.answers.filter(x=>x!==null).length+' / 10. Rezultat se prikazuje tek nakon predaje.</p>');
+ out+=FINAL_QUESTIONS.map((q,i)=>'<section class="panel question"><fieldset><legend>'+(i+1)+'. '+esc(q.text)+'</legend>'+shuffled(q.options.map((s,j)=>({s,j})),'final'+i).map(o=>'<label class="option"><input type="radio" name="final-'+i+'" data-final-answer="'+i+'" value="'+o.j+'" '+(exam.answers[i]===o.j?'checked':'')+' '+(exam.submitted?'disabled':'')+'><span>'+esc(o.s)+'</span></label>').join('')+'</fieldset>'+(exam.submitted?callout('<strong>'+(exam.answers[i]===q.answer?'✓ Točno · 10 bodova':'× Netočno · 0 bodova')+'</strong><p>'+esc(q.why)+'</p><p class="small">Točan odgovor: '+esc(q.options[q.answer])+'</p>',exam.answers[i]===q.answer?'good':'warn'):'')+'</section>').join('');
+ out+=panel('',exam.submitted?'<div class="toolbar"><button id="repeatExam">Ponovi za vježbu</button><button data-nav="report" class="primary">Moj rad i izvještaj</button></div>':'<button id="submitExam" class="primary">Predaj sve odgovore</button><p id="examError" class="live" role="status"></p>');return out;
+}
+function reportHTML(){
+ const records=Object.values(progress.records),first=records.filter(r=>!r.firstHelp),right=first.filter(r=>r.firstCorrect).length,done=LESSONS.filter(m=>complete(m.id)).length;
+ let out=panel('Moj rad','<h3>'+esc(progress.name||'Ime još nije uneseno')+'</h3><div class="metrics">'+metric('Učenje uz ispravke',xp()+' / 600 XP')+metric('Dovršene misije',done+' / 6')+metric('Prvi odgovori bez pomoći',right+' / '+first.length)+metric('Najbolji završni izazov',progress.history.length?bestExam()+' / 100':'Još nema','Zaseban rezultat, nije dodatni XP')+'</div><p class="small">Vođeni zadaci i odgovori uz otvorenu natuknicu ne ulaze u prve odgovore bez pomoći. Ove brojke ne dokazuju samostalnost: pomoć izvan aplikacije nije moguće nadzirati.</p><div class="scrolltable"><table class="resulttable"><thead><tr><th>Misija</th><th>Temelj</th><th>Redoslijed</th><th>Pokusi</th><th>Usporedba</th><th>Provjere</th><th>Novi slučaj</th><th>XP</th></tr></thead><tbody>'+LESSONS.map(m=>'<tr><td>'+esc(m.name)+'</td>'+['base','seq'].map(k=>'<td>'+(has(m.id,k)?'✓':'—')+'</td>').join('')+'<td>'+conditions(m.id).filter((_,i)=>progress.experiments[m.id+':'+i]).length+'/'+conditions(m.id).length+'</td><td>'+(has(m.id,'compare')?'✓':'—')+'</td><td>'+Number(has(m.id,'q1')+has(m.id,'q2'))+'/2</td><td>'+(has(m.id,'transfer')?'✓':'—')+'</td><td>'+missionScore(m.id)+'</td></tr>').join('')+'</tbody></table></div><h3 style="margin-top:16px">Sljedeći korak</h3><p>'+(done===6?(progress.history.length?'Pregledaj pogreške iz završnog izazova ili promijeni uvjete u slobodnom simulatoru.':'Dovršio/la si misije. Slijedi završni izazov s novim situacijama.'):LESSONS.filter(m=>!complete(m.id)).map(m=>esc(m.name)).join(' · '))+'</p><div class="toolbar noprint"><button id="exportReport" class="primary" '+(!progress.name?'disabled':'')+'>Izvezi moj rad (JSON)</button><button id="importReport">Učitaj spremljeni rad</button><input id="importFile" type="file" accept=".json,application/json" class="hide"><button id="printReport">Ispiši / spremi PDF</button><button id="newStudent">Novi učenik</button><button id="clearProgress" class="danger">Obriši ovaj napredak</button></div><p id="reportNotice" class="live" role="status">'+esc(notice)+'</p><p class="reportnotes">Napredak misija i pokušaj završnog izazova spremaju se u lokalnu pohranu preglednika. Pokusi u slobodnom simulatoru počinju ispočetka nakon ponovnog otvaranja. Promjena uređaja, preglednika ili putanje HTML-a može promijeniti dostupnost lokalnog rada; zato izvezi JSON. Unos imena i lokalni zapis nisu autentikacija, službena ocjena ni dokaz identiteta. Lokalni zapisi mogu se izmijeniti.</p>');
+ if(progress.history.length)out+=panel('Pokušaji završnog izazova','<div class="scrolltable"><table class="resulttable"><thead><tr><th>Pokušaj</th><th>Vrijeme predaje</th><th>Bodovi</th></tr></thead><tbody>'+progress.history.map((h,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(formatDate(h.time))+'</td><td>'+examScore(h.answers)+' / 100</td></tr>').join('')+'</tbody></table></div><p class="small">Čuva se najviše 30 posljednjih pokušaja. Pitanja se u ponavljanju ponavljaju, pa rezultati nisu međusobno neovisni.</p>');
+ if(records.length)out+=panel('Trag učenja','<div class="scrolltable"><table class="resulttable"><thead><tr><th>Zadatak</th><th>Pokušaji</th><th>Prvi odgovor</th><th>Podrška pri prvom odgovoru</th><th>Natuknica</th></tr></thead><tbody>'+LESSONS.flatMap(m=>Object.keys(PTS).filter(k=>progress.records[m.id+':'+k]).map(k=>{const r=progress.records[m.id+':'+k],label={base:'Temelj',seq:'Redoslijed',compare:'Usporedba',q1:'Provjera 1',q2:'Provjera 2',transfer:'Novi slučaj'}[k];return '<tr><td>'+esc(m.name)+' · '+label+'</td><td>'+r.tries+'</td><td>'+(r.firstCorrect?'Točan':'Netočan')+'</td><td>'+({guided:'Vođeno',standard:'Samostalno',advanced:'Izazovno'}[r.firstLevel])+(r.firstHelp?' · uz pomoć':'')+'</td><td>'+(progress.hints[m.id+':'+k]?'Otvorena':'Nije otvorena')+'</td></tr>';})).join('')+'</tbody></table></div>');return out;
+}
+function formatDate(s){const d=new Date(s);return Number.isNaN(d.getTime())?'Vrijeme nije zabilježeno':d.toLocaleString('hr-HR');}
+function footer(){return '<footer class="footer"><p>Sigurnosne kopije · verzija 1.0 · samostalni offline HTML. Model koristi izmišljene datoteke i ne mijenja stvarne dokumente ni diskove.</p><details><summary>Za nastavnika: opseg, model i izvori</summary><p>Slijed: razumijevanje → riješeni primjer → predviđanje i usporedni pokusi → primjena u novom slučaju. Šest misija i 16 uvjeta pokusa, 600 XP za učenje te zaseban završni izazov /100. Pogrešna predviđanja ne kažnjavaju se.</p><p>Model prikazuje klasične pune, lančane inkrementalne i diferencijalne kopije na razini cijele datoteke. Izvodimo točno stanje mape, uključujući zapise o brisanju. Stvarni alati mogu imati druge politike čuvanja, kataloge, sintetičke pune kopije, kompresiju i deduplikaciju. Model ne simulira ACL dozvole, baze podataka, otvorene datoteke, šifriranje ni stvarne napade. Dostupnost i postupci Windows alata ovise o verziji sustava.</p><p>Tehnička provjera pri izradi: 5.671 provjera modela (svi podskupovi odabira, kombinacije gubitaka, brisanja i povrat iz neovisnog kataloga). Podaci za kontrolu nisu izvor za povrat.</p><p>Temeljni izvori; mreža je potrebna samo za otvaranje poveznica:</p><ul><li><a href="https://github.com/zljix/zljixOS/blob/main/source/NASTAVA.md" target="_blank" rel="noopener noreferrer">zljixOS — metodički pristup</a></li><li><a href="https://www.ibm.com/think/topics/backup-and-restore" target="_blank" rel="noopener noreferrer">IBM — backup and restore</a></li><li><a href="https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf" target="_blank" rel="noopener noreferrer">CISA — Data Backup Options</a></li><li><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html" target="_blank" rel="noopener noreferrer">AWS — ciljevi RPO i RTO</a></li><li><a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/recovery-options-in-windows" target="_blank" rel="noopener noreferrer">Microsoft — mogućnosti oporavka</a></li></ul><p>Izvori provjereni 19. 12. 2026. U nastavnim pokusima o točki vraćanja misli se na System Restore, ne na druge alate za povrat cijele slike sustava.</p></details></footer>';}
+function render(){document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===current));main.innerHTML=({missions:missionHTML,lab:labHTML,risk:riskHTML,plan:planHTML,final:finalHTML,report:reportHTML}[current]||missionHTML)()+footer();header();}
+function navigate(view){current=view;if(view==='missions')missionId=null;notice='';render();window.scrollTo(0,0);}
+function loadMission(id){if(!progress.name){navigate('missions');return;}missionId=id;current='missions';stage=0;while(stage<3&&availableStage(mission(),stage+1))stage++;exStep=0;sequence=progress.level==='guided'?[0]:[];render();window.scrollTo(0,0);}
+function checkAnswer(k){const m=mission();if(!m||has(m.id,k))return;if(k==='compare'&&!conditions(m.id).every((_,i)=>progress.experiments[m.id+':'+i]))return;const key=m.id+':'+k,answer=k==='transfer'?m.transfer.map((_,i)=>draft[key+'-'+i]):draft[key];if(answer===undefined||Array.isArray(answer)&&answer.some(v=>v===undefined))feedback[key]='empty';else recordAnswer(m,k,answer);render();}
+function exportReport(){const payload={app:'Sigurnosne kopije — laboratorij',version:'1.0',exportedAt:new Date().toISOString(),summary:{xp:xp(),maxXP:600,bestFinal:bestExam()},progress,note:'Lokalni izvještaj nije autentikacija niti službena ocjena.'};download(JSON.stringify(payload,null,2),'Sigurnosne_kopije_'+progress.name.replace(/[^\p{L}\p{N}_-]+/gu,'_')+'.json','application/json');notice='Preuzimanje je pokrenuto. Provjeri je li JSON spremljen na uređaj; njime možeš nastaviti rad.';render();}
+function download(data,name,type){const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+function resetProgress(eraseName=false){const name=eraseName?'':progress.name;progress=blank();progress.name=name;draft={};predictions={};feedback={};missionId=null;save();}
+function importFile(file){if(!file)return;if(file.size>2*1024*1024){notice='Datoteka je prevelika (najviše 2 MB).';render();return;}file.text().then(text=>{try{const x=JSON.parse(text);if(x.app!=='Sigurnosne kopije — laboratorij')throw Error('To nije izvještaj ovog simulatora.');const next=cleanProgress(x.progress);if(!next.name)throw Error('Izvještaj nema oznaku učenika.');if(!confirm('Učitati rad učenika '+next.name+' i zamijeniti trenutačni lokalni napredak? Prije toga izvezi postojeći rad ako ga želiš sačuvati.'))return;progress=next;draft={};predictions={};feedback={};missionId=null;save();notice='Učitan je spremljeni rad učenika '+progress.name+'.';render();}catch(e){notice='Učitavanje nije uspjelo: '+e.message;render();}}).catch(()=>{notice='Datoteku nije moguće pročitati.';render();});}
+function getPlan(){const next={...plan};for(const id of Object.keys(plan)){const el=document.getElementById(id);if(!el.checkValidity()){el.reportValidity();return null;}next[id]=Number(el.value);if(!Number.isFinite(next[id]))return null;}return next;}
+document.addEventListener('change',e=>{
+ const t=e.target,d=t.dataset;
+ if(d.answer){draft[d.answer]=Number(t.value);return;}
+ if(d.finalAnswer!==undefined){if(progress.exam&&!progress.exam.submitted){progress.exam.answers[+d.finalAnswer]=Number(t.value);save();const count=document.getElementById('examCount');if(count)count.textContent='Odgovoreno '+progress.exam.answers.filter(x=>x!==null).length+' / 10. Rezultat se prikazuje tek nakon predaje.';}return;}
+ if(d.selectSet){const s=d.selectSet;if(t.checked&&!lab.selected.includes(s))lab.selected.push(s);if(!t.checked)lab.selected=lab.selected.filter(x=>x!==s);invalidate();render();return;}
+ if(t.id==='targetDay'){lab.target=+t.value;invalidate();render();return;}
+ if(t.id==='level'){progress.level=t.value;save();render();return;}
+ if(t.id==='riskLocation'){risk.location=t.value;if(risk.location==='same')risk.offline=false;risk.result=null;render();return;}
+ if(t.id==='riskOffline'){risk.offline=t.value==='yes';risk.result=null;render();return;}
+ if(t.id==='riskEvent'){risk.event=t.value;risk.result=null;render();return;}
+ if(t.id==='importFile'){importFile(t.files[0]);return;}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.nav){navigate(d.nav);return;}
+ if(d.strategy){resetLab(d.strategy);render();return;}
+ if(d.day!==undefined){lab.day=+d.day;lab.detail=labSets()[lab.day].id;render();return;}
+ if(d.detail){lab.detail=d.detail;lab.detailOpen=true;render();return;}
+ if(d.lost){if(lab.lost.includes(d.lost))lab.lost=lab.lost.filter(x=>x!==d.lost);else{lab.lost.push(d.lost);lab.selected=lab.selected.filter(x=>x!==d.lost);}invalidate();render();return;}
+ if(d.preset){plan={interval:+d.preset,failure:23,rpo:6,rto:60,volume:1200,speed:20,setup:15,validation:10};render();return;}
+ if(d.mission){loadMission(d.mission);return;}
+ if(d.stage!==undefined){if(availableStage(mission(),+d.stage)){stage=+d.stage;render();window.scrollTo(0,0);}return;}
+ if(d.check){checkAnswer(d.check);return;}
+ if(d.hint){progress.hints[missionId+':'+d.hint]=true;save();render();return;}
+ if(d.seq!==undefined){if(!sequence.includes(+d.seq))sequence.push(+d.seq);render();return;}
+ if(d.predict){const [i,p]=d.predict.split(':');predictions[missionId+':'+i]=p;render();return;}
+ if(d.runExp!==undefined){const i=+d.runExp,key=missionId+':'+i,p=predictions[key]??progress.experiments[key]?.prediction;if(p){progress.experiments[key]=runExperiment(missionId,i,p);save();render();}return;}
+ switch(b.id){
+  case 'startStudent':{const name=document.getElementById('studentStart').value.trim();if(!name){document.getElementById('nameError').textContent='Unesi ime ili dogovorenu oznaku za svoj rad.';break;}progress.name=name.slice(0,100);save();render();break;}
+  case 'showNeeded':document.getElementById('neededHint').innerHTML=callout('<strong>Najmanji potpuni skup:</strong> '+B.neededIds(labSets(),lab.target).join(' → '));break;
+  case 'resetLab':resetLab();render();break;
+  case 'restore':lab.result=B.restore(labSets(),lab.selected,lab.target,lab.lost);lab.verified=false;render();break;
+  case 'verifyRestore':if(lab.result?.ok){lab.verified=B.compareStates(B.snapshots[lab.target],lab.result.state).equal;render();}break;
+  case 'runRisk':risk.result=B.incident(risk.location,risk.event,risk.offline);render();break;
+  case 'clearRisk':risk.result=null;render();break;
+  case 'calculatePlan':{const v=getPlan();if(v){plan=v;render();}else document.getElementById('planError').textContent='Ispravi označene vrijednosti prije izračuna.';break;}
+  case 'prevEx':exStep=Math.max(0,exStep-1);render();break;
+  case 'nextEx':exStep=Math.min(mission().example.length-1,exStep+1);render();break;
+  case 'clearSeq':sequence=progress.level==='guided'?[0]:[];delete feedback[missionId+':seq'];render();break;
+  case 'checkSeq':recordAnswer(mission(),'seq',sequence.slice());render();break;
+  case 'missionBack':case 'missionBackBottom':missionId=null;render();window.scrollTo(0,0);break;
+  case 'startExam':case 'repeatExam':progress.exam={answers:FINAL_QUESTIONS.map(()=>null),submitted:false,time:''};save();render();window.scrollTo(0,0);break;
+  case 'submitExam':if(progress.exam.answers.some(x=>x===null)){document.getElementById('examError').textContent='Odgovori na svih 10 pitanja prije predaje.';break;}if(!progress.exam.submitted){progress.exam.submitted=true;progress.exam.time=new Date().toISOString();progress.history.push({answers:progress.exam.answers.slice(),score:examScore(progress.exam.answers),time:progress.exam.time});progress.history=progress.history.slice(-30);save();render();window.scrollTo(0,0);}break;
+  case 'exportReport':exportReport();break;
+  case 'importReport':document.getElementById('importFile').click();break;
+  case 'printReport':window.print();break;
+  case 'newStudent':if(confirm('Započeti novi rad? Izvezi trenutačni JSON ako želiš sačuvati rad ovog učenika.')){resetProgress(true);navigate('missions');}break;
+  case 'clearProgress':if(confirm('Obrisati napredak ovog učenika? Ranije izvezeni izvještaji ostaju na uređaju.')){resetProgress(false);notice='Lokalni napredak je obrisan.';render();}break;
+ }
+});
+try{const raw=localStorage.getItem(STORE);if(raw)progress=cleanProgress(JSON.parse(raw));}catch(e){storeOK=false;}
+render();
+
+</script>
+</body></html>

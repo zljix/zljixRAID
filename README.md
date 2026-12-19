@@ -1,40 +1,47 @@
-# zljixRAID · RAID laboratorij 1.0.2
+# Laboratorij pohrane i oporavka · 2.0.0
 
-Interaktivni nastavni simulator RAID-a 0, 1, 5, 6 i 10 na hrvatskom jeziku. Prikazuje šest diskova, raspodjelu blokova, zrcaljenje, rotirajući paritet, potpune kvarove diskova i rekonstrukciju iz čitljivih podataka.
+Zajednički nastavni laboratorij na hrvatskom za **RAID i dostupnost podataka** te **sigurnosne kopije i povrat**. Učenik prati mehanizam, predviđa ishod, uspoređuje uvjete i provjerava razumijevanje.
 
 **Pokreni:** https://zljix.github.io/zljixRAID/  
-**Samostalni HTML:** [downloads/RAID_simulator.html](downloads/RAID_simulator.html)  
-**Sve aplikacije:** https://zljix.github.io/  
-**zljixOS:** https://zljix.github.io/zljixOS/
+**Izravno sigurnosne kopije:** https://zljix.github.io/zljixRAID/#kopije  
+**Cijeli laboratorij za offline rad:** [Laboratorij_pohrane_i_oporavka.html](downloads/Laboratorij_pohrane_i_oporavka.html)  
+**Samostalni simulator kopija:** [Sigurnosne_kopije_simulator.html](downloads/Sigurnosne_kopije_simulator.html)  
+**Sve aplikacije:** https://zljix.github.io/ · **zljixOS:** https://zljix.github.io/zljixOS/
 
-## Pokretanje i offline rad
+Naziv aplikacije, naslov stranice, portalna kartica i naziv preuzimanja usklađeni su s proširenim sadržajem. Repozitorij i Pages adresa ostaju `zljixRAID` radi postojećih poveznica.
 
-Otvorite aplikaciju preko poveznice. Gumb **Preuzmi HTML za offline rad** stvara čistu samostalnu datoteku `RAID_simulator.html`, koju treba spremiti na uređaj i otvoriti web-preglednikom. Preuzimanje aplikacije ne uključuje ime, odgovore ni rezultate učenika. Isti HTML dostupan je u mapi `downloads/` za izravno preuzimanje ili postavljanje u Loomen.
+## Dva područja jedne aplikacije
 
-Sav kod, izgled, objašnjenja i zadaci ugrađeni su u HTML. Za rad preuzete datoteke nije potreban internet, instalacija, poslužitelj ili vanjska biblioteka. Poveznice na druge aplikacije i izvore trebaju mrežu. Ova verzija nema servisni radnik/PWA: za pouzdan offline rad treba preuzeti HTML, a ne samo ranije otvoriti mrežnu stranicu. Pregled datoteke u pojedinim mobilnim aplikacijama ne izvršava JavaScript; datoteku otvorite u pregledniku koji podržava lokalni HTML.
+| Područje | Istraživanje | Učenički rad |
+| --- | --- | --- |
+| RAID i dostupnost | RAID 0, 1, 5, 6 i 10; šest diskova; kapacitet, paritet, kvarovi i rekonstrukcija | 6 misija, do 600 XP; opažanja, prvi odgovori i JSON izvještaj |
+| Sigurnosne kopije i povrat | Puna, inkrementalna i diferencijalna kopija; dnevne verzije, brisanje, izgubljena kopija, pohrana i ciljevi RPO/RTO | 6 misija, 16 uvjeta pokusa, do 600 XP; zaseban završni izazov /100, JSON izvoz i uvoz |
 
-## Nastavni pristup
+Odabir područja je pri vrhu stranice. Prebacivanje ne pokreće ponovno otvoreni simulator i ne briše njegove radne odabire. Oba područja imaju vlastiti pregled **Moj rad**; bodovi se ne zbrajaju u zajedničku ocjenu i imena se ne spajaju automatski.
 
-Metodičko polazište je [zljixOS — NASTAVA.md](https://github.com/zljix/zljixOS/blob/main/source/NASTAVA.md). Svaka od šest misija prati slijed:
+## Rad bez interneta
 
-1. **Razumij**: poznati primjer, cilj, pojmovi, tipična zabluda i provjera temelja.
-2. **Pogledaj primjer**: događaji s odgovarajućim promjenama prikaza; učenik slaže uzročno smislen redoslijed.
-3. **Isprobaj**: predviđanje, pokusi u svim uvjetima, opažanja i provjera zaključka. Pogrešno predviđanje ne oduzima bodove.
-4. **Provjeri**: dvije kratke provjere i novi slučaj u kojem oba odabira — ishod i razlog — moraju biti točna.
+Gumb **Preuzmi cijeli laboratorij za offline rad** sprema cijeli laboratorij u jednu datoteku `Laboratorij_pohrane_i_oporavka.html`. Sav kod, izgled, objašnjenja i zadaci obaju simulatora ugrađeni su u nju. Nisu potrebni poslužitelj, instalacija, mreža ni vanjske biblioteke. Vanjske poveznice na izvore trebaju mrežu.
 
-Podrška pri učenju: **Vođeno**, **Samostalno**, **Izazovno**. Sve tri putanje imaju iste ciljeve i po 100 XP za misiju (600 XP ukupno); razlikuju se opsegom ponuđenih odgovora i dostupnošću pomoći. Bodovi se ne umnožavaju ponavljanjem. Slobodno eksperimentiranje ne dodjeljuje XP.
+Preuzimanje aplikacije sastavlja čisti izvor i prazno sučelje. Ne uključuje učenikovo ime, odgovore, rezultate ni umetnute dodatke preglednika. Učenički rad treba zasebno izvesti u JSON. Preuzeti HTML i mrežna inačica nemaju zajamčeno zajedničku lokalnu pohranu.
 
-Misije pokrivaju RAID 0, RAID 1, RAID 5, RAID 6, RAID 10 te razliku između RAID-a i sigurnosne kopije.
+`index.html`, `downloads/Laboratorij_pohrane_i_oporavka.html` i povijesna poveznica `downloads/RAID_simulator.html` bajtno su jednake datoteke. Posljednja je kompatibilni naziv za ranije podijeljene poveznice. `downloads/Sigurnosne_kopije_simulator.html` sadrži samo samostalni simulator sigurnosnih kopija.
 
-## Što učenik može istraživati
+Nema servisnog radnika/PWA. Za pouzdan offline rad treba preuzeti HTML. Mobilni pregled datoteke u nekim aplikacijama ne izvršava JavaScript; otvori je u pregledniku koji podržava lokalni HTML.
 
-- Iskoristivi i sirovi kapacitet pri promjenjivoj veličini šest jednakih diskova.
-- Podatkovne blokove i rotaciju pariteta po šest traka, u HEX, DEC i BIN prikazu.
-- Potpuni kvar proizvoljne kombinacije diskova te zamjenu praznim diskovima.
-- RAID 5: rekonstrukciju jednog nepoznatog podatka XOR-om i opažanje da dva nepoznata podatka nije moguće jednoznačno odrediti.
-- RAID 6: dva podatka, podatak i P, ili P i Q; dvije neovisne jednadžbe u GF(256).
-- RAID 10: razliku kvarova u istom paru i različitim parovima.
-- Brisanje i prepisivanje dokumenta na zrcaljenom polju te povrat prethodne verzije iz neovisne kopije.
+## Metodika
+
+Polazište je [zljixOS — NASTAVA.md](https://github.com/zljix/zljixOS/blob/main/source/NASTAVA.md). Svaka misija slijedi **Razumij → Pogledaj primjer → Isprobaj → Provjeri**. Učenik prvo upoznaje pojmove, prati riješeni slučaj, predviđa i izvodi sve uvjete pokusa pa odgovara na novi slučaj s ishodom i razlogom.
+
+Vođeno, samostalno i izazovno učenje imaju iste ciljeve i bodove, uz različitu pomoć. Pogrešna predviđanja ne kažnjavaju se. Ponavljanje već dovršenog zadatka ne umnaža XP. Završni izazov sigurnosnih kopija prikazuje rezultat tek nakon predaje; ponovljeni pokušaj koristi istu banku i nije neovisni standardizirani ispit.
+
+## Model sigurnosnih kopija
+
+Šest dnevnih stanja školskih datoteka uključuje nove datoteke, ponavljane izmjene, brisanje i ponovno stvaranje. Kopira se cijela izmijenjena datoteka. Puna kopija je samostalna; inkrementalne čine niz od početne pune; diferencijalna se oslanja izravno na posljednju punu.
+
+Povrat koristi isključivo sadržaj odabranih kopija. Metapodaci brisanja uklanjaju datoteke koje u traženom stanju više ne postoje. Nedostajući potreban član blokira potvrdu potpunog povrata. Izvorno stanje služi samo neovisnoj provjeri rezultata. Veličine su nastavne MB, bez kompresije, deduplikacije i prostora metapodataka; nisu mjerenje performansi. Diferencijalna kopija ne mora svakoga dana rasti.
+
+Pokus mjesta pohrane razlikuje isti disk, zasebni lokalni uređaj i drugu lokaciju te odspojenu i dostupnu kopiju. Model napada mijenja sve dostupne kopije; odspajanje ne štiti od požara na istoj lokaciji. RPO i RTO su ciljevi, odvojeni od starosti dostupne točke povrata i modeliranog ukupnog prekida usluge.
 
 ## Model i njegove granice
 
@@ -52,19 +59,24 @@ Svaki blok u prikazu predstavlja jedan bajt. P je XOR podatkovnih bajtova. RAID 
 
 Model prikazuje poznate nedostupne položaje, jedan od mogućih rasporeda pariteta, jednake diskove i cijele upise. Ne modelira tiho oštećenje, parcijalne upise, kvar kontrolera, rezervne diskove, performanse ili stvarne diskovne uređaje. Kapacitet je u decimalnim TB bez režijskih troškova. Gumb **Novi početak** stvara novo polje s testnim podacima; ne oporavlja izgubljene podatke.
 
-## Rezultati i rad na školskim računalima
+## Napredak i školska računala
 
-**Moj rad** prikazuje XP, dovršene misije, prve odgovore bez zatražene pomoći i opažanja iz pokusa. Ime i prezime unose se prije izvoza JSON izvještaja. Izvještaj se može i ispisati.
+Postojeći RAID lokalni zapis `raid-laboratorij-2026-v1` ostaje sačuvan na istoj domeni. Sigurnosne kopije koriste zasebni `backup-laboratorij-2026-v1`. Mrežni rad ostaje u istom profilu preglednika; privatni način rada ili ograničenja lokalnih datoteka mogu onemogućiti trajno spremanje. Aplikacija o tome prikazuje upozorenje gdje je podržano.
 
-Napredak je lokalni zapis u profilu preglednika. Jedan profil preglednika koristi jedan radni zapis ove aplikacije. Na zajedničkom računalu prije rada drugog učenika izvezite izvještaj i odaberite **Obriši lokalni napredak**. Sama promjena imena ne stvara novi rad. Privatni način rada ili ograničenja lokalnih HTML datoteka mogu onemogućiti trajno spremanje.
+U RAID području ime se unosi kroz **Moj rad**, a JSON je izvještaj za predaju; nema uvoza. Prije drugog učenika treba izvesti rad i obrisati lokalni napredak. Sama promjena imena ne stvara novi rad.
 
-Aplikacija ne šalje imena ni odgovore na poslužitelj. JSON je izvještaj za predaju; ova verzija nema uvoz rezultata, korisničke račune ni sinkronizaciju između mrežne i lokalne kopije. Lokalni zapisi mogu se promijeniti. XP i upisano ime nisu službena školska ocjena, autentikacija ili dokaz samostalnosti.
+Područje sigurnosnih kopija ima početni unos imena ili dogovorene oznake, **Novi učenik**, JSON izvoz/uvoz, nastavak završnog izazova i ispis. Slobodni simulator može se koristiti bez imena. Odabiri slobodnog simulatora traju tijekom otvorene sesije; nakon ponovnog otvaranja započinju iz početnog stanja.
 
-## Provjere i objava
+Aplikacija ne šalje imena ni odgovore na poslužitelj. Lokalni zapisi mogu se promijeniti; XP i ime nisu službena ocjena, autentikacija ili dokaz samostalnosti. Prije zamjene učenika sačuvaj njegov izvještaj.
 
-Pri otvaranju ugrađena provjera ispituje sve 64 kombinacije kvarova za svaku od pet RAID razina i osam skupova podataka, kroz svih šest traka. Za obnovljive slučajeve provjerava svaki rekonstruirani bajt. Provjerava i inverze 255 nenultih elemenata GF(256), ukupno 2.815 provjera. Rezultat je dostupan u **Moj rad**.
+## Promjene u 2.0.0
 
-`index.html` je samostalni izvor i izvršiva aplikacija. Kopija u `downloads/RAID_simulator.html` mora ostati bajtno jednaka tom izvoru. GitHub Pages objavljuje granu `main`, mapu `/`.
+- Zajednički naziv **Laboratorij pohrane i oporavka** i dva jasno označena područja.
+- Ugrađen cjelovit simulator sigurnosnih kopija, bez mrežnog učitavanja sadržaja.
+- Trajno ugrađeni prikaz čuva nedovršene odgovore pri promjeni područja.
+- Zajedničko čisto offline preuzimanje, nova kanonska datoteka i očuvana povijesna poveznica.
+- Izravna poveznica `#kopije` i ažurirana portalna kartica.
+- Očuvani postojeći RAID mehanizmi, bodovanje i lokalna pohrana.
 
 ### Promjene u 1.0.2
 
@@ -81,6 +93,12 @@ Pri otvaranju ugrađena provjera ispituje sve 64 kombinacije kvarova za svaku od
 - Ukupni XP izvodi se iz poznatih dovršenih ciljeva; ponavljanje i nepoznati spremljeni ključevi ne dodaju bodove.
 - Pri promjeni podrške odabir koji više nije ponuđen ne može se nenamjerno predati kao skriveni odgovor.
 
-## Provjera izvornog koda
+## Provjere i objava
 
-Pokreni `node tests/verify.cjs` iz korijena repozitorija. Test provjerava rekonstrukciju za sve kombinacije kvarova na pet RAID razina, osam ugrađenih i trinaest neovisnih skupova podataka te prolazak svih misija. Zahtijeva Node.js s podrškom za Blob i URL.createObjectURL (npr. Node 22 ili 24). Test ne zamjenjuje vizualni pregled u pregledniku.
+GitHub Pages objavljuje granu `main`, mapu `/`. Promjena aplikacije i preuzimanja objavljuje se u jednom commitu.
+
+- `node tests/verify.cjs`: postojeće RAID provjere rekonstrukcije, učeničkih misija i čistog izvoza.
+- `node tests/backup-model.cjs`: 5.671 provjera kopija, svih podskupova odabira i kombinacija gubitaka, brisanja i obnove iz neovisnog kataloga.
+- `tests/integration.py`: Playwright provjera prebacivanja područja, očuvanja napretka, čistog preuzimanja, rada bez mreže i mobilnog prikaza. Potrebni su Python, Playwright i Chromium; putanja preglednika može se zadati varijablom `BROWSER_EXECUTABLE`.
+
+Testovi pri izradi sigurnosnih kopija dodatno su obuhvatili 626 DOM provjera i 50 provjera u pregledniku kroz cijeli učenički tijek. Testovi ne predstavljaju mjerenje stvarnih diskova ili vremena oporavka.

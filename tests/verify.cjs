@@ -1,5 +1,5 @@
 const vm=require('node:vm'); const fs=require('node:fs');const assert=require('node:assert/strict');
-const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');const js=html.match(/<script>([\s\S]+)<\/script>/)[1];
+const html=fs.readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');const js=html.match(/<script\b[^>]*>([\s\S]+?)<\/script>/)[1];
 let events={},memory={},nodes={main:{innerHTML:''},headerProgress:{innerHTML:''}};
 const node=(id)=>nodes[id]??(nodes[id]={value:'',textContent:'',reportValidity(){return false;}});
 const document={getElementById:node,querySelectorAll:()=>[],addEventListener:(k,fn)=>events[k]=fn,createElement:()=>({click(){this.clicked=true}})};
@@ -45,3 +45,12 @@ console.log('Event handlers, all missions and report PASS.');
 
 assert(!/<script[^>]+src=|<link[^>]+rel=[\"']stylesheet[\"']/i.test(html),'Standalone HTML must embed scripts and styles');
 console.log('Standalone source contains embedded code and styles.');
+// Regression: browser-injected DOM and learner state must never enter the download.
+node('raid-style').textContent=html.match(/<style\b[^>]*>([\s\S]+?)<\/style>/)[1];
+node('raid-code').textContent=js;
+node('raid-code').tagName='SCRIPT';
+node('raid-style').tagName='STYLE';
+Object.defineProperty(document,'documentElement',{get(){throw new Error('Do not export the live page DOM');}});
+assert.equal(run('standaloneHTML()'),html,'Download must equal the clean authored HTML byte for byte');
+assert(!run('standaloneHTML()').includes('Test Učenik'),'Do not embed learner name in app download');
+console.log('Clean offline export excludes live DOM and learner data: PASS.');

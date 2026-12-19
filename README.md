@@ -1,4 +1,4 @@
-# zljixRAID · RAID laboratorij 1.0.1
+# zljixRAID · RAID laboratorij 1.0.2
 
 Interaktivni nastavni simulator RAID-a 0, 1, 5, 6 i 10 na hrvatskom jeziku. Prikazuje šest diskova, raspodjelu blokova, zrcaljenje, rotirajući paritet, potpune kvarove diskova i rekonstrukciju iz čitljivih podataka.
 
@@ -65,6 +65,11 @@ Aplikacija ne šalje imena ni odgovore na poslužitelj. JSON je izvještaj za pr
 Pri otvaranju ugrađena provjera ispituje sve 64 kombinacije kvarova za svaku od pet RAID razina i osam skupova podataka, kroz svih šest traka. Za obnovljive slučajeve provjerava svaki rekonstruirani bajt. Provjerava i inverze 255 nenultih elemenata GF(256), ukupno 2.815 provjera. Rezultat je dostupan u **Moj rad**.
 
 `index.html` je samostalni izvor i izvršiva aplikacija. Kopija u `downloads/RAID_simulator.html` mora ostati bajtno jednaka tom izvoru. GitHub Pages objavljuje granu `main`, mapu `/`.
+
+### Promjene u 1.0.2
+
+- Offline HTML sastavlja se isključivo iz označenih ugrađenih CSS/JavaScript resursa i unaprijed definiranog praznog sučelja. Dodaci koje preglednik ili proširenja umetnu u dokument više ne ulaze u preuzetu datoteku.
+- Preuzimanje ne kopira trenutačni DOM, ime, odgovore ni prikazane rezultate.
 
 ### Promjene u 1.0.1
 

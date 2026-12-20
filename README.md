@@ -1,4 +1,4 @@
-# Laboratorij pohrane i oporavka · 2.2.0
+# Laboratorij pohrane i oporavka · 2.2.1
 
 Zajednički nastavni laboratorij na hrvatskom za **RAID i dostupnost podataka**, **sigurnosne kopije i povrat** te **diskove i datotečne sustave**. Učenik prati mehanizam, predviđa ishod, uspoređuje uvjete i provjerava razumijevanje.
 
@@ -99,6 +99,10 @@ Područje sigurnosnih kopija ima početni unos imena ili dogovorene oznake, **No
 Područje diskova sprema rezultate misija i stanje praktične misije u lokalnu pohranu. Slobodni simulator diskova i fragmentacije traje u trenutačnoj sesiji. JSON izvještaj diskova vraća odgovore, izvedene pokuse, stanje praktičnih diskova, snimke predaja i napredak dodatnog zadatka oporavka. Nepredani odgovori nisu dio izvještaja. Pri uvozu v1.0 i v1.1 provjeravaju se koraci, odgovori i snimke diskova te ponovno izračunavaju bodovi. Od v1.1 čuvaju se snimke najbolje i zadnje predaje. Stariji viši rezultati bez snimke ostaju vidljivi u povijesti kao sažetak. Za dodatni zadatak služi zasebni ključ `zljix-diskovi-oporavak-v1` vezan uz početak rada učenika. Promjena učenika nakon potvrde uklanja i taj lokalni napredak. Broj dovršenih pokusa (0–2) prikazuje se odvojeno od XP i praktičnih bodova.
 
 Aplikacija ne šalje imena ni odgovore na poslužitelj. Lokalni zapisi mogu se promijeniti; XP i ime nisu službena ocjena, autentikacija ili dokaz samostalnosti. Prije zamjene učenika sačuvaj njegov izvještaj.
+
+## Promjene u 2.2.1
+
+Preuzimanje JSON izvještaja iz ugrađenih kartica diskova i sigurnosnih kopija pokreće glavni dokument. Samostalni simulator diskova 1.1.1 omogućuje i ručni prijenos JSON teksta kroz **Moj rad**, uz iste provjere pri uvozu.
 
 ## Promjene u 2.2.0
 

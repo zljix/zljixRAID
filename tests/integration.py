@@ -68,7 +68,7 @@ with sync_playwright() as p:
         page.goto(source.as_uri())
         page.wait_for_selector('#areaSwitch')
         check('new application title', page.title() == 'Laboratorij pohrane i oporavka')
-        check('version 2.2.0', page.locator('meta[name=app-version]').get_attribute('content') == "2.2.0")
+        check('version 2.2.1', page.locator('meta[name=app-version]').get_attribute('content') == "2.2.1")
         math_result = page.evaluate('testResult')
         check('existing RAID mathematics', not math_result['failures'], math_result)
         check('legacy RAID storage key', page.evaluate('STORE') == 'raid-laboratorij-2026-v1')

@@ -55,3 +55,8 @@ Object.defineProperty(document,'documentElement',{get(){throw new Error('Do not 
 assert.equal(run('standaloneHTML()'),html,'Download must equal the clean authored HTML byte for byte');
 assert(!run('standaloneHTML()').includes('Test Učenik'),'Do not embed learner name in app download');
 console.log('Clean offline export excludes live DOM and learner data: PASS.');
+assert.equal(run('document.body.dataset.area'),'raid');
+click({area:'diskovi'});assert.equal(run('activeArea'),'diskovi');assert.equal(nodes.main.hidden,true);assert.equal(nodes.diskHost.hidden,false);assert.equal(nodes.backupHost.hidden,true);assert.equal(nodes.diskFrame.srcdoc,run('DISK_HTML'));
+const source=nodes.diskFrame.srcdoc;click({area:'kopije'});assert.equal(nodes.backupHost.hidden,false);assert.equal(nodes.diskHost.hidden,true);assert.equal(nodes.backupFrame.srcdoc,run('BACKUP_HTML'));
+click({area:'raid'});assert.equal(nodes.main.hidden,false);assert.equal(nodes.diskHost.hidden,true);click({area:'diskovi'});assert.equal(nodes.diskHost.hidden,false);assert.equal(nodes.diskFrame.srcdoc,source);assert.equal(run('score()'),600);
+console.log('Three-area navigation, embedded source, clean standalone reconstruction, previous RAID session preservation: PASS');

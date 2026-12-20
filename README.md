@@ -1,31 +1,34 @@
-# Laboratorij pohrane i oporavka · 2.0.0
+# Laboratorij pohrane i oporavka · 2.1.0
 
-Zajednički nastavni laboratorij na hrvatskom za **RAID i dostupnost podataka** te **sigurnosne kopije i povrat**. Učenik prati mehanizam, predviđa ishod, uspoređuje uvjete i provjerava razumijevanje.
+Zajednički nastavni laboratorij na hrvatskom za **RAID i dostupnost podataka**, **sigurnosne kopije i povrat** te **diskove i datotečne sustave**. Učenik prati mehanizam, predviđa ishod, uspoređuje uvjete i provjerava razumijevanje.
 
 **Pokreni:** https://zljix.github.io/zljixRAID/  
 **Izravno sigurnosne kopije:** https://zljix.github.io/zljixRAID/#kopije  
+**Izravno diskovi i datotečni sustavi:** https://zljix.github.io/zljixRAID/#diskovi  
 **Cijeli laboratorij za offline rad:** [Laboratorij_pohrane_i_oporavka.html](downloads/Laboratorij_pohrane_i_oporavka.html)  
 **Samostalni simulator kopija:** [Sigurnosne_kopije_simulator.html](downloads/Sigurnosne_kopije_simulator.html)  
+**Samostalni simulator diskova:** [Upravljanje_diskovima_simulator.html](downloads/Upravljanje_diskovima_simulator.html)  
 **Sve aplikacije:** https://zljix.github.io/ · **zljixOS:** https://zljix.github.io/zljixOS/
 
-Naziv aplikacije, naslov stranice, portalna kartica i naziv preuzimanja usklađeni su s proširenim sadržajem. Repozitorij i Pages adresa ostaju `zljixRAID` radi postojećih poveznica.
+Repozitorij i Pages adresa ostaju `zljixRAID` radi postojećih poveznica. Nova kartica dodana je u isti laboratorij, uz očuvane RAID i backup aktivnosti.
 
-## Dva područja jedne aplikacije
+## Tri područja jedne aplikacije
 
 | Područje | Istraživanje | Učenički rad |
 | --- | --- | --- |
 | RAID i dostupnost | RAID 0, 1, 5, 6 i 10; šest diskova; kapacitet, paritet, kvarovi i rekonstrukcija | 6 misija, do 600 XP; opažanja, prvi odgovori i JSON izvještaj |
 | Sigurnosne kopije i povrat | Puna, inkrementalna i diferencijalna kopija; dnevne verzije, brisanje, izgubljena kopija, pohrana i ciljevi RPO/RTO | 6 misija, 16 uvjeta pokusa, do 600 XP; zaseban završni izazov /100, JSON izvoz i uvoz |
+| Diskovi i datotečni sustavi | MBR/GPT, nealokirani prostor, particije i volumeni, FAT32/exFAT/NTFS, slova pogona, veličine datoteka i fragmentacija | 6 misija, 12 uvjeta A/B, do 600 XP; praktična misija /30, JSON izvještaj i ispis |
 
-Odabir područja je pri vrhu stranice. Prebacivanje ne pokreće ponovno otvoreni simulator i ne briše njegove radne odabire. Oba područja imaju vlastiti pregled **Moj rad**; bodovi se ne zbrajaju u zajedničku ocjenu i imena se ne spajaju automatski.
+Odabir područja je pri vrhu stranice. Prebacivanje ne pokreće ponovno otvoreni simulator i ne briše njegove radne odabire. Sva tri područja imaju vlastiti pregled **Moj rad**; bodovi se ne zbrajaju u zajedničku ocjenu i imena se ne spajaju automatski.
 
 ## Rad bez interneta
 
-Gumb **Preuzmi cijeli laboratorij za offline rad** sprema cijeli laboratorij u jednu datoteku `Laboratorij_pohrane_i_oporavka.html`. Sav kod, izgled, objašnjenja i zadaci obaju simulatora ugrađeni su u nju. Nisu potrebni poslužitelj, instalacija, mreža ni vanjske biblioteke. Vanjske poveznice na izvore trebaju mrežu.
+Gumb **Preuzmi cijeli laboratorij za offline rad** sprema cijeli laboratorij u jednu datoteku `Laboratorij_pohrane_i_oporavka.html`. Sav kod, izgled, objašnjenja i zadaci svih triju simulatora ugrađeni su u nju. Nisu potrebni poslužitelj, instalacija, mreža ni vanjske biblioteke. Vanjske poveznice na izvore trebaju mrežu.
 
 Preuzimanje aplikacije sastavlja čisti izvor i prazno sučelje. Ne uključuje učenikovo ime, odgovore, rezultate ni umetnute dodatke preglednika. Učenički rad treba zasebno izvesti u JSON. Preuzeti HTML i mrežna inačica nemaju zajamčeno zajedničku lokalnu pohranu.
 
-`index.html`, `downloads/Laboratorij_pohrane_i_oporavka.html` i povijesna poveznica `downloads/RAID_simulator.html` bajtno su jednake datoteke. Posljednja je kompatibilni naziv za ranije podijeljene poveznice. `downloads/Sigurnosne_kopije_simulator.html` sadrži samo samostalni simulator sigurnosnih kopija.
+`index.html`, `downloads/Laboratorij_pohrane_i_oporavka.html` i povijesna poveznica `downloads/RAID_simulator.html` bajtno su jednake datoteke. Posljednja je kompatibilni naziv za ranije podijeljene poveznice. `downloads/Sigurnosne_kopije_simulator.html` sadrži samo samostalni simulator sigurnosnih kopija. `downloads/Upravljanje_diskovima_simulator.html` sadrži samostalni simulator diskova.
 
 Nema servisnog radnika/PWA. Za pouzdan offline rad treba preuzeti HTML. Mobilni pregled datoteke u nekim aplikacijama ne izvršava JavaScript; otvori je u pregledniku koji podržava lokalni HTML.
 
@@ -33,7 +36,20 @@ Nema servisnog radnika/PWA. Za pouzdan offline rad treba preuzeti HTML. Mobilni 
 
 Polazište je [zljixOS — NASTAVA.md](https://github.com/zljix/zljixOS/blob/main/source/NASTAVA.md). Svaka misija slijedi **Razumij → Pogledaj primjer → Isprobaj → Provjeri**. Učenik prvo upoznaje pojmove, prati riješeni slučaj, predviđa i izvodi sve uvjete pokusa pa odgovara na novi slučaj s ishodom i razlogom.
 
-Vođeno, samostalno i izazovno učenje imaju iste ciljeve i bodove, uz različitu pomoć. Pogrešna predviđanja ne kažnjavaju se. Ponavljanje već dovršenog zadatka ne umnaža XP. Završni izazov sigurnosnih kopija prikazuje rezultat tek nakon predaje; ponovljeni pokušaj koristi istu banku i nije neovisni standardizirani ispit.
+U RAID i backup području vođeno, samostalno i izazovno učenje imaju iste ciljeve i bodove, uz različitu pomoć. Područje diskova koristi jednu vođenu putanju s istim metodičkim slijedom i povratnom informacijom nakon pokušaja. Pogrešna predviđanja ne kažnjavaju se. Ponavljanje već dovršenog zadatka ne umnaža XP. Završni izazov sigurnosnih kopija prikazuje rezultat tek nakon predaje; ponovljeni pokušaj koristi istu banku i nije neovisni standardizirani ispit.
+
+## Model diskova i datotečnih sustava
+
+Simulator upravlja isključivo virtualnim podatkovnim diskovima. Ne pristupa fizičkim diskovima, ne izvršava sustavske naredbe i ne mijenja korisnikove datoteke. Slobodno istraživanje obuhvaća diskove 32 GiB, 64 GiB i 3 TiB; sistemski C: prikazan je kao zaštićen.
+
+- MBR koristi model s logičkim sektorima od 512 B, do 2 TiB adresabilnog prostora i četiri primarne particije. Proširene i logičke particije nisu modelirane. GPT dopušta do 128 particija po Windows modelu.
+- Stvaranje particije ostavlja je u RAW stanju. Formatiranjem nastaje datotečni sustav, a pridruživanjem jedinstvenog slova od D: do Z: pristup volumenu. Uklanjanje slova čuva sadržaj; brisanje particije ili formatiranje u modelu uklanja pristup postojećim datotekama.
+- FAT32 ograničava jednu datoteku na točno 4 GiB − 1 B. exFAT i NTFS dopuštaju veće datoteke ako ima dovoljno prostora. Model zanemaruje metapodatke, poravnanje, klastere i zasebna ograničenja alata za formatiranje.
+- Fragmentacija prikazuje 24 logička bloka i broj odsječaka datoteke. Defragmentacija HDD-a preslaguje blokove bez promjene sadržaja ili slobodnog kapaciteta. Simulirana SSD optimizacija/TRIM ne preslaguje blokove i nije mjerenje stvarnog uređaja.
+
+Šest misija vodi od inicijalizacije do fragmentacije. Prije oba uvjeta pokusa učenik predviđa ishod bez bodovanja, zatim uspoređuje opažanja i provjerava novi slučaj kroz ishod i razlog. Točan cilj zaključava se; ispravci ne umanjuju osvojive bodove. Izvoz odvojeno prikazuje točnost prvih odgovora, broj pokušaja i prvi/zadnji zabilježeni odabir predviđanja.
+
+**Praktična misija /30** priprema dva virtualna diska (16 i 24 GiB), oba GPT, po jednu particiju preko cijelog diska, redom exFAT/D: i NTFS/E:, te po jednu testnu datoteku od 5 GiB. Kriteriji se računaju iz aktualnog stanja; predaja čuva rezultat i snimku dokaza. Riječ je o prilagodbi diskovnog dijela [ogledne praktične provjere OS-a](https://github.com/zljix/modularna/blob/main/portal.json), a ne o cijeloj provjeri virtualnog stroja i instalacije Windowsa. Bodovi ove misije nisu preuzeti kao službeno školsko bodovanje.
 
 ## Model sigurnosnih kopija
 
@@ -61,13 +77,23 @@ Model prikazuje poznate nedostupne položaje, jedan od mogućih rasporeda parite
 
 ## Napredak i školska računala
 
-Postojeći RAID lokalni zapis `raid-laboratorij-2026-v1` ostaje sačuvan na istoj domeni. Sigurnosne kopije koriste zasebni `backup-laboratorij-2026-v1`. Mrežni rad ostaje u istom profilu preglednika; privatni način rada ili ograničenja lokalnih datoteka mogu onemogućiti trajno spremanje. Aplikacija o tome prikazuje upozorenje gdje je podržano.
+Postojeći RAID lokalni zapis `raid-laboratorij-2026-v1` ostaje sačuvan na istoj domeni. Sigurnosne kopije koriste zasebni `backup-laboratorij-2026-v1`, a diskovi `zljix-diskovi-2026-v1`. Mrežni rad ostaje u istom profilu preglednika; privatni način rada ili ograničenja lokalnih datoteka mogu onemogućiti trajno spremanje. Aplikacija o tome prikazuje upozorenje gdje je podržano.
 
 U RAID području ime se unosi kroz **Moj rad**, a JSON je izvještaj za predaju; nema uvoza. Prije drugog učenika treba izvesti rad i obrisati lokalni napredak. Sama promjena imena ne stvara novi rad.
 
 Područje sigurnosnih kopija ima početni unos imena ili dogovorene oznake, **Novi učenik**, JSON izvoz/uvoz, nastavak završnog izazova i ispis. Slobodni simulator može se koristiti bez imena. Odabiri slobodnog simulatora traju tijekom otvorene sesije; nakon ponovnog otvaranja započinju iz početnog stanja.
 
+Područje diskova sprema rezultate misija i stanje praktične misije u lokalnu pohranu. Slobodni simulator diskova i fragmentacije traje u trenutačnoj sesiji. JSON izvoz služi predaji; uvoz diskovnog izvještaja nije implementiran. Promjena učenika briše samo napredak tog područja nakon potvrde.
+
 Aplikacija ne šalje imena ni odgovore na poslužitelj. Lokalni zapisi mogu se promijeniti; XP i ime nisu službena ocjena, autentikacija ili dokaz samostalnosti. Prije zamjene učenika sačuvaj njegov izvještaj.
+
+## Promjene u 2.1.0
+
+- Dodano treće područje **Diskovi i datotečni sustavi** i izravna poveznica `#diskovi`.
+- Ugrađene sve aktivnosti novog samostalnog simulatora, šest misija i praktična misija.
+- Ažurirana glavna stranica i obje postojeće poveznice za preuzimanje cijelog laboratorija; dodano samostalno preuzimanje diskova.
+- Očuvani postojeći RAID i backup modeli, izvještaji i ključevi lokalnog napretka.
+- Dodane provjere diskovnog modela, bodovanja, izvoza i navigacije kroz tri područja.
 
 ## Promjene u 2.0.0
 
@@ -98,6 +124,7 @@ Aplikacija ne šalje imena ni odgovore na poslužitelj. Lokalni zapisi mogu se p
 GitHub Pages objavljuje granu `main`, mapu `/`. Promjena aplikacije i preuzimanja objavljuje se u jednom commitu.
 
 - `node tests/verify.cjs`: postojeće RAID provjere rekonstrukcije, učeničkih misija i čistog izvoza.
+- `node tests/disk-model.cjs`: 199 provjera diskovnog modela i 70 provjera događaja, svih misija, praktične misije i izvoza u simuliranom DOM okruženju. To nije vizualni test preglednika.
 - `node tests/backup-model.cjs`: 5.671 provjera kopija, svih podskupova odabira i kombinacija gubitaka, brisanja i obnove iz neovisnog kataloga.
 - `tests/integration.py`: Playwright provjera prebacivanja područja, očuvanja napretka, čistog preuzimanja, rada bez mreže i mobilnog prikaza. Potrebni su Python, Playwright i Chromium; putanja preglednika može se zadati varijablom `BROWSER_EXECUTABLE`.
 

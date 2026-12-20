@@ -68,7 +68,7 @@ with sync_playwright() as p:
         page.goto(source.as_uri())
         page.wait_for_selector('#areaSwitch')
         check('new application title', page.title() == 'Laboratorij pohrane i oporavka')
-        check('version 2.0.0', page.locator('meta[name=app-version]').get_attribute('content') == '2.0.0')
+        check('version 2.1.0', page.locator('meta[name=app-version]').get_attribute('content') == '2.1.0')
         math_result = page.evaluate('testResult')
         check('existing RAID mathematics', not math_result['failures'], math_result)
         check('legacy RAID storage key', page.evaluate('STORE') == 'raid-laboratorij-2026-v1')
@@ -166,6 +166,41 @@ with sync_playwright() as p:
         check('printing RAID hides backup host', page.locator('#backupHost').is_hidden())
         page.emulate_media(media='screen')
         switch(page, 'kopije')
+        # Third area: same mounted frame, current disk evidence, and separate local state.
+        switch(page, 'diskovi')
+        page.wait_for_function('document.getElementById("diskFrame").getAttribute("srcdoc")?.length > 1000')
+        disk_ui = page.frame_locator('#diskFrame')
+        disk_frame = page.locator('#diskFrame').element_handle().content_frame()
+        disk_ui.locator('main').wait_for()
+        check('disk area has separate storage key', disk_frame.evaluate('KEY') == 'zljix-diskovi-2026-v1')
+        check('backup hidden when disk area is active', page.locator('#backupHost').is_hidden())
+        disk_ui.locator('nav [data-nav=practice]').click()
+        disk_ui.locator('#name').fill('QA-DISKS-LOCAL-ONLY-4938')
+        disk_ui.locator('[data-action=setname]').click()
+        for number, fsname, drive in [(1, 'exFAT', 'D'), (2, 'NTFS', 'E')]:
+            disk_ui.locator('[data-action=pickdisk][data-disk="' + str(number) + '"]').click()
+            disk_ui.locator('#style').select_option('GPT')
+            disk_ui.locator('[data-action=init]').click()
+            disk_ui.locator('[data-action=create]').click()
+            disk_ui.locator('#fs').select_option(fsname)
+            disk_ui.locator('[data-action=format]').click()
+            disk_ui.locator('#letter').select_option(drive)
+            disk_ui.locator('[data-action=letter]').click()
+            disk_ui.locator('#fsize').select_option('5368709120')
+            disk_ui.locator('[data-action=write]').click()
+        check('disk practical task 30 from real model state', disk_frame.evaluate('pracScore()') == 30)
+        disk_ui.locator('[data-action=submitpractice]').click()
+        check('disk submission preserved', disk_frame.evaluate('state.practiceChecks.best') == 30)
+        switch(page, 'kopije'); switch(page, 'diskovi')
+        check('disk practical work survives switches', disk_frame.evaluate('pracScore()') == 30)
+        disk_ui.locator('nav [data-nav=report]').click()
+        with page.expect_download() as job:
+            disk_ui.locator('[data-action=export]').click()
+        disk_report_path = artifacts / 'disk-report.json'
+        job.value.save_as(disk_report_path); downloads.append(str(disk_report_path))
+        disk_report = json.loads(disk_report_path.read_text())
+        check('disk JSON export contains submission evidence', disk_report['practical']['submissions']['best'] == 30)
+        switch(page, 'kopije')
         # Export must contain authored resources only, not current DOM or pupil data.
         marker = 'QA-RUNTIME-DOM-INJECTION-4938'
         page.evaluate('(marker)=>{const a=document.createElement("aside");a.textContent=marker;a.style.display="none";document.body.appendChild(a);const s=document.createElement("style");s.textContent="/* "+marker+" */";document.head.appendChild(s)}', marker)
@@ -181,7 +216,7 @@ with sync_playwright() as p:
         check('download excludes injected runtime DOM', marker.encode() not in raw)
         check('download includes backup code and storage key', b'backup-laboratorij-2026-v1' in raw)
         check('no source loading requests for embedded document', not any(url.startswith(('https:', 'http:')) for url in requests))
-        # A fresh context proves that the downloaded file has both apps offline and no embedded work.
+        # A fresh context proves that the downloaded file has all three apps offline and no embedded work.
         clean = browser.new_context(viewport={'width': 1365, 'height': 1000}, offline=True)
         offline = clean.new_page(); offline.on('pageerror', lambda e: errors.append(str(e)))
         offline.on('request', lambda r: requests.append(r.url))
@@ -197,14 +232,22 @@ with sync_playwright() as p:
         check_frame_height(offline, 'downloaded simulator')
         offline.screenshot(path=str(artifacts / 'integration-desktop.png'), full_page=True)
         offline.set_viewport_size({'width': 390, 'height': 844})
-        for area in ['raid', 'kopije']:
+        for area in ['raid', 'kopije', 'diskovi']:
             switch(offline, area)
             if area == 'raid':
                 offline.locator('#raidNav [data-nav=lab]').click()
-            else:
+            elif area == 'kopije':
                 fresh_inner.locator('nav [data-nav=lab]').click()
                 check_frame_height(offline, 'mobile simulator')
                 check('mobile iframe no document horizontal overflow', frame_obj(offline).evaluate('document.documentElement.scrollWidth <= innerWidth'))
+            else:
+                mobile_disk = offline.frame_locator('#diskFrame')
+                mobile_disk.locator('main').wait_for()
+                mobile_disk_frame = offline.locator('#diskFrame').element_handle().content_frame()
+                check('mobile disk iframe no document horizontal overflow', mobile_disk_frame.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+                offline.wait_for_timeout(120)
+                height = mobile_disk_frame.evaluate('Math.ceil(document.body.getBoundingClientRect().height)')
+                check('mobile disk iframe height fits content', offline.locator('#diskFrame').bounding_box()['height'] >= height)
             check('mobile outer document no horizontal overflow ' + area, offline.evaluate('document.documentElement.scrollWidth <= innerWidth'))
         offline.screenshot(path=str(artifacts / 'integration-mobile.png'), full_page=True)
         check('no browser JavaScript errors', not errors, errors)

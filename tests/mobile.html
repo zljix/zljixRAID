@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Provjera pomicanja na uskim zaslonima</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:fit-content;padding:12px;background:#eef2f6;color:#102943;font:14px/1.4 system-ui,sans-serif}
+main{display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap}
+p{margin:0 0 8px}article{max-width:100%}iframe{display:block;max-width:100%;border:0;outline:1px solid #aebac9}
+output{float:right;font-variant-numeric:tabular-nums}output[data-end=true]{color:#065f46;font-weight:700}
+</style>
+</head>
+<body>
+<p>Pomakni svaki prikaz do dna. Provjeri možeš li dohvatiti sve kontrole i vratiti se na početak.</p>
+<main>
+<article><p><strong>Diskovi · 440 px</strong><output></output></p>
+<iframe title="Diskovi na 440 px" src="../index.html?v=2.2.2#diskovi" width="440" height="824"></iframe></article>
+<article><p><strong>Sigurnosne kopije · 390 px</strong><output></output></p>
+<iframe title="Sigurnosne kopije na 390 px" src="../index.html?v=2.2.2#kopije" width="390" height="790"></iframe></article>
+</main>
+<script>
+// This manual test only observes the scroll range. It never advances the page.
+for(const view of document.querySelectorAll("iframe")){
+  const result=view.parentElement.querySelector("output");
+  const ready=()=>{
+    try{
+      const win=view.contentWindow, doc=view.contentDocument;
+      if(!doc||!doc.body||doc.URL==="about:blank")return;
+      const update=()=>{
+        const max=doc.scrollingElement.scrollHeight-win.innerHeight, pos=Math.round(win.scrollY);
+        const reached=max>0&&pos>=max-1;
+        result.dataset.end=String(reached);
+        result.textContent=(reached?"Dno · ":"")+pos+" / "+max+" px";
+      };
+      win.addEventListener("scroll",update,{passive:true});
+      new ResizeObserver(update).observe(doc.body);
+      update();
+    }catch{result.textContent="Ručna provjera"}
+  };
+  if(view.contentDocument?.readyState==="complete"&&view.contentDocument.URL!=="about:blank")ready();
+  else view.addEventListener("load",ready,{once:true});
+}
+</script>
+</body></html>

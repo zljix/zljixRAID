@@ -56,7 +56,55 @@ assert.equal(run('standaloneHTML()'),html,'Download must equal the clean authore
 assert(!run('standaloneHTML()').includes('Test Učenik'),'Do not embed learner name in app download');
 console.log('Clean offline export excludes live DOM and learner data: PASS.');
 assert.equal(run('document.body.dataset.area'),'raid');
-click({area:'diskovi'});assert.equal(run('activeArea'),'diskovi');assert.equal(nodes.main.hidden,true);assert.equal(nodes.diskHost.hidden,false);assert.equal(nodes.backupHost.hidden,true);assert.equal(nodes.diskFrame.srcdoc,run('DISK_HTML'));
-const source=nodes.diskFrame.srcdoc;click({area:'kopije'});assert.equal(nodes.backupHost.hidden,false);assert.equal(nodes.diskHost.hidden,true);assert.equal(nodes.backupFrame.srcdoc,run('BACKUP_HTML'));
-click({area:'raid'});assert.equal(nodes.main.hidden,false);assert.equal(nodes.diskHost.hidden,true);click({area:'diskovi'});assert.equal(nodes.diskHost.hidden,false);assert.equal(nodes.diskFrame.srcdoc,source);assert.equal(run('score()'),600);
-console.log('Three-area navigation, embedded source, clean standalone reconstruction, previous RAID session preservation: PASS');
+assert.doesNotMatch(html,/<iframe\b|\bsrcdoc=|scrolling="no"|height:\s*720px|\bpostMessage\(|touch-action:\s*none|\.preventDefault\(\)/i);
+assert.match(html,/\.backup-host\{[^}]*overflow:visible/);
+for (const id of ['diskHost','backupHost']) {
+  const host=node(id);
+  host.isConnected=true;
+  host.getBoundingClientRect=()=>({top:130});
+  host.attachShadow=opts=>{
+    assert.equal(opts.mode,'open');assert(!host.shadowRoot);
+    const handlers={}, elements={};
+    const getElementById=k=>elements[k]??(elements[k]={
+      value:'', textContent:'', innerHTML:'', isConnected:true,
+      getBoundingClientRect:()=>({top:1250}),classList:{toggle(){}},setAttribute(){}
+    });
+    return host.shadowRoot={host,innerHTML:'',querySelectorAll:()=>[],getElementById,
+      addEventListener:(k,fn)=>handlers[k]=fn,
+      press:(dataset={},id='')=>handlers.click({target:{closest:()=>({dataset,id,disabled:false})}})
+    };
+  };
+}
+node('areaSwitch').getBoundingClientRect=()=>({height:66});
+let scrolled=null;
+Object.assign(context.window,{innerWidth:440,scrollY:110,scrollTo:(x,y)=>{scrolled=y}});
+click({area:'diskovi'});
+assert.equal(run('activeArea'),'diskovi');assert(nodes.main.hidden);assert(!nodes.diskHost.hidden);assert(nodes.backupHost.hidden);
+const disks=nodes.diskHost.shadowRoot;
+assert.match(disks.innerHTML,/sim-content embedded/);
+const diskMain=disks.getElementById('main');
+assert.match(diskMain.innerHTML,/Radna površina diskova/);
+assert.match(diskMain.innerHTML,/Usporedba datotečnih sustava/);
+disks.press({action:'pickdisk',disk:'2'});
+assert.equal(scrolled,110+1250-66-8);
+disks.getElementById('style').value='GPT';
+disks.press({action:'init'});
+assert.match(diskMain.innerHTML,/Disk 2 koristi GPT/);
+const work=diskMain.innerHTML;
+click({area:'kopije'});assert(!nodes.backupHost.hidden);assert(nodes.diskHost.hidden);
+const copies=nodes.backupHost.shadowRoot;
+assert.notEqual(copies,disks);
+const copyMain=copies.getElementById('main');
+assert.match(copyMain.innerHTML,/studentStart/);
+copies.press({nav:'lab'});
+assert.match(copyMain.innerHTML,/id="restore"/);
+assert.equal(scrolled,110+130-66-8);
+click({area:'raid'});assert(!nodes.main.hidden);assert(nodes.diskHost.hidden);assert(nodes.backupHost.hidden);
+click({area:'diskovi'});assert(!nodes.diskHost.hidden);assert.equal(nodes.diskHost.shadowRoot,disks);
+assert.equal(diskMain.innerHTML,work);assert.equal(run('score()'),600);
+click({area:'kopije'});assert.equal(nodes.backupHost.shadowRoot,copies);
+assert.match(copyMain.innerHTML,/id="restore"/);
+assert.equal(run('standaloneHTML()'),html);
+assert.equal(fs.readFileSync(require('node:path').join(__dirname,'..','downloads','Laboratorij_pohrane_i_oporavka.html'),'utf8'),html);
+assert.equal(fs.readFileSync(require('node:path').join(__dirname,'..','downloads','RAID_simulator.html'),'utf8'),html);
+console.log('Single-page scrolling, mobile jump targets, preserved area state and clean offline copies: PASS');

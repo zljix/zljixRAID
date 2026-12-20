@@ -1,4 +1,4 @@
-# Laboratorij pohrane i oporavka · 2.2.1
+# Laboratorij pohrane i oporavka · 2.2.2
 
 Zajednički nastavni laboratorij na hrvatskom za **RAID i dostupnost podataka**, **sigurnosne kopije i povrat** te **diskove i datotečne sustave**. Učenik prati mehanizam, predviđa ishod, uspoređuje uvjete i provjerava razumijevanje.
 
@@ -100,6 +100,10 @@ Područje diskova sprema rezultate misija i stanje praktične misije u lokalnu p
 
 Aplikacija ne šalje imena ni odgovore na poslužitelj. Lokalni zapisi mogu se promijeniti; XP i ime nisu službena ocjena, autentikacija ili dokaz samostalnosti. Prije zamjene učenika sačuvaj njegov izvještaj.
 
+## Promjene u 2.2.2
+
+U glavnom laboratoriju diskovi i sigurnosne kopije sada su dio iste stranice kao RAID. Visina se prilagođava sadržaju bez ugniježđenog okvira i ručnog mjerenja visine. Otvaranje kontrola i promjena orijentacije zaslona ostavljaju sve dijelove stranice dostupnima. Pri prelasku između područja zadržavaju se otvoreni rad i odgovori. Samostalne datoteke i ključevi za napredak ostaju isti.
+
 ## Promjene u 2.2.1
 
 Preuzimanje JSON izvještaja iz ugrađenih kartica diskova i sigurnosnih kopija pokreće glavni dokument. Samostalni simulator diskova 1.1.1 omogućuje i ručni prijenos JSON teksta kroz **Moj rad**, uz iste provjere pri uvozu.
@@ -144,6 +148,8 @@ Preuzimanje JSON izvještaja iz ugrađenih kartica diskova i sigurnosnih kopija 
 
 ## Provjere i objava
 
+Nakon promjene samostalnog simulatora diskova ili kopija pokreni `python3 tools/sync_areas.py` iz korijena repozitorija. Skripta usklađuje ugrađene dijelove, početnu stranicu i obje kopije za preuzimanje. Za provjeru bez pisanja služi `python3 tools/sync_areas.py --check`.
+
 GitHub Pages objavljuje granu `main`, mapu `/`. Promjena aplikacije i preuzimanja objavljuje se u jednom commitu.
 
 - `node tests/verify.cjs`: postojeće RAID provjere rekonstrukcije, učeničkih misija i čistog izvoza.
@@ -152,6 +158,7 @@ GitHub Pages objavljuje granu `main`, mapu `/`. Promjena aplikacije i preuzimanj
 - `node tests/workspace.cjs` provjerava radne primjere, granične veličine, kopiranje, premještanje, razine pomoći i uvoz obaju pokusa oporavka.
 - `node tests/recovery.cjs` provjerava obje vrste gubitka, pogrešne verzije, zamjenu diska, obnovu, ponovnu izgradnju stanja i rad bez lokalnog spremanja.
 - `node tests/disk-import.cjs` provjerava stariji format izvještaja, bodovanje iz dokaza i odbijanje neispravnog uvoza bez promjene rada.
-- `tests/integration.py`: Playwright provjera prebacivanja područja, očuvanja napretka, čistog preuzimanja, rada bez mreže i mobilnog prikaza. Potrebni su Python, Playwright i Chromium; putanja preglednika može se zadati varijablom `BROWSER_EXECUTABLE`.
+- `tests/mobile.html` prikazuje širine od 440 i 390 px za ručnu provjeru pomicanja. Na dnu prikaza provjeri odgovara li položaj maksimalnom pomaku. Okviri za zadavanje širine postoje samo na ovoj testnoj stranici.
+- `tests/integration.py` uključuje povlačenje dodirom u mobilnom prikazu Chromiuma te ostale provjere. Playwright provjera prebacivanja područja, očuvanja napretka, čistog preuzimanja, rada bez mreže i mobilnog prikaza. Potrebni su Python, Playwright i Chromium; putanja preglednika može se zadati varijablom `BROWSER_EXECUTABLE`.
 
 Testovi pri izradi sigurnosnih kopija dodatno su obuhvatili 626 DOM provjera i 50 provjera u pregledniku kroz cijeli učenički tijek. Testovi ne predstavljaju mjerenje stvarnih diskova ili vremena oporavka.

@@ -68,7 +68,7 @@ with sync_playwright() as p:
         page.goto(source.as_uri())
         page.wait_for_selector('#areaSwitch')
         check('new application title', page.title() == 'Laboratorij pohrane i oporavka')
-        check('version 2.1.0', page.locator('meta[name=app-version]').get_attribute('content') == '2.1.0')
+        check('version 2.2.0', page.locator('meta[name=app-version]').get_attribute('content') == "2.2.0")
         math_result = page.evaluate('testResult')
         check('existing RAID mathematics', not math_result['failures'], math_result)
         check('legacy RAID storage key', page.evaluate('STORE') == 'raid-laboratorij-2026-v1')
@@ -201,6 +201,38 @@ with sync_playwright() as p:
         disk_report = json.loads(disk_report_path.read_text())
         check('disk JSON export contains submission evidence', disk_report['practical']['submissions']['best'] == 30)
         switch(page, 'kopije')
+        # Same free capacity, different physical adjacency.
+        switch(page, 'diskovi')
+        disk_ui.locator('nav [data-nav=lab]').click()
+        def disk_action(action):
+            disk_ui.locator('[data-action="'+action+'"]').click()
+        for case, expected in [('sizeA', 16384), ('sizeB', 12288)]:
+            disk_ui.locator('#preset').select_option(case)
+            disk_action('loadpreset')
+            disk_ui.locator('#amount').fill('4096')
+            disk_action('extend')
+            check('NTFS '+case, disk_frame.evaluate('current(lab).p.len') == expected)
+            check('NTFS file intact '+case, disk_frame.evaluate('used(current(lab).p)===5368709120n'))
+        disk_ui.locator('#preset').select_option('video')
+        disk_action('loadpreset')
+        disk_action('move')
+        check('failed move intact', disk_frame.evaluate('current(lab).p.files.length===1 && !lab.message.ok'))
+        disk_ui.locator('nav [data-nav=recovery]').click()
+        for step in ['copy1','edit','copy2','unplug','incident','E','verify','connect','F2','verify','next','incident','open','replace','rebuild','verify']:
+            if step == 'incident':
+                disk_ui.locator('#recPredict').select_option('yes')
+            disk_action('rec-'+step)
+        check('verified both recovery paths', disk_frame.evaluate('recoveryReport().completed') == 2)
+        disk_ui.locator('nav [data-nav=report]').click()
+        with page.expect_download() as job:
+            disk_action('export')
+        merged = artifacts / 'disk-recovery.json'
+        job.value.save_as(merged)
+        disk_action('newstudent')
+        disk_ui.locator('#diskImport').set_input_files(str(merged))
+        disk_ui.get_by_text('Rad je uvezen.', exact=False).wait_for()
+        check('imported work', disk_frame.evaluate('recoveryReport().completed===2 && pracScore()===30 && state.practiceChecks.best===30'))
+        switch(page, 'kopije')
         # Export must contain authored resources only, not current DOM or pupil data.
         marker = 'QA-RUNTIME-DOM-INJECTION-4938'
         page.evaluate('(marker)=>{const a=document.createElement("aside");a.textContent=marker;a.style.display="none";document.body.appendChild(a);const s=document.createElement("style");s.textContent="/* "+marker+" */";document.head.appendChild(s)}', marker)
@@ -212,7 +244,7 @@ with sync_playwright() as p:
         raw = export_path.read_bytes()
         check('canonical combined download filename', export_path.name == 'Laboratorij_pohrane_i_oporavka.html')
         check('download byte-for-byte equals clean authored index', raw == source.read_bytes(), {'download': len(raw), 'source': source.stat().st_size})
-        check('download excludes current learner names', learner.encode() not in raw and old['name'].encode() not in raw)
+        check('download excludes current learner names', learner.encode() not in raw and old['name'].encode() not in raw and b'QA-DISKS-LOCAL-ONLY-4938' not in raw)
         check('download excludes injected runtime DOM', marker.encode() not in raw)
         check('download includes backup code and storage key', b'backup-laboratorij-2026-v1' in raw)
         check('no source loading requests for embedded document', not any(url.startswith(('https:', 'http:')) for url in requests))

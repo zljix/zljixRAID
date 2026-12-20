@@ -1,17 +1,92 @@
 <!doctype html>
 <html lang="hr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="1.0.0">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="app-version" content="1.1.0">
 <title>Diskovi i datotečni sustavi · Laboratorij pohrane</title>
 <style>
 :root{color-scheme:light;--bg:#edf2f7;--panel:#fff;--ink:#172538;--muted:#52657b;--line:#d5dfe9;--blue:#1264bc;--blue-soft:#e5f1ff;--green:#107348;--green-soft:#e2f5eb;--red:#a12e38;--red-soft:#fbe9e9;--amber:#885300;--amber-soft:#fff1cf;--purple:#6644a3;--purple-soft:#efe7ff;--nav:#102943}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}h1,h2,h3,h4,p{margin:0 0 12px}h1{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.03em}h2{font-size:24px;line-height:1.2}h3{font-size:19px;line-height:1.25}small,.small{font-size:13px;color:var(--muted)}header{background:var(--nav);color:white;padding:22px max(16px,calc((100vw - 1380px)/2));border-bottom:4px solid #3ba5ed}.head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.sub{color:#c3d9ec;margin:5px 0 0;font-size:14px}.score{background:#183c5b;border:1px solid #57728a;border-radius:10px;padding:10px 15px;min-width:145px}.score b{font-size:22px;display:block}nav{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 8px #162b4510}nav>div{max-width:1380px;margin:auto;padding:8px 16px;display:flex;gap:5px;flex-wrap:wrap}nav button{background:transparent;border-color:transparent}nav button.active{background:var(--blue-soft);color:#084e96;border-color:#accceb}main{max-width:1380px;padding:20px 16px 48px;margin:auto}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;margin-bottom:16px;box-shadow:0 2px 6px #19344a08;min-width:0}.row,.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tools{align-items:end;margin:12px 0}.space{flex:1}.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;min-width:0}.card h3{margin:4px 0 8px}.metric{background:#f7fafc;border:1px solid var(--line);border-radius:9px;padding:12px;flex:1;min-width:120px}.metric b{display:block;font-size:22px}.metric span{font-size:13px;color:var(--muted)}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #b5c5d5;border-radius:8px;background:#fff;color:var(--ink);padding:9px 13px;font-weight:650;line-height:1.2}button:hover:not(:disabled){background:var(--blue-soft);border-color:#91bce9}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.primary:hover:not(:disabled){background:#095094;color:#fff}.danger{color:var(--red);border-color:#efb5b8}.selected{background:var(--blue-soft);color:#084e96;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}:focus-visible{outline:3px solid #ec9d26;outline-offset:2px}input,select{border:1px solid #aebed0;padding:8px;border-radius:7px;min-height:40px;background:#fff;color:var(--ink);max-width:100%}input[type=number]{width:115px}label.field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:650}label.field input,label.field select{font-size:16px}.callout{border-left:4px solid var(--blue);background:var(--blue-soft);padding:12px 14px;border-radius:7px;margin:12px 0;overflow-wrap:anywhere}.good{border-color:var(--green);background:var(--green-soft);color:#095630}.bad{border-color:var(--red);background:var(--red-soft);color:#7d222a}.warn{border-color:#bb7800;background:var(--amber-soft);color:#684100}.tag{display:inline-block;font-size:12px;font-weight:750;border-radius:5px;padding:3px 7px;background:#e9eef4;color:#40546a}.tag.good{background:var(--green-soft);color:var(--green)}.disk{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.disk.selected-disk{border-color:#5b9bdb;box-shadow:0 0 0 1px #5b9bdb}.map{display:flex;gap:3px;min-height:88px;margin:10px 0;background:#d9e3ed;border-radius:8px;padding:3px;overflow-x:auto}.seg{display:flex;flex-direction:column;justify-content:center;min-width:68px;min-height:80px;text-align:left;overflow-wrap:anywhere;padding:8px;font-size:12px;gap:2px;box-shadow:none;border:2px solid transparent;border-radius:5px;flex-basis:0}.seg b{font-size:14px}.seg.part{background:#e5f1ff;border-top-color:#1264bc}.seg.raw{background:#fff1cf;border-top-color:#bb7800}.seg.free{background:repeating-linear-gradient(135deg,#e8edf2,#e8edf2 7px,#f6f8fa 7px,#f6f8fa 14px);border-top-color:#6a7c8f}.seg.blocked{background:#fbe9e9;border-top-color:#a12e38}.seg.selected{border:2px solid #1264bc;outline:1px solid #1264bc;outline-offset:-3px}.diskhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--line)}th{background:#f1f5f9}.stagebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0}.stagebar button{text-align:left;font-size:14px;min-height:55px}.stagebar button span{display:block;font-size:12px;color:var(--muted)}.question{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}.option{display:flex;align-items:start;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}.option:has(input:checked){background:var(--blue-soft);border-color:#8bb4e1}.option input{min-height:0;margin:5px 0 0;accent-color:var(--blue);flex:none}.progress{height:8px;background:#dce7f1;border-radius:9px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--blue)}.blockgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:10px 0}.block{display:flex;align-items:center;justify-content:center;min-height:36px;border:1px solid #a8b7c8;border-radius:5px;background:#f2f4f7;font-size:13px;font-weight:750}.file-A{background:#c9e6ff;color:#154674}.file-B{background:#f7dca8;color:#654300}.file-C{background:#d9c9fa;color:#42277b}.file-X{background:#b4e6cc;color:#085738}.file-D{background:#f6cbdb;color:#76284a}.log{max-height:160px;overflow:auto;margin:8px 0;padding-left:22px;color:var(--muted);font-size:13px}.seq{display:grid;gap:7px}.seq button{text-align:left}.muted{color:var(--muted)}.footer{font-size:13px;color:var(--muted);margin:18px 0}.wrap{overflow-wrap:anywhere}.filelist{margin:12px 0}.step{background:#f4f7fb;padding:12px;border-radius:8px;margin:12px 0}.step strong{color:var(--blue)}a{color:var(--blue)}[hidden]{display:none!important}.compact{margin-bottom:5px}.screenonly{}@media(max-width:980px){.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){header{padding:16px 12px}main{padding:12px 8px 32px}.panel{padding:12px}.cards,.columns{grid-template-columns:1fr}.stagebar{grid-template-columns:1fr 1fr}.blockgrid{grid-template-columns:repeat(6,minmax(0,1fr))}nav>div{padding:5px}nav button{font-size:13px;padding:9px 7px}.seg{min-width:65px}.score{min-width:0}.metric{min-width:100px}}@media print{body{background:#fff}nav,.screenonly,button,header .score{display:none!important}main{padding:0}.panel{box-shadow:none;break-inside:avoid}.split{display:block}}
+/* Odabrani raspon i kontrole ostaju jedan uz drugi. */
+body{overflow-wrap:anywhere}button,input,select,.field,.row>*,.tools>*,.scroll,.storage,.workgrid>*{min-width:0;max-width:100%}
+button,summary{touch-action:manipulation}
+header{padding:14px max(16px,calc((100vw - 1380px)/2))}
+header .score{padding:6px 12px}
+header .score b{font-size:18px}
+.embedded header{padding:9px 16px;background:#193d5b;border-bottom:0}
+.embedded .head{padding:0 2px;gap:8px}
+.embedded header h1{font-size:19px;letter-spacing:0}
+.embedded .sub{display:none}
+.embedded .score{border:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0}
+.embedded .score b{font-size:16px}
+nav button{font-size:15px}
+nav>div{gap:4px;padding-block:6px}
+main{padding-top:14px}
+h2{font-size:22px}
+.workspace{padding:16px 18px}
+.workspace h2,.workspace h3,.workspace h4{margin-bottom:5px}
+.workspace h4{margin-top:16px}
+.workspace .topTools{margin:0 0 14px;align-items:center;gap:8px}
+.topTools .tools{margin:0;align-items:center}
+.topTools .field{font-weight:500;flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px}
+.workspace button:not(.seg),#files button:not(.seg){font-size:14px;min-height:39px}
+.system{padding:7px 12px;background:#f2f6fa;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-radius:6px;border:1px solid var(--line)}
+.system .tag{margin-left:auto}
+.storage .disk{padding:9px 12px}
+.storage .map{margin-bottom:0;min-height:58px}
+.storage .seg{min-height:56px;padding:6px 10px;display:flex;flex-direction:row;gap:5px 12px;flex-wrap:wrap;align-items:center;justify-content:flex-start}
+.seg:hover:not(:disabled){outline:2px solid #235f93;outline-offset:-3px}
+.seg .meter{flex:1 1 100%;height:4px;background:#bfd3e9;border-radius:3px;overflow:hidden}
+.seg .meter i{height:100%;display:block;background:var(--blue)}
+.workgrid{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(355px,1fr);gap:18px;align-items:start}
+.inspector{background:#f8fafc;padding:16px}
+.inspector p{margin:8px 0}
+.inspector details,.importBox,.reportDetail{border-top:1px solid var(--line);margin-top:13px;padding:10px 0 0}
+summary{font-size:15px;cursor:pointer;font-weight:650;color:#144d82}
+summary:focus-visible{outline:2px solid var(--blue)}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 18px}
+.steps span{color:#53657a;padding:5px 3px;border-top:3px solid #b2c0cf;flex:1 1 auto;font-size:12px}
+.steps span.ready{color:#0a6141;border-color:#19835b}
+.steps span.now{color:#074f9a;border-color:#106bc8;font-weight:750}
+.goalNote{background:#f0f6fc;padding:12px;border:1px solid #d5e5f4;border-radius:8px}
+.mission-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mission-head .field{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}
+#reportstatus:not(:empty){margin:12px 0;display:block;padding:10px;background:#e6f3ff;color:#154674;font-weight:600}
+.importBox input{width:100%;max-width:420px}
+.transferTips{margin:8px 0}
+@media(max-width:900px){
+ .workgrid{grid-template-columns:1fr;gap:12px}
+ .embedded .head h1{font-size:16px}
+ .workspace{padding:12px}
+ .tools{gap:6px}
+ .topTools .space{display:none}
+ .storage .diskhead button{font-size:13px;min-height:36px;padding:6px 9px}
+}
+@media(max-width:640px){
+ .head{gap:6px}.embedded .score{gap:8px}
+ .embedded header{padding:8px 10px}
+ .embedded .score b{font-size:14px}
+ nav>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav button{min-height:40px;padding:6px 4px;font-size:13px}
+ .workspace .topTools{gap:8px}.topTools .tools{width:100%;align-items:end}
+ .topTools .field{flex:1 1 145px}
+ .topTools .field select{width:100%}
+ .inspector{padding:12px}
+ .storage .disk{padding:8px}
+ .storage .seg{padding:5px}
+ .steps span{font-size:11px}
+ .workspace h2{font-size:20px}
+ .stagebar button{padding:8px}
+ .stagebar button.selected{background:#d9ebff}
+ .metric b{font-size:18px}
+ th,td{font-size:13px;padding:8px 6px}
+}
+@media print{.screenonly{display:none!important}.panel{break-inside:auto}tr,.card{break-inside:avoid}header,.embedded header{background:white;color:#111}.scroll{overflow:visible}.footer{display:none}}
 </style></head>
 <body>
 <header><div class="head"><div><h1>Diskovi i datotečni sustavi</h1><p class="sub">Operacijski sustavi · Laboratorij pohrane i oporavka</p></div><div class="score" id="score" aria-live="polite"></div></div></header>
-<nav aria-label="Aktivnosti"><div><button data-nav="lab" class="active">Upravljanje diskovima</button><button data-nav="frag">Fragmentacija</button><button data-nav="missions">Misije učenja</button><button data-nav="practice">Praktična provjera</button><button data-nav="report">Moj rad</button></div></nav>
+<nav aria-label="Aktivnosti"><div><button data-nav="lab" class="active">Upravljanje diskovima</button><button data-nav="frag">Fragmentacija</button><button data-nav="missions">Misije učenja</button><button data-nav="practice">Praktična provjera</button><button data-nav="recovery">Od diska do povrata</button><button data-nav="report">Moj rad</button></div></nav>
 <main id="main"></main><noscript>Uključi JavaScript. Internet nije potreban.</noscript>
 <script id="disk-code">
 "use strict";
-const VERSION="1.0.0", KEY="zljix-diskovi-2026-v1", MIB=1048576n, GIB=1024, MBR_LIMIT=2097152, FATMAX=4294967295n;
+const VERSION="1.1.0", KEY="zljix-diskovi-2026-v1", MIB=1048576n, GIB=1024, MBR_LIMIT=2097152, FATMAX=4294967295n;
 const $=id=>document.getElementById(id), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])), num=v=>Number(v).toLocaleString("hr-HR",{maximumFractionDigits:2}), size=m=>m>=1048576?num(m/1048576)+" TiB":m>=1024?num(m/1024)+" GiB":num(m)+" MiB", bytes=b=>b%MIB===0n?size(Number(b/MIB)):b.toLocaleString("hr-HR")+" B";
 function ok(msg,extra={}){return {ok:true,msg,...extra}}function fail(msg){return {ok:false,msg}}
 function disk(id,capacity,medium="HDD"){return {id,capacity,medium,style:null,parts:[],next:1}}
@@ -23,7 +98,8 @@ function format(d,p,fs,label=""){if(!p||!d.parts.includes(p))return fail("Odaber
 function letter(disks,d,p,l){if(!p||!d.parts.includes(p)||!p.fs)return fail("Odaberi formatirani volumen.");l=String(l).toUpperCase();if(l!==""&&!/^[D-Z]$/.test(l))return fail("Odaberi slobodno slovo od D do Z. C: je rezervirano za sustav.");if(l&&disks.some(x=>x.parts.some(z=>z!==p&&z.letter===l)))return fail(l+": je već dodijeljeno drugom volumenu.");p.letter=l;return ok(l?"Dodijeljeno "+l+":.":"Uklonjeno slovo; volumen i datoteke ostaju.")}
 function remove(d,p){if(!p||!d.parts.includes(p))return fail("Odaberi postojeću particiju.");d.parts=d.parts.filter(x=>x!==p);return ok("Particija je uklonjena. Prostor je ponovno nealokiran; sadržaj više nije dostupan u modelu.")}
 function used(p){return p.files.reduce((a,f)=>a+BigInt(f.bytes),0n)}
-function write(p,name,b){if(!p?.fs)return fail("Volumen nije formatiran.");if(!p.letter)return fail("Pridruži slovo pogona za pristup u ovom modelu.");if(!name.trim()||b<1n)return fail("Unesi naziv i pozitivnu veličinu.");if(p.files.some(f=>f.name.toLowerCase()===name.trim().toLowerCase()))return fail("Datoteka s tim nazivom već postoji.");if(p.fs==="FAT32"&&b>FATMAX)return fail("FAT32 ne može pohraniti datoteku veću od 4 GiB − 1 B, čak ni uz dovoljno slobodnog prostora.");if(used(p)+b>BigInt(p.len)*MIB)return fail("Nema dovoljno slobodnog prostora na volumenu.");p.files.push({name:name.trim(),bytes:b.toString()});return ok("Datoteka "+name.trim()+" spremljena ("+bytes(b)+").")}
+function write(p,name,b){if(!p?.fs)return fail("Volumen nije formatiran.");if(!p.letter)return fail("Pridruži slovo pogona za pristup u ovom modelu.");if(typeof name!=="string"||!name.trim()||typeof b!=="bigint"||b<1n)return fail("Unesi naziv i pozitivnu veličinu.");if(!permittedFilename(name))return fail("Unesi valjan naziv datoteke za Windows bez putanje, završne točke, rubnih razmaka ili rezerviranih naziva poput CON.");
+if(p.files.some(f=>f.name.toLowerCase()===name.trim().toLowerCase()))return fail("Datoteka s tim nazivom već postoji.");if(p.fs==="FAT32"&&b>FATMAX)return fail("FAT32 ne može pohraniti datoteku veću od 4 GiB − 1 B, čak ni uz dovoljno slobodnog prostora.");if(used(p)+b>BigInt(p.len)*MIB)return fail("Nema dovoljno slobodnog prostora na volumenu.");p.files.push({name:name.trim(),bytes:b.toString()});return ok("Datoteka "+name.trim()+" spremljena ("+bytes(b)+").")}
 function newLab(){return {disks:[disk(1,32768),disk(2,65536,"SSD"),disk(3,3145728)],sel:1,part:null,gap:0,log:[],message:null}}
 function build(fs,capacity=16384){let d=disk(1,capacity);init(d,"GPT");let p=create(d,0,capacity).p;format(d,p,fs);letter([d],d,p,"D");return {d,p}}
 function fragNew(){return {blocks:Array(24).fill(null),medium:"HDD",log:[],message:null}}
@@ -54,13 +130,13 @@ default:throw new Error("Nepoznat pokus")}
 return {result,detail,visual}}
 function newPractice(){return {disks:[disk(1,16384),disk(2,24576)],sel:1,part:null,gap:0,log:[],message:null}}
 function blank(name=""){return {name,records:{},experiments:{},hints:{},practice:newPractice(),practiceChecks:{},started:new Date().toISOString()}}
-let storageOK=true, state=blank();try{let raw=localStorage.getItem(KEY);if(raw){const x=JSON.parse(raw);if(typeof x.name==="string"&&x.records&&x.experiments&&x.practice&&x.practiceChecks)state=x}}catch(e){storageOK=false}
+let storageOK=true,state=blank(),loadNotice="";
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch(e){storageOK=false}}
 const points={core:10,seq:20,compare:20,check0:10,check1:10,transfer:30};
 function recordKey(m,k){return m.id+":"+k}function done(m,k){return state.records[recordKey(m,k)]?.correct===true}
 function missionXP(m){return Object.entries(points).reduce((a,[k,n])=>a+(done(m,k)?n:0),0)}
 function xp(){return MISSIONS.reduce((a,m)=>a+missionXP(m),0)}
-function practicalCriteria(){let d1=state.practice.disks[0],d2=state.practice.disks[1],p1=d1.parts[0],p2=d2.parts[0];return [
+function practicalCriteria(practice=state.practice){let d1=practice.disks[0],d2=practice.disks[1],p1=d1.parts[0],p2=d2.parts[0];return [
 {title:"Oba dodatna diska inicijalizirana kao GPT",n:6,ok:d1.style==="GPT"&&d2.style==="GPT"},
 {title:"Disk 1: jedna particija preko svih 16 GiB",n:4,ok:d1.parts.length===1&&p1?.start===0&&p1?.len===d1.capacity},
 {title:"Disk 2: jedna particija preko svih 24 GiB",n:4,ok:d2.parts.length===1&&p2?.start===0&&p2?.len===d2.capacity},
@@ -75,8 +151,8 @@ const titleStages=["Razumij","Pogledaj primjer","Isprobaj A/B","Provjeri"];
 function announce(){if(window.parent!==window){requestAnimationFrame(()=>window.parent.postMessage({channel:"pohrana-disks-bridge-v1",type:"height",height:Math.ceil(document.body.getBoundingClientRect().height)},"*"))}}
 function scrollTop(){if(window.parent!==window)window.parent.postMessage({channel:"pohrana-disks-bridge-v1",type:"scroll",top:0},"*");else window.scrollTo(0,0)}
 function render(){document.querySelectorAll("nav button").forEach(b=>{b.classList.toggle("active",b.dataset.nav===nav);b.setAttribute("aria-current",b.dataset.nav===nav?"page":"false")});$("score").innerHTML='<small style="color:#c3d9ec">'+(state.name?esc(state.name):"Slobodno istraživanje")+'</small><b>'+xp()+' / 600 XP</b><small style="color:#c3d9ec">'+MISSIONS.filter(m=>missionXP(m)===100).length+' od 6 misija</small>';
-let content=nav==="lab"?renderLab(lab,false):nav==="frag"?renderFrag():nav==="missions"?renderMissions():nav==="practice"?renderPractice():renderReport();
-$("main").innerHTML=(!storageOK?'<div class="callout warn">Trajna lokalna pohrana nije dostupna. Rad je moguć; izvezi rezultate prije zatvaranja.</div>':"")+content+'<div class="footer">Simulacija · ne koristi stvarne diskove, datoteke ni sustavske naredbe. Izdanje '+VERSION+' · <a href="https://github.com/zljix/zljixOS/blob/main/source/NASTAVA.md" target="_blank" rel="noopener">metodika</a> · <a href="https://github.com/zljix/modularna/blob/main/portal.json" target="_blank" rel="noopener">OS katalog</a> · <a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-and-gpt-faq" target="_blank" rel="noopener">MBR/GPT</a> · <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison" target="_blank" rel="noopener">datotečni sustavi</a></div>';announce()}
+let content=nav==="lab"?renderLab(lab,false):nav==="frag"?renderFrag():nav==="missions"?renderMissions():nav==="practice"?renderPractice():nav==="recovery"?(state.name?renderRecovery():gate()):renderReport();
+$("main").innerHTML=(loadNotice?'<div class="callout warn">'+esc(loadNotice)+'</div>':"")+(!storageOK?'<div class="callout warn">Preglednik ne može trajno spremiti rad. Izvezi rezultate prije zatvaranja.</div>':"")+content+'<div class="footer">Simulacija · ne koristi stvarne diskove, datoteke ni sustavske naredbe. Izdanje '+VERSION+' · <a href="https://github.com/zljix/zljixOS/blob/main/source/NASTAVA.md" target="_blank" rel="noopener">metodika</a> · <a href="https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-and-gpt-faq" target="_blank" rel="noopener">MBR/GPT</a> · <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison" target="_blank" rel="noopener">datotečni sustavi</a> · <a href="https://learn.microsoft.com/en-us/windows-server/storage/disk-management/shrink-a-basic-volume" target="_blank" rel="noopener">smanjenje</a> · <a href="https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume" target="_blank" rel="noopener">proširenje</a></div>';announce()}
 function msg(r){return r?'<div role="status" class="callout '+(r.ok?"good":"bad")+'">'+esc(r.msg)+'</div>':""}
 function selectField(id,label,opts,value){return '<label class="field">'+esc(label)+'<select id="'+id+'">'+opts.map(([v,t])=>'<option value="'+esc(v)+'"'+(v===value?' selected':'')+'>'+esc(t)+'</option>').join("")+'</select></label>'}
 function field(id,label,val,type="text",extra=""){return '<label class="field">'+esc(label)+'<input id="'+id+'" type="'+type+'" value="'+esc(val)+'" '+extra+'></label>'}
@@ -84,22 +160,241 @@ function btn(label,action,attrs="",cls=""){return '<button type="button" class="
 function mapHtml(d,selected=null,interactive=false){let arr=[...d.parts.map(p=>({start:p.start,len:p.len,p})),...gaps(d).map(g=>({...g,free:true}))].sort((a,b)=>a.start-b.start);
 if(d.capacity>cap(d))arr.push({start:cap(d),len:d.capacity-cap(d),blocked:true});
 return '<div class="map" aria-label="Raspored diska '+d.id+'">'+arr.map(x=>{let p=x.p,cls=x.blocked?"blocked":x.free?"free":p.fs?"part":"raw",sel=selected?.sel===d.id&&(p?selected.part===p.id:x.free&&selected.part===null&&selected.gap===x.start);
-let inner='<b>'+esc(x.blocked?"Izvan MBR-a":x.free?"Nealokirano":(p.letter?p.letter+": ":"")+"P"+p.id)+'</b><span>'+esc(size(x.len))+'</span><span>'+esc(x.blocked?"Neadresabilno":x.free?"Od "+size(x.start):p.fs||"RAW")+'</span>'+(p?.label?'<span>'+esc(p.label)+'</span>':"");
+let inner='<b>'+esc(x.blocked?"Izvan MBR-a":x.free?"Nealokirano":(p.letter?p.letter+": ":"")+"P"+p.id)+'</b><span>'+esc(size(x.len))+'</span><span>'+esc(x.blocked?"Neadresabilno":x.free?"Od "+size(x.start):p.fs||"RAW")+'</span>'+(p?.label?'<span>'+esc(p.label)+'</span>':"")+(p?.fs?'<span>'+bytes(used(p))+' zauzeto</span><span class="meter"><i style="width:'+Math.min(100,Number(used(p))/Number(BigInt(p.len)*MIB)*100)+'%"></i></span>':"");
 let attr='class="seg '+cls+(sel?" selected":"")+'" style="flex-grow:'+x.len+'"';
 return interactive&&!x.blocked?'<button '+attr+' data-action="pick" data-disk="'+d.id+'" data-part="'+(p?p.id:"")+'" data-start="'+x.start+'" aria-pressed="'+Boolean(sel)+'">'+inner+'</button>':'<div '+attr+'>'+inner+'</div>'}).join("")+'</div>'}
 function diskView(d,L,interactive=true){let total=d.parts.reduce((n,p)=>n+p.len,0),free=gaps(d).reduce((n,g)=>n+g.len,0);return '<div class="disk '+(L?.sel===d.id?"selected-disk":"")+'"><div class="diskhead"><div><strong>Disk '+d.id+' · '+d.medium+'</strong> <span class="tag">'+(d.style||"Nije inicijaliziran")+'</span><div class="small">'+size(d.capacity)+' ukupno · '+size(total)+' u particijama · '+size(free)+' nealokirano'+(d.capacity>cap(d)?' · '+size(d.capacity-cap(d))+' izvan dosega MBR-a':'')+'</div></div>'+(interactive?btn("Odaberi disk","pickdisk",'data-disk="'+d.id+'"',"quiet"):"")+'</div>'+mapHtml(d,L,interactive)+'</div>'}
+function captureFields(){
+  if(!document.querySelectorAll)return [];
+  return [...document.querySelectorAll(".workspace input,.workspace select,#files input,#files select")].map(x=>[x.id,x.value]);
+}
+function restoreFields(old){
+  for(const [id,value] of old)if($(id))$(id).value=value;
+  if($("customSize"))$("customSize").hidden=$("fsize")?.value!=="custom";
+  announce();
+}
 function current(L){let d=L.disks.find(x=>x.id===L.sel)||L.disks[0],p=d.parts.find(x=>x.id===L.part),g=gaps(d).find(x=>x.start===L.gap);return {d,p,g}}
-function renderLab(L,isPractice){let {d,p,g}=current(L),available=g?.len??0;
-const intro=isPractice?"Radni prostor s dvama dodatnim virtualnim diskovima. Sistemski C: disk nije dostupan za uređivanje.":"Istraži kako OS organizira fizički prostor. Klikni disk, nealokirani raspon ili particiju, pa izvrši radnju; graf i tablice prikazuju posljedice.";
-return '<section class="panel"><div class="row"><div><h2>'+ (isPractice?"Virtualno upravljanje diskovima":"Radna površina diskova")+'</h2><p class="muted compact">'+intro+'</p></div><div class="space"></div>'+btn("Novi početak","resetlab",'',"danger")+'</div><div class="callout">Ovo je model osnovnih podatkovnih diskova. Nema pokretačkih, dinamičkih ili proširenih particija; kapacitet u MiB/GiB/TiB, bez prostora za metapodatke. Segmenti s minimalnom širinom radi čitljivosti nisu uvijek strogo proporcionalni.</div><div class="row"><div class="metric"><span>Virtualni diskovi</span><b>'+L.disks.length+'</b></div><div class="metric"><span>Particije</span><b>'+L.disks.reduce((n,x)=>n+x.parts.length,0)+'</b></div><div class="metric"><span>Formatirani volumeni</span><b>'+L.disks.reduce((n,x)=>n+x.parts.filter(p=>p.fs).length,0)+'</b></div></div><div class="split"><div><div class="disk"><strong>Disk 0 · sustav</strong> <span class="tag">Zaštićen</span><div class="map"><div class="seg part" style="flex-grow:1"><b>C:</b><span>Windows · NTFS</span><span>Sistemski volumen (neizmjenjiv)</span></div></div></div>'+L.disks.map(x=>diskView(x,L)).join("")+'<div class="small">Plavo = formatirano · žuto = RAW · sivo prugasto = nealokirano · crveno = prostor izvan MBR granice. Oznake ostaju čitljive bez razlikovanja boja.</div></div><div><div class="card"><h3>Odabrano: Disk '+d.id+(p?" · P"+p.id:"")+'</h3>'+msg(L.message)+'<div class="tools">'+selectField("style","Tablica particija",[["GPT","GPT"],["MBR","MBR"]],d.style||"GPT")+btn(d.style?"Promijeni stil":"Inicijaliziraj","init","","primary")+'</div><p class="small">Za promjenu stila model zahtijeva prazan disk.</p><hr style="border:0;border-top:1px solid var(--line)"><h4>Stvaranje particije</h4><p class="small">'+(g?'Odabrani nealokirani raspon: '+size(g.len):'Klikni nealokirani raspon u prikazu.')+'</p><div class="tools">'+field("plen","Veličina u MiB",available,"number",'min="1" step="1"')+btn("Stvori particiju","create",(!g||!d.style)?"disabled":"","primary")+'</div><p class="small">1 GiB = 1024 MiB.</p><hr style="border:0;border-top:1px solid var(--line)"><h4>Particija / volumen</h4>'+(p?'<div class="tools">'+selectField("fs","Datotečni sustav",[["NTFS","NTFS"],["exFAT","exFAT"],["FAT32","FAT32"]],p.fs||"NTFS")+field("label","Naziv volumena",p.label,"text",'maxlength="24"')+btn("Formatiraj","format","","primary")+'</div><p class="small">Formatiranje simulirano uklanja datoteke; ne mijenja veličinu particije.</p><div class="tools">'+selectField("letter","Slovo pogona",[["","Bez slova"],...Array.from({length:23},(_,i)=>[String.fromCharCode(68+i),String.fromCharCode(68+i)+":"])],p.letter)+btn("Primijeni slovo","letter",p.fs?"":"disabled")+'</div>'+btn("Ukloni particiju","remove","","danger"):'<p class="small">Odaberi postojeću particiju za formatiranje, slovo ili uklanjanje.</p>')+'</div></div></div></section><div class="split"><section class="panel"><h3>Datoteke i kapacitet volumena</h3>'+(p&&p.fs?'<div class="row"><div class="metric"><span>Volumen</span><b>'+esc(p.letter?p.letter+":":"bez slova")+' · '+p.fs+'</b></div><div class="metric"><span>Iskorišteno</span><b>'+bytes(used(p))+'</b></div><div class="metric"><span>Slobodno</span><b>'+bytes(BigInt(p.len)*MIB-used(p))+'</b></div></div><div class="progress"><i style="width:'+Math.min(100,Number(used(p))/Number(BigInt(p.len)*MIB)*100)+'%"></i></div><div class="tools">'+field("fname","Naziv datoteke","video.mp4","text",'maxlength="64"')+selectField("fsize","Veličina datoteke",[["1048576","1 MiB"],["3221225472","3 GiB"],["4294967295","4 GiB − 1 B"],["4294967296","4 GiB točno"],["5368709120","5 GiB"],["6442450944","6 GiB"],["17179869184","16 GiB"]],"5368709120")+btn("Simuliraj upis","write",p.letter?"":"disabled","primary")+'</div>'+(!p.letter?'<p class="small">Pridruži slovo za simulirani rad s datotekama.</p>':"")+'<div class="scroll"><table><thead><tr><th>Datoteka</th><th>Veličina</th><th>Radnja</th></tr></thead><tbody>'+(p.files.length?p.files.map((f,i)=>'<tr><td class="wrap">'+esc(f.name)+'</td><td>'+bytes(BigInt(f.bytes))+'</td><td>'+btn("Obriši","deletefile",'data-index="'+i+'"',"danger")+'</td></tr>').join(""):'<tr><td colspan="3">Volumen nema datoteka.</td></tr>')+'</tbody></table></div>':'<p>Odaberi formatirani volumen. RAW particija ne može pohranjivati datoteke u ovom modelu.</p>')+'</section><section class="panel"><h3>Dnevnik događaja</h3><ol class="log">'+(L.log.length?L.log.map(x=>'<li>'+esc(x)+'</li>').join(""):'<li>Nema izvršenih radnji.</li>')+'</ol><div class="callout warn">Brisanje particije i formatiranje u stvarnosti mogu dovesti do gubitka pristupa podacima. RAID nije sigurnosna kopija; prije takvih radnji provjeri neovisnu kopiju.</div></section></div><section class="panel"><h3>Usporedba datotečnih sustava</h3><div class="scroll"><table><thead><tr><th>Svojstvo</th><th>FAT32</th><th>exFAT</th><th>NTFS</th></tr></thead><tbody><tr><th>Jedna datoteka</th><td>4 GiB − 1 B</td><td>Veća od 4 GiB</td><td>Veća od 4 GiB</td></tr><tr><th>Windows ACL</th><td>Ne</td><td>Ne</td><td>Da</td></tr><tr><th>Dnevnik metapodataka</th><td>Ne</td><td>Ne</td><td>Da</td></tr><tr><th>Tipična namjena</th><td>Stariji uređaji, kompatibilnost</td><td>Razmjena velikih datoteka</td><td>Windows sistemski i podatkovni volumen</td></tr></tbody></table></div><p class="small">Stvarne najveće veličine volumena i datoteke ovise o implementaciji, klasterima i verziji OS-a. Windowsov alat za formatiranje može imati zasebna ograničenja izrade FAT32 volumena. U modelu nema tih ograničenja alata.</p></section>'}
+// Jedinica rasporeda particija je MiB. Veličine datoteka ostaju točni cijeli brojevi bajtova.
+function roomAfter(d,p){
+  return gaps(d).find(g=>g.start===p.start+p.len)?.len||0;
+}
+function shrinkRoom(p){
+  const min=Math.max(1,Number((used(p)+MIB-1n)/MIB));
+  return Math.max(0,p.len-min);
+}
+function changeSize(d,p,kind,amount){
+  if(!p||!d.parts.includes(p))return fail("Odaberi particiju na tom disku.");
+  if(!Number.isSafeInteger(amount)||amount<1)return fail("Unesi pozitivan cijeli broj MiB za promjenu.");
+  const old=p.len;
+  if(kind==="shrink"){
+    if(p.fs&&p.fs!=="NTFS")return fail("U ovom modelu smanjuješ NTFS ili praznu RAW particiju. FAT32 i exFAT nisu podržani.");
+    if(amount>shrinkRoom(p))return fail("Nakon smanjenja moraju ostati sve datoteke i najmanje 1 MiB. Najviše možeš oduzeti "+shrinkRoom(p)+" MiB.");
+    p.len-=amount;
+  }else if(kind==="extend"){
+    if(p.fs!=="NTFS")return fail("Za proširenje od ponuđenih formata koristi NTFS.");
+    if(amount>roomAfter(d,p))return fail("Desno uz ovu particiju raspoloživo je "+roomAfter(d,p)+" MiB. Ne možeš preskočiti drugu particiju ni uzeti prostor drugog diska.");
+    p.len+=amount;
+  }else return fail("Nepoznata promjena veličine.");
+  return ok("P"+p.id+" je promijenjena s "+size(old)+" na "+size(p.len)+". "+(p.fs?"Sadržaj je sačuvan. ":"")+"Desno je sada "+size(roomAfter(d,p))+" nealokirano.");
+}
+function permittedFilename(s){
+  return typeof s==="string"&&s.length>0&&s.length<=64&&s.trim()===s&&
+    !/[<>:"/\\|?*\x00-\x1f]|\.$/.test(s)&&!/^(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)/i.test(s);
+}
+function fileAmount(preset,raw,unit){
+  if(preset!=="custom")return /^\d{1,20}$/.test(preset)?BigInt(preset):0n;
+  if(!/^\d{1,20}$/.test(raw))return 0n;
+  return BigInt(raw)*({B:1n,KiB:1024n,MiB:MIB,GiB:1024n*MIB}[unit]||0n);
+}
+function relocateFile(L,source,index,target,move=false){
+  const f=source?.files[index];
+  if(!source?.letter||!f||!L.disks.some(d=>d.parts.includes(source)))return fail("Odaberi dostupnu izvornu datoteku.");
+  const dest=L.disks.flatMap(d=>d.parts).find(p=>p.letter&&p.letter===target);
+  if(!dest||source===dest)return fail("Odaberi drugi dostupan volumen.");
+  const result=write(dest,f.name,BigInt(f.bytes));
+  if(!result.ok)return fail(result.msg+" Izvor je ostao netaknut.");
+  if(move)source.files.splice(index,1);
+  const same=L.disks.some(d=>d.parts.includes(source)&&d.parts.includes(dest));
+  return ok(f.name+" · "+source.letter+": → "+dest.letter+":. "+(move?"Premještanje je dovršeno.":"Kopiranje je dovršeno.")+(same?" Oba su volumena na istom fizičkom disku. Kvar tog diska pogađa oba volumena.":""));
+}
+const examples=[
+ ["empty","Prazni diskovi"],["large","Disk od 3 TiB"],["sizeA","A · susjedni prostor"],["sizeB","B · razdvojeni prostor"],["video","Video od 5 GiB"]
+];
+function presetLab(which){
+  const L=newLab();L.scenario=which;
+  function volume(index,len,fs,l,label){
+    let d=L.disks[index];if(!d.style)init(d,"GPT");
+    const p=create(d,gaps(d).at(-1).start,len).p;
+    format(d,p,fs,label);letter(L.disks,d,p,l);return p;
+  }
+  if(which==="large"){L.sel=3;init(L.disks[2],"MBR")}
+  if(which==="sizeA"||which==="sizeB"){
+    const D=volume(0,12288,"NTFS","D","Rad");
+    write(D,"projekt.zip",5n*1024n*MIB);
+    const E=volume(0,8192,"NTFS","E","Arhiva");
+    write(E,"fotografije.zip",2n*1024n*MIB);
+    if(which==="sizeA")E.start=24576;
+    L.part=D.id;
+  }
+  if(which==="video"){
+    let D=volume(0,32768,"NTFS","D","Izvornik");
+    write(D,"video.mp4",5n*1024n*MIB);
+    volume(1,65536,"FAT32","E","Razmjena");L.part=D.id;
+  }
+  return L;
+}
+function scenarioNotice(L){
+  const d=L.disks[0],D=d.parts.find(x=>x.letter==="D"),E=L.disks[1].parts.find(x=>x.letter==="E");
+  let text="",passed=false;
+  switch(L.scenario){
+    case "large":
+      text="Na disku 3 trebaš jednu particiju od 2,5 TiB (2 621 440 MiB). Uoči crveni dio diska. Ispitaj zašto je potrebna druga tablica particija.";
+      passed=L.disks[2].style==="GPT"&&L.disks[2].parts.some(p=>p.len===2621440);break;
+    case "sizeA":case "sizeB":{
+      const a=L.scenario==="sizeA";
+      text="Na disku 1 imaš ukupno 12 GiB nealokiranog prostora. Predvidi možeš li povećati D: za 4 GiB (4096 MiB) bez brisanja E:. Otvori Promjena veličine na D: i iskušaj proširenje. Zatim učitaj primjer "+(a?"B":"A")+".";
+      const issued=L.observed;
+      if(issued!==undefined)text+=" U pokusu "+(a?"A":"B")+" proširenje "+(issued?"je uspjelo jer je slobodan raspon odmah desno od D:.":"nije uspjelo jer se između D: i nealokiranog prostora nalazi E:.");
+      passed=issued===a;break;
+    }
+    case "video":
+      text="Kopiraj video.mp4 s D: na E:. Zašto upis ne uspijeva iako ima dovoljno mjesta? Provjeri da je E: prazan, formatiraj ga kao exFAT pa ponovno kopiraj s D:.";
+      passed=E?.fs==="exFAT"&&[D,E].every(p=>p?.files.some(f=>f.name==="video.mp4"&&f.bytes==="5368709120"));break;
+    default:return "";
+  }
+  return '<div class="callout '+(passed?"good":"")+'">'+(passed?"<strong>Cilj ostvaren.</strong> ":"")+esc(text)+'</div>';
+}
+let previousLabs=[],workPanel="",support="normal";
+function resetWorkspace(){lab=newLab();frag=fragNew();previousLabs=[];workPanel="";support="normal"}
+function rememberLab(snapshot){
+  previousLabs.push(snapshot);
+  if(previousLabs.length>20)previousLabs.shift();
+}
+function lessonPath(d,p){
+  let steps=[["Tablica",d.style],["Particija",!!p],["Format",p?.fs],["Slovo",p?.letter],["Datoteka",p?.files.length]];
+  let current=steps.findIndex(x=>!x[1]);
+  return '<div class="steps" aria-label="Priprema odabranog raspona">'+steps.map(([t,done],i)=>'<span class="'+(done?"ready":current===i?"now":"")+'">'+(done?"✓ ":i+1+". ")+t+'</span>').join("")+'</div>';
+}
+function diskInspector(L,isPractice){
+  const {d,p,g}=current(L), stylePicker='<div class="tools">'+selectField("style","Tablica particija",[["GPT","GPT"],["MBR","MBR"]],d.style||"GPT")+btn(d.style?"Promijeni stil":"Inicijaliziraj","init",d.parts.length?"disabled":"","primary")+'</div>';
+  let content="";
+  if(!d.style){
+    content='<h4>Inicijalizacija</h4><p>Tablica particija bilježi gdje počinje i završava svaki dio diska. Izaberi stil pa inicijaliziraj disk.</p>'+stylePicker+'<p class="small">GPT u ovom modelu podržava do 128 particija. MBR uz sektore od 512 B podržava četiri primarne particije i adresira do 2 TiB.</p>';
+  }else if(!p){
+    if(!d.parts.length)content+=stylePicker;
+    if(g)content+='<h4>Stvaranje particije</h4><p>Odabrani nealokirani raspon ima <b>'+size(g.len)+'</b>. Upiši manji iznos ako želiš ostaviti mjesta za još jednu particiju.</p><div class="tools">'+field("plen","Veličina u MiB",g.len,"number",'min="1" step="1"')+btn("Stvori particiju","create","","primary")+'</div><p class="small">1 GiB = 1024 MiB. Za 12 GiB upiši 12288.</p>';
+    else content+='<p>Odaberi particiju na karti diska.</p>';
+    if(d.parts.length)content+='<p class="small">Promjena tablice u ovom modelu moguća je samo na disku bez particija.</p>';
+  }else{
+    const fmt='<div class="tools">'+selectField("fs","Datotečni sustav",[["NTFS","NTFS"],["exFAT","exFAT"],["FAT32","FAT32"]],p.fs||"NTFS")+field("label","Naziv volumena",p.label,"text",'maxlength="24"')+btn("Formatiraj","format","",p.fs?"danger":"primary")+'</div>';
+    if(!p.fs)content+='<h4>Formatiranje RAW particije</h4><p>RAW znači da particija još nema prepoznatljiv datotečni sustav. Odaberi kako će se na njoj organizirati datoteke.</p>'+fmt+'<p class="small">Za prijenos velikih datoteka prikladan je exFAT. Na Windowsovu radnom volumenu često se koristi NTFS. FAT32 ograničava veličinu jedne datoteke na 4 GiB − 1 B.</p>';
+    else{
+      const usedLetters=L.disks.flatMap(x=>x.parts).filter(x=>x!==p).map(x=>x.letter);
+      const opts=Array.from({length:23},(_,i)=>String.fromCharCode(68+i)).map(l=>[l,l+":"+(usedLetters.includes(l)?" (zauzeto)":"")]);
+      content+='<h4>'+esc(p.label||"Volumen")+' · '+p.fs+' · '+size(p.len)+'</h4><div class="tools">'+selectField("letter","Slovo pogona",[["","Bez slova"],...opts],p.letter)+btn("Primijeni slovo","letter","",p.letter?"":"primary")+'</div><p class="small">'+(p.letter?'Putanja počinje s <b>'+p.letter+':\\</b>. Promjena slova čuva sadržaj.':'Dodijeli slobodno slovo da bi mogao pristupiti datotekama.')+'</p>';
+      if(p.letter)content+=btn("Otvori datoteke ("+p.files.length+")","openfiles","","primary");
+      content+='<details '+(workPanel==="format"?"open":"")+'><summary>Naziv i ponovno formatiranje</summary>'+fmt+btn("Promijeni samo naziv","rename")+'<p class="small">Promjenom naziva ostaju sve datoteke. Formatiranjem se u modelu uklanja cijeli sadržaj.</p></details>';
+    }
+    content+='<details '+(workPanel==="resize"||L.scenario?.startsWith("size")?"open":"")+'><summary>Promjena veličine</summary><p class="small">Smanjivanjem s kraja nastaje nealokirani prostor. Proširenje traži takav prostor odmah desno na istom disku. Upiši za koliko želiš promijeniti veličinu.</p><div class="tools">'+field("amount","Promjena u MiB",4096,"number",'min="1" step="1"')+btn("Smanji","shrink")+btn("Proširi","extend")+'</div><p class="small">Smanjenje do '+(p.fs&&p.fs!=="NTFS"?"0":shrinkRoom(p))+' MiB · susjedno desno '+roomAfter(d,p)+' MiB. Smanjujemo NTFS i prazne RAW particije, proširujemo NTFS. Model zanemaruje nepremjestive datoteke.</p></details>';
+    content+='<details><summary>Uklanjanje particije</summary><p>Uklanjanjem particije gubiš pristup svim datotekama na njoj. Provjeri kopiju prije brisanja.</p>'+btn("Ukloni particiju","remove","","danger")+'</details>';
+  }
+  return '<aside class="card inspector" id="inspector"><h3>Disk '+d.id+(p?" · P"+p.id:"")+' <span class="tag">'+(d.style||"Bez tablice")+'</span></h3>'+lessonPath(d,p)+msg(L.message)+content+'</aside>';
+}
+function renderFiles(L){
+  const {d,p}=current(L);if(!p?.fs)return "";
+  const others=L.disks.flatMap(x=>x.parts.filter(z=>z.letter&&z!==p).map(z=>[z.letter,z.letter+": · Disk "+x.id+" · "+z.fs]));
+  const files=p.files.map((f,i)=>'<tr><td class="wrap">'+esc((p.letter?p.letter+":\\":"")+f.name)+'</td><td>'+bytes(BigInt(f.bytes))+'</td><td><div class="row">'+(others.length?btn("Kopiraj","copy",'data-index="'+i+'"')+btn("Premjesti","move",'data-index="'+i+'"'):"")+btn("Obriši","deletefile",'data-index="'+i+'"',"danger")+'</div></td></tr>').join("");
+  const input='<div class="tools">'+field("fname","Naziv datoteke","video.mp4","text",'maxlength="64"')+selectField("fsize","Veličina datoteke",[["1048576","1 MiB"],["3221225472","3 GiB"],["4294967295","4 GiB − 1 B"],["4294967296","4 GiB točno"],["5368709120","5 GiB"],["6442450944","6 GiB"],["17179869184","16 GiB"],["custom","Druga veličina…"]],"5368709120")+'<div class="row" id="customSize" hidden>'+field("fnum","Iznos","1","number",'min="1" step="1"')+selectField("funit","Jedinica",["B","KiB","MiB","GiB"].map(u=>[u,u]),"MiB")+'</div>'+btn("Simuliraj upis","write","","primary")+'</div>';
+  return '<section class="panel" id="files"><h3>Datoteke na volumenu '+(p.letter?p.letter+":":"bez slova")+' · Disk '+d.id+' · '+p.fs+'</h3><div class="row"><b>'+bytes(used(p))+' zauzeto</b><span>od '+size(p.len)+'</span><span class="space"></span><b>'+bytes(BigInt(p.len)*MIB-used(p))+' slobodno</b></div><div class="progress"><i style="width:'+Math.min(100,Number(used(p))/Number(BigInt(p.len)*MIB)*100)+'%"></i></div>'+
+    (!p.letter?'<p>Volumen ima '+p.files.length+' datoteka. Za pristup ponovno dodijeli slovo.</p>':
+    (workPanel==="files"?msg(L.message):"")+input+
+    (p.files.length?(others.length?'<div class="tools">'+selectField("dest","Odredište kopiranja ili premještanja",others,others[0][0])+'</div>':'<p class="small">Za kopiranje pripremi drugi volumen sa slovom.</p>')+
+    '<div class="scroll"><table><thead><tr><th>Putanja</th><th>Veličina</th><th>Radnja</th></tr></thead><tbody>'+files+'</tbody></table></div>':'<p>Volumen je prazan.</p>'))+'</section>';
+}
+function renderLab(L,isPractice){
+  const title=isPractice?"Virtualno upravljanje diskovima":"Radna površina diskova";
+  const sample=isPractice?"":'<div class="tools">'+selectField("preset","Primjer za istraživanje",examples,L.scenario||"empty")+btn("Učitaj primjer","loadpreset")+'</div>';
+  return '<section class="panel workspace"><div class="row topTools"><div><h2>'+title+'</h2><p class="small compact">Odaberi disk ili dio njegove karte. Slijedi korake za odabrani raspon.</p></div><span class="space"></span>'+sample+(!isPractice?btn("Poništi radnju","undo",previousLabs.length?"":"disabled"):"")+btn("Novi početak","resetlab","","danger")+'</div>'+scenarioNotice(L)+
+    '<div class="workgrid"><div class="storage"><div class="system"><b>Disk 0 · C:</b> &nbsp; Windows · NTFS <span class="tag">Zaštićen</span></div>'+L.disks.map(x=>diskView(x,L)).join("")+'<div class="small">Plavo označuje formatirani volumen, žuto RAW, pruge nealokirani dio, a crveno nedostupan dio diska. Oznake su ujedno tipke za odabir.</div></div>'+diskInspector(L,isPractice)+'</div></section>'+renderFiles(L)+
+    '<section class="panel"><h3>Dnevnik događaja</h3><ol class="log">'+(L.log.length?L.log.map(x=>'<li>'+esc(x)+'</li>').join(""):'<li>Još nema promjena.</li>')+'</ol><p class="small">Za stvarne podatke prije formatiranja ili promjene particija pripremi i provjeri neovisnu sigurnosnu kopiju. Ovdje mijenjaš samo simulaciju.</p></section>'+fileComparison();
+}
+
+function fileComparison(){return '<section class="panel"><h3>Usporedba datotečnih sustava</h3><div class="scroll"><table><thead><tr><th>Svojstvo</th><th>FAT32</th><th>exFAT</th><th>NTFS</th></tr></thead><tbody><tr><th>Jedna datoteka</th><td>4 GiB − 1 B</td><td>Veća od 4 GiB</td><td>Veća od 4 GiB</td></tr><tr><th>Windows ACL</th><td>Ne</td><td>Ne</td><td>Da</td></tr><tr><th>Dnevnik metapodataka</th><td>Ne</td><td>Ne</td><td>Da</td></tr><tr><th>Tipična namjena</th><td>Stariji uređaji, kompatibilnost</td><td>Razmjena velikih datoteka</td><td>Windows sistemski i podatkovni volumen</td></tr></tbody></table></div><p class="small">ACL je popis dozvola pristupa. Dnevnik metapodataka pomaže vratiti dosljednost struktura datotečnog sustava nakon prekida. Model zanemaruje poravnanje, prostor metapodataka i najmanju veličinu za stvarno formatiranje. Širina segmenata na prikazu približna je zbog čitljivosti. Stvarne najveće veličine volumena i datoteke ovise o implementaciji, klasterima i verziji OS-a. Windowsov alat za formatiranje može imati zasebna ograničenja izrade FAT32 volumena. U modelu nema tih ograničenja alata.</p></section>'}
+
+const supportOptions=[["guided","Vođeno"],["normal","Samostalno"],["hard","Izazovno"]];
+function supportField(){
+  return selectField("support","Pomoć u misijama",supportOptions,support);
+}
+function displayOptions(q,key,locked){
+  const pool=support==="guided"&&!locked?[q.c,shuffle(q.opts.filter(v=>v!==q.c),key+"d")[0]]:q.opts;
+  return shuffle(pool,key);
+}
+function allTasks(m){
+  return [["core",m.core],["compare",m.compare],...m.checks.map((q,i)=>["check"+i,q]),...m.transfer.map((q,i)=>["transfer"+i,q])];
+}
+function setSupport(value){
+  if(!supportOptions.some(a=>a[0]===value))return;
+  support=value;
+  for(const m of MISSIONS){
+    for(const [suffix,q] of allTasks(m)){
+      const k=recordKey(m,suffix);
+      if(!displayOptions(q,k,false).includes(draft[k]))delete draft[k];
+    }
+  }
+  if(activeMission&&stage===1&&!seqChosen.length&&support==="guided")seqChosen=[0];
+  render();
+}
+function reorder(list,key){
+  const arr=[...list];let s=hash(key);
+  for(let i=arr.length-1;i>0;i--){
+    s^=s<<13;s^=s>>>17;s^=s<<5;
+    const j=(s>>>0)%(i+1);
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  if(key.endsWith("seq")&&arr.every((x,i)=>x.i===i))arr.push(arr.shift());
+  return arr;
+}
+function helpFor(m,k){
+  const h=recordKey(m,k);
+  if(done(m,k))return "";
+  const attempted=!!state.records[h];
+  if(support==="hard"&&!attempted)return "";
+  const why=k==="seq"?"Najprije razmotri ovaj događaj. "+m.seq[0]:m.myth;
+  return support==="guided"?'<p class="goalNote small">'+esc(why)+'</p>':
+    '<details class="transferTips"><summary>Otvori trag</summary><p class="goalNote">'+esc(why)+'</p></details>';
+}
+function nextAction(m){
+  const next=MISSIONS.find(x=>x!==m&&missionXP(x)<100);
+  if(missionXP(m)!==100)return "";
+  return next?btn("Nastavi · "+next.title,"mission",'data-id="'+next.id+'"',"primary"):'<button data-nav="practice" class="primary">Na praktičnu provjeru</button>';
+}
+function importBox(){
+  return '<div class="importBox screenonly"><label class="field">Nastavi rad iz izvještaja diskova (.json)<input type="file" id="diskImport" accept="application/json,.json"></label><p class="small">Uvoz vraća odgovore, izvedene pokuse i praktične diskove. Slobodno istraživanje ostaje samo u otvorenoj sesiji. Prije zamjene rada prikazuje se potvrda.</p><div id="reportstatus" role="status" aria-live="polite"></div></div>';
+}
+function evidenceTable(){
+  const s=state.practiceChecks,rec=recoveryReport();
+  const proof=s.last?'<div class="scroll"><table><thead><tr><th>Posljednja predaja</th><th>Ostvareno</th></tr></thead><tbody>'+s.last.criteria.map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+(x.ok?x.n:0)+' / '+x.n+'</td></tr>').join("")+'</tbody></table></div>':"<p>Praktični rad još nije predan.</p>";
+  const history=s.history?.length?'<details class="reportDetail"><summary>Povijest predaja ('+s.history.length+')</summary><ol>'+[...s.history].reverse().map(x=>'<li>'+new Date(x.at).toLocaleString("hr-HR")+' · '+x.score+' / 30'+([s.bestEvidence?.at,s.last?.at].includes(x.at)?" · sa snimkom":" · sažetak")+'</li>').join("")+'</ol></details>':"";
+  const unfinished=MISSIONS.filter(m=>missionXP(m)<100),recommend=unfinished.length?"Dovrši misiju „"+unfinished[0].title+"”.":s.best!==30?"Dovrši pripremu obaju diskova i predaj rezultat.":rec.completed!==2?"Dovrši oba pokusa u kartici Od diska do povrata.":"Svi su ciljevi ostvareni. Izvezi JSON izvještaj za predaju.";
+  return '<h3 style="margin-top:20px">Praktična provjera i povrat podataka</h3><div class="row"><div class="metric"><span>Najbolja predaja sa snimkom</span><b>'+(s.best!==undefined?s.best+" / 30":"—")+'</b></div><div class="metric"><span>Od diska do povrata · riješeni pokusi</span><b>'+rec.completed+' / 2</b></div></div>'+proof+history+'<div class="callout">'+esc(recommend)+'</div>';
+}
+function jumpTo(id){
+  const el=$(id);if(!el?.getBoundingClientRect)return;
+  requestAnimationFrame(()=>{
+    let top=Math.max(0,el.getBoundingClientRect().top+(window.scrollY||0)-8);
+    if(window.parent!==window)window.parent.postMessage({channel:"pohrana-disks-bridge-v1",type:"scroll",top},"*");
+    else window.scrollTo(0,top);
+  });
+}
+
 function blockHtml(f){return '<div class="blockgrid" aria-label="Raspored 24 logička bloka">'+f.blocks.map((x,i)=>'<div class="block '+(x?'file-'+x:"")+'" title="Blok '+(i+1)+': '+(x||"slobodan")+'">'+(x||"·")+'<span style="font-size:9px;align-self:start;margin-left:2px">'+(i+1)+'</span></div>').join("")+'</div>'}
 function renderFrag(){let s=fragStats(frag),ids=[...new Set(frag.blocks.filter(Boolean))];return '<section class="panel"><div class="row"><div><h2>Fragmentacija: raspored blokova</h2><p class="muted">Simulirani volumen s 24 jednaka logička bloka. Redoslijed upisa: prvi slobodni blokovi.</p></div><div class="space"></div>'+btn("Prazan volumen","fragreset","","danger")+'</div><div class="row"><div class="metric"><span>Slobodni blokovi</span><b>'+s.free+' / 24</b></div><div class="metric"><span>Datoteke</span><b>'+s.files+'</b></div><div class="metric"><span>Fragmentirane</span><b>'+s.frags+'</b></div><div class="metric"><span>Odsječci ukupno</span><b>'+s.ranges+'</b></div></div>'+blockHtml(frag)+'<p class="small">Slovo označava datoteku, točka slobodan blok. Odsječak je neprekinuti niz blokova iste datoteke.</p>'+msg(frag.message)+'<div class="tools">'+selectField("medium","Vrsta uređaja",[["HDD","HDD"],["SSD","SSD"]],frag.medium)+btn("Promijeni uređaj","medium")+selectField("fid","Datoteka",[["A","A"],["B","B"],["C","C"],["D","D"],["X","X"]],"X")+field("blocks","Broj blokova",8,"number",'min="1" max="24"')+btn("Upiši","fragput","","primary")+btn("Obriši odabranu","fragdel","","danger")+btn("Optimiziraj","optimize","","primary")+'</div><div class="tools">'+btn("Pripremi A, B i C","fragprepare")+btn("Pripremi fragmentiranu X","fragfragment")+'</div><div class="scroll"><table><thead><tr><th>Datoteka</th><th>Blokovi</th><th>Odsječci</th><th>Stanje</th></tr></thead><tbody>'+(ids.length?ids.map(x=>'<tr><td>'+x+'</td><td>'+frag.blocks.filter(b=>b===x).length+'</td><td>'+extents(frag,x)+'</td><td>'+(extents(frag,x)>1?"Fragmentirana":"Neprekinuta")+'</td></tr>').join(""):'<tr><td colspan="4">Nema datoteka.</td></tr>')+'</tbody></table></div><ol class="log">'+frag.log.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol><div class="callout">Za vlastiti pokus: pripremi A, B i C po 6 blokova, obriši B, upiši X od 8 blokova. Usporedi broj odsječaka prije i poslije optimizacije na HDD-u. Ponovi uz SSD. TRIM u modelu ne preslaguje blokove; fizički FTL, vrijeme pristupa, predmemorija i posebne automatske optimizacije OS-a nisu modelirani.</div></section>'}
-function gate(){return '<section class="panel"><h2>Učenički rad</h2><p>Za spremanje misija i praktične provjere unesi ime i prezime ili dogovorenu oznaku. Slobodni simulator možeš koristiti bez unosa.</p><div class="tools">'+field("name","Ime i prezime / oznaka",state.name,"text",'maxlength="80" autocomplete="off"')+btn("Započni svoj rad","setname","","primary")+'</div><p class="small">Ime nije autentikacija. Lokalni zapisi nisu dokaz samostalnosti; izvezi rezultate prije zamjene učenika.</p></section>'}
+function gate(){return '<section class="panel"><h2>Učenički rad</h2><p>Za nastavak misija, praktične provjere ili pokusa povrata unesi ime ili dogovorenu oznaku. Ako već imaš JSON izvještaj, uvezi ga ispod obrasca. Slobodni simulator možeš koristiti bez unosa.</p><div class="tools">'+field("name","Ime i prezime / oznaka",state.name,"text",'maxlength="80" autocomplete="off"')+btn("Započni svoj rad","setname","","primary")+'</div><p class="small">Ime služi kao oznaka rada. Izvezi rezultate prije zamjene učenika.</p>'+importBox()+'</section>'}
 function allowed(m,n){return n===0||n===1&&done(m,"core")||n===2&&done(m,"seq")||n===3&&done(m,"compare")}
 function hash(s){let h=2166136261;for(let c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-function shuffle(a,key){return [...a].map((x,i)=>({x,n:hash(key+":"+i)})).sort((a,b)=>a.n-b.n).map(v=>v.x)}
-function choice(q,key,locked=false){let sel=draft[key];return '<div class="question"><strong>'+esc(q.q)+'</strong>'+shuffle(q.opts,key).map((v,i)=>'<label class="option"><input type="radio" name="'+esc(key)+'" data-q="'+esc(key)+'" value="'+esc(v)+'" '+((locked?q.c===v:sel===v)?"checked ":"")+(locked?"disabled":"")+'><span>'+esc(v)+'</span></label>').join("")+'</div>'}
-function question(m,k,q){let key=recordKey(m,k),locked=done(m,k),r=state.records[key];return choice(q,key,locked)+(locked?'<div class="callout good">Točno · '+points[k]+' XP. '+esc(q.why)+'</div>':btn("Provjeri odgovor","check",'data-k="'+k+'"',"primary")+(feedback[key]?'<div class="callout '+(feedback[key]==="Odaberi odgovor."?"warn":"bad")+'">'+esc(feedback[key])+'</div>':""))}
+function shuffle(a,key){return reorder(a,key)}
+function choice(q,key,locked=false){let sel=draft[key];return '<div class="question"><strong>'+esc(q.q)+'</strong>'+displayOptions(q,key,locked).map((v,i)=>'<label class="option"><input type="radio" name="'+esc(key)+'" data-q="'+esc(key)+'" value="'+esc(v)+'" '+((locked?q.c===v:sel===v)?"checked ":"")+(locked?"disabled":"")+'><span>'+esc(v)+'</span></label>').join("")+'</div>'}
+function question(m,k,q){let key=recordKey(m,k),locked=done(m,k),r=state.records[key];return choice(q,key,locked)+helpFor(m,k)+(locked?'<div class="callout good">Točno · '+points[k]+' XP. '+esc(q.why)+'</div>':btn("Provjeri odgovor","check",'data-k="'+k+'"',"primary")+(feedback[key]?'<div class="callout '+(feedback[key]==="Odaberi odgovor."?"warn":"bad")+'">'+esc(feedback[key])+'</div>':""))}
 function stageNext(m,n){return '<div class="tools">'+btn("Natrag na pregled","missionlist")+'<div class="space"></div>'+btn("Dalje: "+titleStages[n],"stage",'data-stage="'+n+'" '+(allowed(m,n)?"":"disabled"),"primary")+'</div>'}
 function exampleVisual(m,n){
  let d,p,detail="";
@@ -113,35 +408,76 @@ function exampleVisual(m,n){
  }
  return d?diskView(d,null,false)+'<p class="small">'+esc(detail)+'</p>':"";
 }
-function renderMissions(){if(!state.name)return gate();if(!activeMission)return '<section class="panel"><h2>Učeničke misije</h2><p>Šest misija: po 100 XP. Najprije razumij pojam, prati primjer, izvedi oba pokusa uz predviđanje te provjeri i prenesi znanje. Predviđanja ne donose niti oduzimaju bodove; točni ciljevi boduju se samo jednom. Ispravljanje pogreške je dio učenja.</p><div class="cards">'+MISSIONS.map(m=>'<div class="card"><span class="tag '+(missionXP(m)===100?"good":"")+'">'+missionXP(m)+' / 100 XP</span><h3>'+esc(m.title)+'</h3><p class="small">'+esc(m.goal)+'</p><div class="progress"><i style="width:'+missionXP(m)+'%"></i></div>'+btn(missionXP(m)===100?"Ponovi misiju":"Otvori misiju","mission",'data-id="'+m.id+'"',"primary")+'</div>').join("")+'</div><div class="callout">Preporučeni redoslijed: 1. MBR/GPT, 2. prostor i particije, 3. formatiranje, 4. veličina datoteke, 5. slova, 6. fragmentacija. Slobodni pokusi nisu bodovani; zasebno je dostupna praktična provjera.</div></section>';
+function renderMissions(){if(!state.name)return gate();if(!activeMission)return '<section class="panel"><div class="mission-head"><h2>Učeničke misije</h2>'+supportField()+'</div><p>Svaka od šest misija donosi do 100 XP. U vođenom radu dobivaš dva odgovora i početak redoslijeda. U samostalnom radu sam otvaraš trag. U izazovnom radu trag dobivaš nakon pokušaja.</p><p> Najprije razumij pojam, prati primjer, izvedi oba pokusa uz predviđanje te provjeri i prenesi znanje. Predviđanja ne donose niti oduzimaju bodove; točni ciljevi boduju se samo jednom. Ispravljanje pogreške je dio učenja.</p><div class="cards">'+MISSIONS.map(m=>'<div class="card"><span class="tag '+(missionXP(m)===100?"good":"")+'">'+missionXP(m)+' / 100 XP</span><h3>'+esc(m.title)+'</h3><p class="small">'+esc(m.goal)+'</p><div class="progress"><i style="width:'+missionXP(m)+'%"></i></div>'+btn(missionXP(m)===100?"Pregledaj misiju":missionXP(m)?"Nastavi misiju":"Otvori misiju","mission",'data-id="'+m.id+'"',"primary")+'</div>').join("")+'</div><div class="callout">Preporučeni redoslijed: 1. MBR/GPT, 2. prostor i particije, 3. formatiranje, 4. veličina datoteke, 5. slova, 6. fragmentacija. Slobodni pokusi nisu bodovani; zasebno je dostupna praktična provjera.</div></section>';
 let m=MISSIONS.find(x=>x.id===activeMission);let body="";
 if(stage===0){body='<h3>Razumij</h3><p>'+esc(m.learn)+'</p><div class="callout"><strong>Cilj:</strong> '+esc(m.goal)+'</div><p><strong>Pojmovi:</strong> '+esc(m.terms)+'</p><div class="callout warn"><strong>Česta zabluda:</strong> '+esc(m.myth)+'</div>'+question(m,"core",m.core)+stageNext(m,1)}
-if(stage===1){let finished=exampleStep===m.example.length-1,locked=done(m,"seq"),key=recordKey(m,"seq");body='<h3>Pogledaj riješeni primjer</h3><div class="step"><strong>Korak '+(exampleStep+1)+' / '+m.example.length+'</strong><p style="margin-top:8px">'+esc(m.example[exampleStep])+'</p>'+exampleVisual(m,exampleStep)+'</div><div class="tools">'+btn("Prethodni korak","exprev",exampleStep===0?"disabled":"")+btn("Sljedeći događaj","exnext",finished?"disabled":"","primary")+'</div>'+(finished||locked?'<h3>Složi redoslijed radnji</h3><p>Klikni događaje u uzročno smislenom redoslijedu.</p><div class="seq">'+shuffle(m.seq.map((x,i)=>({x,i})),m.id+"seq").map(({x,i})=>btn(x,"seq",'data-i="'+i+'" '+(locked||seqChosen.includes(i)?"disabled":""))).join("")+'</div><div class="callout">'+(locked?m.seq:seqChosen.map(i=>m.seq[i])).map((x,i)=>'<p class="compact">'+(i+1)+'. '+esc(x)+'</p>').join("")+(!locked&&!seqChosen.length?"Još nema odabranih radnji.":"")+'</div>'+(locked?'<div class="callout good">Ispravan slijed · 20 XP.</div>':btn("Očisti redoslijed","seqclear")+" "+btn("Provjeri redoslijed","seqcheck",'',"primary")+(feedback[key]?'<div class="callout bad">'+esc(feedback[key])+'</div>':"")):'<div class="callout">Najprije prođi cijeli primjer.</div>')+stageNext(m,2)}
+if(stage===1){let finished=exampleStep===m.example.length-1,locked=done(m,"seq"),key=recordKey(m,"seq");body='<h3>Pogledaj riješeni primjer</h3><div class="step"><strong>Korak '+(exampleStep+1)+' / '+m.example.length+'</strong><p style="margin-top:8px">'+esc(m.example[exampleStep])+'</p>'+exampleVisual(m,exampleStep)+'</div><div class="tools">'+btn("Prethodni korak","exprev",exampleStep===0?"disabled":"")+btn("Sljedeći događaj","exnext",finished?"disabled":"","primary")+'</div>'+(finished||locked?'<h3>Složi redoslijed radnji</h3>'+helpFor(m,"seq")+'<p>Klikni događaje u uzročno smislenom redoslijedu.</p><div class="seq">'+shuffle(m.seq.map((x,i)=>({x,i})),m.id+"seq").map(({x,i})=>btn(x,"seq",'data-i="'+i+'" '+(locked||seqChosen.includes(i)?"disabled":""))).join("")+'</div><div class="callout">'+(locked?m.seq:seqChosen.map(i=>m.seq[i])).map((x,i)=>'<p class="compact">'+(i+1)+'. '+esc(x)+'</p>').join("")+(!locked&&!seqChosen.length?"Još nema odabranih radnji.":"")+'</div>'+(locked?'<div class="callout good">Ispravan slijed · 20 XP.</div>':btn("Očisti redoslijed","seqclear")+" "+btn("Provjeri redoslijed","seqcheck",'',"primary")+(feedback[key]?'<div class="callout bad">'+esc(feedback[key])+'</div>':"")):'<div class="callout">Najprije prođi cijeli primjer.</div>')+stageNext(m,2)}
 if(stage===2){let records=[0,1].map(i=>state.experiments[recordKey(m,"exp"+i)]);body='<h3>Isprobaj: predvidi → izvedi → usporedi</h3><p>Oba uvjeta imaju isti početni model, osim navedene promjene. Predviđanja su bez XP; rezultat se računa tek nakon pokretanja pokusa.</p><div class="columns">'+[0,1].map(i=>{let key=recordKey(m,"exp"+i),rec=records[i],pred=predDraft[key]??rec?.prediction??"";return '<section class="card"><h3>Pokus '+(i?"B":"A")+'</h3><p>'+esc(m.ab[i])+'</p><div class="tools">'+selectField("pred"+i,"Moje predviđanje",[["","Odaberi"],...m.pred.map(x=>[x,x])],pred)+btn(rec?"Ponovi pokus":"Izvedi pokus","experiment",'data-i="'+i+'"',"primary")+'</div>'+(rec?'<div class="callout '+(rec.prediction===rec.result?"good":"warn")+'"><strong>Opažanje: '+esc(rec.result)+'</strong><p>'+esc(rec.detail)+'</p><p class="small">Predviđanje: '+esc(rec.prediction)+' · '+(rec.prediction===rec.result?"podudara se":"ne podudara se; nema kazne")+'</p></div>'+(rec.visual.disk?diskView(rec.visual.disk,null,false):blockHtml(rec.visual.frag)):"")+(feedback[key]?'<p class="small" role="status">'+esc(feedback[key])+'</p>':"")+'</section>'}).join("")+'</div>'+(records.every(Boolean)?'<h3>Zaključak nakon usporedbe</h3>'+question(m,"compare",m.compare):'<div class="callout">Izvedi oba pokusa da otključaš bodovani zaključak.</div>')+stageNext(m,3)}
-if(stage===3){body='<h3>Provjeri razumijevanje</h3>'+m.checks.map((q,i)=>question(m,"check"+i,q)).join("")+'<h3 style="margin-top:16px">Novi slučaj · ishod i razlog</h3><p>Oba odgovora moraju biti točna u istom pokušaju za 30 XP.</p>'+m.transfer.map((q,i)=>choice(q,recordKey(m,"transfer"+i),done(m,"transfer"))).join("")+(done(m,"transfer")?'<div class="callout good">Točan ishod i razlog · 30 XP.</div>':btn("Provjeri ishod i razlog","check",'data-k="transfer"',"primary")+(feedback[recordKey(m,"transfer")]?'<div class="callout bad">'+esc(feedback[recordKey(m,"transfer")])+'</div>':""))+(missionXP(m)===100?'<div class="callout good"><strong>Misija dovršena!</strong> Osvojeno 100 XP, bez umnažanja bodova ponavljanjem.</div>':"")+'<div class="tools">'+btn("Pregled svih misija","missionlist")+'</div>'}
-return '<section class="panel"><div class="row">'+btn("Sve misije","missionlist")+'<div class="space"></div><span class="tag">'+missionXP(m)+' / 100 XP</span></div><h2 style="margin-top:12px">'+esc(m.title)+'</h2><div class="stagebar">'+titleStages.map((t,i)=>'<button data-action="stage" data-stage="'+i+'" class="'+(stage===i?"selected":"")+'" '+(allowed(m,i)?"":"disabled")+'><span>Korak '+(i+1)+'</span>'+t+'</button>').join("")+'</div>'+body+'</section>'}
-function renderPractice(){if(!state.name)return gate();let rows=practicalCriteria();return '<section class="panel"><h2>Praktična misija · priprema dvaju dodatnih diskova</h2><p>Vježba za dio ogledne praktične provjere OS-a (GPT, exFAT i NTFS). Ovo nije cijela provjera virtualnog stroja i Windowsa. U ovoj simulaciji diskovi su već priključeni uz zaštićeni sistemski disk.</p><div class="callout"><strong>Zadatak:</strong> Na disku 1 (16 GiB) i disku 2 (24 GiB) koristi GPT. Na svakome stvori jednu particiju preko cijelog diska. Prvu formatiraj kao exFAT, dodijeli D:, drugu kao NTFS, dodijeli E:. Na svakom spremi jednu testnu datoteku veličine 5 GiB. Naziv nije propisan.</div><div class="row"><div class="metric"><span>Trenutno ostvareno (stanje diskova)</span><b>'+pracScore()+' / 30</b></div><div class="metric"><span>Najbolji predani rezultat</span><b>'+ (state.practiceChecks.best??"—")+(state.practiceChecks.best!==undefined?" / 30":"")+'</b></div></div><div class="scroll"><table><thead><tr><th>Kriterij</th><th>Bodovi</th><th>Stanje</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.title)+'</td><td>'+r.n+'</td><td><span class="tag '+(r.ok?"good":"")+'">'+(r.ok?"Ostvareno":"Nije ostvareno")+'</span></td></tr>').join("")+'</tbody></table></div><div class="tools">'+btn("Predaj rezultat praktične misije","submitpractice","","primary")+'</div>'+(state.practiceChecks.last?'<div class="callout good">Posljednja predaja: '+state.practiceChecks.last.score+' / 30 · '+new Date(state.practiceChecks.last.at).toLocaleString("hr-HR")+'</div>':"")+'<p class="small">Bodovi se izračunavaju iz stvarnog stanja virtualnih diskova, ne iz klikanja; predaja čuva snimku dokaza. Ponavljanje ne zbraja bodove. Kriteriji su prilagođeni simulatoru; stvarna školska provjera ima vlastite kriterije.</p></section>'+renderLab(state.practice,true)}
-function renderReport(){if(!state.name)return gate();let recs=Object.values(state.records),first=recs.filter(r=>r.firstCorrect).length;return '<section class="panel"><h2>Moj rad · Diskovi i datotečni sustavi</h2><p><strong>Učenik:</strong> '+esc(state.name)+'</p><div class="row"><div class="metric"><span>Misije</span><b>'+xp()+' / 600 XP</b></div><div class="metric"><span>Dovršeno</span><b>'+MISSIONS.filter(m=>missionXP(m)===100).length+' / 6</b></div><div class="metric"><span>Točan prvi bodovani odgovor</span><b>'+first+' / '+recs.length+'</b></div><div class="metric"><span>Praktična misija (zadnja predaja)</span><b>'+(state.practiceChecks.last?state.practiceChecks.last.score+" / 30":"—")+'</b></div></div><div class="scroll"><table><thead><tr><th>Misija</th><th>XP</th><th>Pokusi</th><th>Još nije ostvareno</th></tr></thead><tbody>'+MISSIONS.map(m=>'<tr><td>'+esc(m.title)+'</td><td>'+missionXP(m)+'</td><td>'+[0,1].filter(i=>state.experiments[recordKey(m,"exp"+i)]).length+' / 2</td><td>'+Object.keys(points).filter(k=>!done(m,k)).map(k=>({core:"temelj",seq:"redoslijed",compare:"zaključak",check0:"provjera 1",check1:"provjera 2",transfer:"prijenos"}[k])).join(", ")+'</td></tr>').join("")+'</tbody></table></div><div class="tools screenonly">'+btn("Izvezi JSON izvještaj","export","","primary")+btn("Ispiši pregled","print")+btn("Novi učenik / obriši lokalni napredak","newstudent","","danger")+'</div><div id="reportstatus" role="status" class="small"></div><div class="callout warn">XP su ostvarenje uz ispravke, a ne službena školska ocjena. Prvi odgovor je zaseban podatak; pogrešna predviđanja se ne boduju. Slobodni pokusi ne donose XP. Lokalni zapis se može izmijeniti i ime nije autentikacija. Izvoz potvrđuje pokretanje preuzimanja, ne da je datoteka spremljena na uređaj.</div></section>'}
+if(stage===3){body='<h3>Provjeri razumijevanje</h3>'+m.checks.map((q,i)=>question(m,"check"+i,q)).join("")+'<h3 style="margin-top:16px">Novi slučaj · ishod i razlog</h3><p>Oba odgovora moraju biti točna u istom pokušaju za 30 XP.</p>'+m.transfer.map((q,i)=>choice(q,recordKey(m,"transfer"+i),done(m,"transfer"))).join("")+helpFor(m,"transfer")+(done(m,"transfer")?'<div class="callout good">Točan ishod i razlog · 30 XP.<p>'+esc(m.transfer.map(q=>q.why).join(" "))+'</p></div>':btn("Provjeri ishod i razlog","check",'data-k="transfer"',"primary")+(feedback[recordKey(m,"transfer")]?'<div class="callout bad">'+esc(feedback[recordKey(m,"transfer")])+'</div>':""))+(missionXP(m)===100?'<div class="callout good"><strong>Misija dovršena!</strong> Osvojeno 100 XP, bez umnažanja bodova ponavljanjem.</div>':"")+'<div class="tools">'+nextAction(m)+btn("Pregled svih misija","missionlist")+'</div>'}
+return '<section class="panel"><div class="row">'+btn("Sve misije","missionlist")+'<div class="space"></div>'+supportField()+'<span class="tag">'+missionXP(m)+' / 100 XP</span></div><h2 style="margin-top:12px">'+esc(m.title)+'</h2><div class="stagebar">'+titleStages.map((t,i)=>'<button data-action="stage" data-stage="'+i+'" class="'+(stage===i?"selected":"")+'" '+(allowed(m,i)?"":"disabled")+'><span>Korak '+(i+1)+'</span>'+t+'</button>').join("")+'</div>'+body+'</section>'}
+function renderPractice(){if(!state.name)return gate();let rows=practicalCriteria();return '<section class="panel"><h2>Praktična misija · priprema dvaju dodatnih diskova</h2><p>Pripremi diskove za rad u Windowsu. Oba su već priključena uz zaštićeni sistemski disk.</p><div class="callout"><strong>Zadatak:</strong> Na disku 1 (16 GiB) i disku 2 (24 GiB) koristi GPT. Na svakome stvori jednu particiju preko cijelog diska. Prvu formatiraj kao exFAT, dodijeli D:, drugu kao NTFS, dodijeli E:. Na svakom spremi jednu testnu datoteku veličine 5 GiB. Naziv nije propisan.</div><div class="row"><div class="metric"><span>Trenutno ostvareno (stanje diskova)</span><b>'+pracScore()+' / 30</b></div><div class="metric"><span>Najbolji rezultat sa snimkom</span><b>'+ (state.practiceChecks.best??"—")+(state.practiceChecks.best!==undefined?" / 30":"")+'</b></div></div><details class="reportDetail"><summary>Kriteriji i bodovi po zadatku</summary><div class="scroll"><table><thead><tr><th>Kriterij</th><th>Bodovi</th><th>Stanje</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.title)+'</td><td>'+r.n+'</td><td><span class="tag '+(r.ok?"good":"")+'">'+(r.ok?"Ostvareno":"Nije ostvareno")+'</span></td></tr>').join("")+'</tbody></table></div></details><div class="tools">'+btn("Predaj rezultat praktične misije","submitpractice","","primary")+'</div>'+(state.practiceChecks.last?'<div class="callout good">Posljednja predaja: '+state.practiceChecks.last.score+' / 30 · '+new Date(state.practiceChecks.last.at).toLocaleString("hr-HR")+'</div>':"")+'<p class="small">Pri predaji se sprema stanje diskova iz kojeg se računaju bodovi. Ponavljanje ne zbraja bodove. Ovo je vježba za diskovni dio praktične provjere.</p></section>'+renderLab(state.practice,true)+'<section class="panel"><h3>Dovrši praktičnu provjeru</h3><div class="tools"><b>'+pracScore()+' / 30</b>'+btn("Predaj i prikaži rezultat","finishpractice","","primary")+'</div></section>'}
+function renderReport(){if(!state.name)return gate();let recs=Object.values(state.records),first=recs.filter(r=>r.firstCorrect).length;return '<section class="panel"><h2>Moj rad · Diskovi i datotečni sustavi</h2><p><strong>Učenik:</strong> '+esc(state.name)+'</p><div class="row"><div class="metric"><span>Misije</span><b>'+xp()+' / 600 XP</b></div><div class="metric"><span>Dovršeno</span><b>'+MISSIONS.filter(m=>missionXP(m)===100).length+' / 6</b></div><div class="metric"><span>Točan prvi bodovani odgovor</span><b>'+first+' / '+recs.length+'</b></div><div class="metric"><span>Praktična misija (zadnja predaja)</span><b>'+(state.practiceChecks.last?state.practiceChecks.last.score+" / 30":"—")+'</b></div></div><div class="scroll"><table><thead><tr><th>Misija</th><th>XP</th><th>Pokusi</th><th>Još nije ostvareno</th></tr></thead><tbody>'+MISSIONS.map(m=>'<tr><td>'+esc(m.title)+'</td><td>'+missionXP(m)+'</td><td>'+[0,1].filter(i=>state.experiments[recordKey(m,"exp"+i)]).length+' / 2</td><td>'+Object.keys(points).filter(k=>!done(m,k)).map(k=>({core:"temelj",seq:"redoslijed",compare:"zaključak",check0:"provjera 1",check1:"provjera 2",transfer:"prijenos"}[k])).join(", ")+'</td></tr>').join("")+'</tbody></table></div>'+evidenceTable()+'<div class="tools screenonly">'+btn("Izvezi JSON izvještaj","export","","primary")+btn("Ispiši pregled","print")+btn("Novi učenik / obriši lokalni napredak","newstudent","","danger")+'</div>'+importBox()+'<div class="callout warn">XP su ostvarenje uz ispravke, a ne službena školska ocjena. Prvi odgovor je zaseban podatak; pogrešna predviđanja se ne boduju. Slobodni pokusi ne donose XP. Lokalni zapis se može izmijeniti i ime nije autentikacija. Izvoz potvrđuje pokretanje preuzimanja, ne da je datoteka spremljena na uređaj.</div></section>'}
 function logAction(L,r){L.message=r;L.log.unshift((r.ok?"✓ ":"× ")+r.msg);L.log=L.log.slice(0,100);if(nav==="practice")save()}
 function fragAction(r){frag.message=r;frag.log.unshift((r.ok?"✓ ":"× ")+r.msg);frag.log=frag.log.slice(0,40)}
 function recordAnswer(m,k,isCorrect,answer){const key=recordKey(m,k);if(done(m,k))return;let r=state.records[key]||{attempts:0,firstCorrect:isCorrect,firstAnswer:answer};r.attempts++;r.correct=isCorrect;r.lastAnswer=answer;r.at=new Date().toISOString();state.records[key]=r;save()}
-function exportReport(){const report={app:"Laboratorij pohrane i oporavka · Diskovi i datotečni sustavi",version:VERSION,student:state.name,started:state.started,exportedAt:new Date().toISOString(),missionXP:xp(),maxMissionXP:600,missions:MISSIONS.map(m=>({id:m.id,title:m.title,xp:missionXP(m),maxXP:100,records:Object.fromEntries(Object.keys(points).map(k=>[k,state.records[recordKey(m,k)]||null])),experiments:[0,1].map(i=>state.experiments[recordKey(m,"exp"+i)]||null)})),practical:{currentScore:pracScore(),criteria:practicalCriteria(),max:30,submissions:state.practiceChecks,disks:state.practice.disks,log:state.practice.log},note:"Nastavni simulator; lokalni rezultati nisu autentikacija ni službena ocjena."};let url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="Diskovi_"+state.name.replace(/[^\p{L}\p{N}_-]+/gu,"_").slice(0,60)+"_rezultati.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$("reportstatus").textContent="Preuzimanje izvještaja je pokrenuto. Provjeri mapu preuzimanja."}
-document.addEventListener("change",e=>{let t=e.target;if(t.dataset.q)draft[t.dataset.q]=t.value;if(t.id==="pred0"||t.id==="pred1")predDraft[activeMission+":exp"+t.id.slice(-1)]=t.value});
-document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||b.disabled)return;let a=b.dataset.action;if(b.dataset.nav){nav=b.dataset.nav;render();scrollTop();return}
+function exportReport(){const report={app:"Laboratorij pohrane i oporavka · Diskovi i datotečni sustavi",version:VERSION,student:state.name,started:state.started,exportedAt:new Date().toISOString(),missionXP:xp(),maxMissionXP:600,missions:MISSIONS.map(m=>({id:m.id,title:m.title,xp:missionXP(m),maxXP:100,records:Object.fromEntries(Object.keys(points).map(k=>[k,state.records[recordKey(m,k)]||null])),experiments:[0,1].map(i=>state.experiments[recordKey(m,"exp"+i)]||null)})),recovery:recoveryReport(),practical:{sel:state.practice.sel,part:state.practice.part,gap:state.practice.gap,currentScore:pracScore(),criteria:practicalCriteria(),max:30,submissions:state.practiceChecks,disks:state.practice.disks,log:state.practice.log},note:"Nastavni simulator; lokalni rezultati nisu autentikacija ni službena ocjena."};let url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="Diskovi_"+state.name.replace(/[^\p{L}\p{N}_-]+/gu,"_").slice(0,60)+"_rezultati.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$("reportstatus").textContent="Preuzimanje izvještaja je pokrenuto. Provjeri mapu preuzimanja."}
+document.addEventListener("change",e=>{let t=e.target;
+if(t.id==="diskImport"&&t.files?.[0]){const file=t.files[0];t.value="";importDiskFile(file);return}
+if(t.id==="support"){setSupport(t.value);return}
+if(t.id==="fsize"&&$("customSize")){$("customSize").hidden=t.value!=="custom";announce();return}
+if(t.dataset.q)draft[t.dataset.q]=t.value;if(t.id==="pred0"||t.id==="pred1")predDraft[activeMission+":exp"+t.id.slice(-1)]=t.value});
+document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b||b.disabled)return;let a=b.dataset.action;if(b.dataset.nav){nav=b.dataset.nav;workPanel="";render();scrollTop();return}
 let L=nav==="practice"?state.practice:lab,{d,p,g}=current(L),m=MISSIONS.find(x=>x.id===activeMission),r=null,rerender=true;
+if(a?.startsWith("rec-")){
+  if(a==="rec-restart"){
+    if(!confirm("Ponovno pokrenuti pokuse oporavka? Time se briše samo napredak ova dva pokusa. Prvo izvezi rezultate koje želiš sačuvati."))return;
+    recoveryClear();
+  }else recoveryAction(b);
+  render();if(window.innerWidth<641)jumpTo("recovery-step");return;
+}
+if(a==="openfiles"){jumpTo("files");return}
+if(a==="undo"){
+  if(nav==="lab"&&previousLabs.length){lab=JSON.parse(previousLabs.pop());workPanel="";lab.message=ok("Posljednja je promjena poništena.");render()}
+  return;
+}
+if(a==="loadpreset"){
+  if(nav!=="lab")return;
+  rememberLab(JSON.stringify(lab));
+  lab=presetLab($("preset").value);workPanel="";render();return;
+}
+const before=nav==="lab"?JSON.stringify(lab):null;
+const oldFields=nav==="lab"||nav==="practice"?captureFields():[];
+workPanel="";
 switch(a){
-case "setname":{let n=$("name").value.trim();if(!n){$("name").focus();$("name").setCustomValidity("Unesi ime ili oznaku.");$("name").reportValidity();$("name").setCustomValidity("");return}state=blank(n);save();break}
-case "newstudent":if(confirm("Jesi li izvezao rad? Obrisati lokalni napredak i započeti rad drugog učenika?")){state=blank();draft={};feedback={};predDraft={};activeMission=null;save()}else return;break;
-case "pickdisk":L.sel=+b.dataset.disk;L.part=null;L.gap=gaps(current(L).d)[0]?.start??0;L.message=null;break;
+case "shrink":case "extend":{
+  const amount=Number($("amount").value);
+  let controlled=L.scenario?.startsWith("size")&&a==="extend"&&amount===4096&&p?.letter==="D"&&p.len===12288&&d.id===1&&d.parts.length===2&&d.parts[1].letter==="E"&&d.parts[1].start===(L.scenario==="sizeA"?24576:12288);
+  r=changeSize(d,p,a,amount);
+  if(controlled)L.observed=r.ok;
+  workPanel="resize";break;
+}
+case "rename":{
+  if(!p?.fs)return;
+  p.label=$("label").value.trim().slice(0,24);
+  r=ok("Naziv je promijenjen. Sadržaj volumena je sačuvan.");workPanel="format";break;
+}
+case "copy":case "move":{
+  r=relocateFile(L,p,+b.dataset.index,$("dest").value,a==="move");
+  workPanel="files";break;
+}
+
+case "setname":{let n=$("name").value.trim();if(!n){$("name").focus();$("name").setCustomValidity("Unesi ime ili oznaku.");$("name").reportValidity();$("name").setCustomValidity("");return}if(loadNotice&&!confirm("Započeti novi rad? Nečitljiv zapis bit će zamijenjen."))return;state=blank(n);loadNotice="";save();break}
+case "newstudent":if(confirm("Jesi li izvezao rad? Obrisati lokalni napredak i započeti rad drugog učenika?")){recoveryClear();resetWorkspace();state=blank();draft={};feedback={};predDraft={};activeMission=null;save()}else return;break;
+case "pickdisk":{L.sel=+b.dataset.disk;const chosen=current(L).d;L.part=chosen.parts[0]?.id??null;L.gap=chosen.parts[0]?.start??gaps(chosen)[0]?.start??0;L.message=null;break}
 case "pick":L.sel=+b.dataset.disk;L.part=b.dataset.part?+b.dataset.part:null;L.gap=+b.dataset.start;L.message=null;break;
 case "init":r=init(d,$("style").value);L.gap=gaps(d)[0]?.start??0;break;
 case "create":if(!g){r=fail("Odaberi nealokirani raspon.");break}r=create(d,g.start,Number($("plen").value));if(r.ok)L.part=r.p.id;break;
-case "format":if(p?.files.length&&!confirm("Formatiranje će ukloniti virtualne datoteke. Nastaviti?"))return;r=format(d,p,$("fs").value,$("label").value);break;
+case "format":if(p?.fs)workPanel="format";if(p?.files.length&&!confirm("Formatiranje će ukloniti virtualne datoteke. Nastaviti?"))return;r=format(d,p,$("fs").value,$("label").value);break;
 case "letter":r=letter(L.disks,d,p,$("letter").value);break;
 case "remove":if(!confirm("Ukloniti simuliranu particiju i njezin sadržaj?"))return;r=remove(d,p);if(r.ok){L.part=null;L.gap=gaps(d)[0]?.start??0}break;
-case "write":r=write(p,$("fname").value,BigInt($("fsize").value));break;
-case "deletefile":if(p?.files[+b.dataset.index]){let f=p.files.splice(+b.dataset.index,1)[0];r=ok("Obrisana datoteka "+f.name+".")}break;
-case "resetlab":if(!confirm("Vratiti virtualne diskove na početno stanje? Predani rezultat misije ostaje sačuvan."))return;if(nav==="practice"){state.practice=newPractice();save()}else lab=newLab();break;
+case "write":{const preset=$("fsize").value;r=write(p,$("fname").value,fileAmount(preset,$("fnum")?.value,$("funit")?.value));workPanel="files";break}
+case "deletefile":workPanel="files";if(p?.letter&&p?.files[+b.dataset.index]){let f=p.files.splice(+b.dataset.index,1)[0];r=ok("Obrisana datoteka "+f.name+".")}break;
+case "resetlab":if(!confirm(nav==="practice"?"Vratiti praktične diskove na početno stanje? Predani rezultat ostaje sačuvan.":"Vratiti diskove slobodnog istraživanja na početno stanje?"))return;if(nav==="practice"){state.practice=newPractice();save()}else{rememberLab(before);lab=newLab()}break;
 case "medium":frag.medium=$("medium").value;fragAction(ok("Vrsta uređaja: "+frag.medium+". Raspored blokova ostaje isti."));break;
 case "fragput":fragAction(fragPut(frag,$("fid").value,Number($("blocks").value)));break;
 case "fragdel":fragAction(fragDelete(frag,$("fid").value));break;
@@ -149,22 +485,481 @@ case "optimize":frag.medium=$("medium").value;fragAction(fragOptimize(frag));bre
 case "fragreset":frag=fragNew();break;
 case "fragprepare":{let medium=$("medium").value;frag=fragNew();frag.medium=medium;for(const x of ["A","B","C"])fragPut(frag,x,6);fragAction(ok("A, B i C upisani po 6 blokova; slobodno 6."));break}
 case "fragfragment":frag=fragPrepare(true,$("medium").value);fragAction(ok("B je obrisana, X upisana u dva odsječka."));break;
-case "mission":activeMission=b.dataset.id;stage=0;exampleStep=0;seqChosen=[];scrollTop();break;
+case "mission":{
+  activeMission=b.dataset.id;
+  const target=MISSIONS.find(x=>x.id===activeMission);
+  stage=missionXP(target)===100?0:[3,2,1,0].find(i=>allowed(target,i));
+  exampleStep=0;seqChosen=stage===1&&support==="guided"?[0]:[];scrollTop();break
+}
 case "missionlist":activeMission=null;scrollTop();break;
-case "stage":if(!m||!allowed(m,+b.dataset.stage))return;stage=+b.dataset.stage;scrollTop();break;
+case "stage":if(!m||!allowed(m,+b.dataset.stage))return;stage=+b.dataset.stage;if(stage===1&&support==="guided"&&!seqChosen.length)seqChosen=[0];scrollTop();break;
 case "exnext":exampleStep=Math.min(m.example.length-1,exampleStep+1);break;
 case "exprev":exampleStep=Math.max(0,exampleStep-1);break;
 case "seq":if(!seqChosen.includes(+b.dataset.i))seqChosen.push(+b.dataset.i);break;
-case "seqclear":seqChosen=[];delete feedback[recordKey(m,"seq")];break;
+case "seqclear":seqChosen=support==="guided"?[0]:[];delete feedback[recordKey(m,"seq")];break;
 case "seqcheck":if(done(m,"seq"))return;if(seqChosen.length!==m.seq.length){feedback[recordKey(m,"seq")]="Složi sve događaje."}else{let correct=seqChosen.every((x,i)=>x===i);recordAnswer(m,"seq",correct,seqChosen.slice());if(!correct)feedback[recordKey(m,"seq")]="Redoslijed nije uzročno ispravan. Vrati se riješenom primjeru, očisti redoslijed i pokušaj ponovno."}break;
 case "experiment":{let i=+b.dataset.i,key=recordKey(m,"exp"+i),prediction=$("pred"+i).value;if(!prediction){feedback[key]="Prije pokretanja odaberi predviđanje.";break}const x=runExp(m,i);state.experiments[key]={condition:i?"B":"A",prediction,firstPrediction:state.experiments[key]?.firstPrediction??prediction,...x,at:new Date().toISOString(),runs:(state.experiments[key]?.runs||0)+1};delete feedback[key];save();break}
-case "check":{let k=b.dataset.k,key=recordKey(m,k);if(done(m,k))return;let qs=k==="transfer"?m.transfer:[k==="core"?m.core:k==="compare"?m.compare:m.checks[+k.slice(-1)]],answers=k==="transfer"?qs.map((q,i)=>draft[recordKey(m,"transfer"+i)]):[draft[key]];if(answers.some(x=>x===undefined))feedback[key]="Odaberi odgovor."+(k==="transfer"?" Na oba pitanja.":"");else{let correct=answers.every((x,i)=>x===qs[i].c);recordAnswer(m,k,correct,answers);if(!correct)feedback[key]="Još nije točno. "+qs.filter((q,i)=>answers[i]!==q.c).map(q=>q.why).join(" ")+" Pokušaj ponovno."}break}
-case "submitpractice":{let x={score:pracScore(),at:new Date().toISOString(),criteria:practicalCriteria(),disks:JSON.parse(JSON.stringify(state.practice.disks))};state.practiceChecks.last=x;state.practiceChecks.best=Math.max(x.score,state.practiceChecks.best||0);state.practiceChecks.history=(state.practiceChecks.history||[]).concat([{score:x.score,at:x.at}]).slice(-100);save();break}
+case "check":{let k=b.dataset.k,key=recordKey(m,k);if(done(m,k))return;let qs=k==="transfer"?m.transfer:[k==="core"?m.core:k==="compare"?m.compare:m.checks[+k.slice(-1)]],answers=k==="transfer"?qs.map((q,i)=>draft[recordKey(m,"transfer"+i)]):[draft[key]];if(answers.some(x=>x===undefined))feedback[key]="Odaberi odgovor."+(k==="transfer"?" Na oba pitanja.":"");else{let correct=answers.every((x,i)=>x===qs[i].c);recordAnswer(m,k,correct,answers);if(!correct)feedback[key]=support==="hard"?"Ponovno razmotri uvjete pokusa. Nakon pokušaja možeš otvoriti trag.":"Još nije točno. "+qs.filter((q,i)=>answers[i]!==q.c).map(q=>q.why).join(" ")+" Pokušaj ponovno."}break}
+case "finishpractice":case "submitpractice":{let x={score:pracScore(),at:new Date().toISOString(),criteria:practicalCriteria(),disks:JSON.parse(JSON.stringify(state.practice.disks))};state.practiceChecks.last=x;if(!state.practiceChecks.bestEvidence||x.score>=state.practiceChecks.bestEvidence.score)state.practiceChecks.bestEvidence=x;state.practiceChecks.best=state.practiceChecks.bestEvidence.score;state.practiceChecks.history=(state.practiceChecks.history||[]).concat([{score:x.score,at:x.at}]).slice(-100);if(a==="finishpractice"){nav="report";scrollTop()}save();break}
 case "export":exportReport();return;
 case "print":window.print();return;
 default:return}
-if(r)logAction(L,r);else if(nav==="practice"&&["pick","pickdisk"].includes(a))save();render()});
+if(r){
+  if(before&&r.ok)rememberLab(before);
+  logAction(L,{ok:r.ok,msg:"Disk "+d.id+" · "+r.msg});
+}else if(nav==="practice"&&["pick","pickdisk"].includes(a))save();
+render();
+if(r&&!r.ok)restoreFields(oldFields);
+if(["pickdisk","pick"].includes(a)&&window.innerWidth<900)jumpTo("inspector");
+if(a==="letter"&&r?.ok&&p.letter&&window.innerWidth<900)jumpTo("files");
+});
 window.addEventListener("message",e=>{if(e.source===window.parent&&e.data?.channel==="pohrana-disks-bridge-v1"&&e.data.type==="measure")announce()});
 if(window.parent!==window&&typeof ResizeObserver!=="undefined")new ResizeObserver(announce).observe(document.body);
+// Uvoz rekonstruira poznata polja. XP, ishod pokusa i bodovi s dokazom
+// uvijek se izvode iz odgovora i virtualnih diskova, ne iz poslanih zbrojeva.
+function restoreDiskReport(obj){return decodeDiskWork(obj,true)}
+function restoreDiskLocal(obj){return decodeDiskWork(obj,false)}
+function decodeDiskWork(obj,report){
+  const check=(ok,message="Zapis je nepotpun ili oštećen.")=>{if(!ok)throw new Error(message)};
+  const object=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+  const number=(x,min=1,max=Number.MAX_SAFE_INTEGER-1)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
+  const text=(x,max)=>typeof x==="string"&&x.length<=max&&!/[\x00-\x1f\x7f]/.test(x);
+  function time(t){
+    check(typeof t==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(t)&&Number.isFinite(Date.parse(t))&&new Date(t).toISOString()===t,"Datum u zapisu nije valjan.");
+    return t;
+  }
+  check(object(obj));
+  if(report){
+    check(obj.app==="Laboratorij pohrane i oporavka · Diskovi i datotečni sustavi","Odaberi JSON izvještaj iz područja Diskovi i datotečni sustavi.");
+    check(typeof obj.version==="string"&&(/^1\.\d+\.\d+$/.test(obj.version)||obj.version===VERSION),"Ovo izdanje izvještaja nije podržano.");
+    check(Array.isArray(obj.missions)&&obj.missions.length===MISSIONS.length&&obj.missions.every(object),"Nedostaju zapisi misija.");
+    time(obj.exportedAt);
+    if(obj.recovery!=null)check(typeof recoveryValid==="function"&&recoveryValid(obj.recovery),"Neispravan zapis pokusa oporavka.");
+  }else check(object(obj.records)&&object(obj.experiments));
+  const name=report?obj.student:obj.name;
+  check(text(name,80)&&(!report||name.trim()),"Nedostaje ispravno ime ili oznaka učenika.");
+  const out=blank(name.trim());
+  out.started=time(obj.started);
+  for(const m of MISSIONS){
+    const src=report?obj.missions.find(row=>row.id===m.id):obj;
+    check(src&&object(src.records)&&(!report||Array.isArray(src.experiments)&&src.experiments.length===2),"Nedostaje zapis misije „"+m.title+"“.");
+    const key=k=>recordKey(m,k);
+    const passed=k=>out.records[key(k)]?.correct===true;
+    const valid=(ok)=>check(ok,"Neispravan odgovor ili slijed rada u misiji „"+m.title+"“.");
+    function take(k,questions,unlocked){
+      const r=src.records[report?k:key(k)];
+      if(r===null||(!report&&r===undefined))return;
+      valid(unlocked&&object(r)&&number(r.attempts));
+      function assess(a){
+        valid(Array.isArray(a));
+        if(k==="seq"){
+          valid(a.length===m.seq.length&&new Set(a).size===a.length&&a.every(i=>number(i,0,a.length-1)));
+          return a.every((v,i)=>v===i);
+        }
+        valid(a.length===questions.length&&a.every((v,i)=>questions[i].opts.includes(v)));
+        return a.every((v,i)=>questions[i].c===v);
+      }
+      const firstCorrect=assess(r.firstAnswer),correct=assess(r.lastAnswer);
+      valid(r.attempts===1?r.firstAnswer.every((x,i)=>x===r.lastAnswer[i]):!firstCorrect);
+      out.records[key(k)]={attempts:r.attempts,firstAnswer:r.firstAnswer.slice(),firstCorrect,correct,lastAnswer:r.lastAnswer.slice(),at:time(r.at)};
+    }
+    take("core",[m.core],true);
+    take("seq",[],passed("core"));
+    for(const i of [0,1]){
+      const e=src.experiments[report?i:key("exp"+i)];
+      if(e===null||(!report&&e===undefined))continue;
+      valid(passed("seq")&&object(e)&&e.condition===(i?"B":"A")&&number(e.runs)&&m.pred.includes(e.prediction)&&m.pred.includes(e.firstPrediction));
+      valid(e.runs>1||e.prediction===e.firstPrediction);
+      out.experiments[key("exp"+i)]={condition:e.condition,prediction:e.prediction,firstPrediction:e.firstPrediction,runs:e.runs,at:time(e.at),...runExp(m,i)};
+    }
+    take("compare",[m.compare],!!(out.experiments[key("exp0")]&&out.experiments[key("exp1")]));
+    m.checks.forEach((q,i)=>take("check"+i,[q],passed("compare")));
+    take("transfer",m.transfer,passed("compare"));
+  }
+
+  function disksFrom(list){
+    const disks=newPractice().disks;
+    const valid=ok=>check(ok,"Provjeri diskove, raspone particija, slova pogona i datoteke u praktičnoj misiji.");
+    valid(Array.isArray(list)&&list.length===disks.length);
+    for(const [i,d] of disks.entries()){
+      const x=list[i];
+      valid(object(x)&&x.id===d.id&&x.capacity===d.capacity&&x.medium===d.medium&&number(x.next)&&Array.isArray(x.parts)&&x.parts.length<=128);
+      if(x.style!==null)valid(init(d,x.style).ok);
+      const ids=new Set();
+      for(const src of x.parts){
+        valid(object(src)&&number(src.id,1,x.next-1)&&!ids.has(src.id)&&number(src.start,0,d.capacity-1)&&number(src.len,1,d.capacity));
+        ids.add(src.id);
+        const {p}=create(d,src.start,src.len);
+        valid(p&&Array.isArray(src.files)&&text(src.label,24)&&typeof src.letter==="string"&&/^[D-Z]?$/.test(src.letter));
+        p.id=src.id;
+        if(src.fs===null){
+          valid(!src.label&&!src.letter&&!src.files.length);
+          continue;
+        }
+        valid(format(d,p,src.fs,src.label).ok&&letter(disks,d,p,src.letter).ok);
+        // Uklanjanje slova ostavlja datoteke na volumenu.
+        const names=new Set();
+        let free=BigInt(p.len)*MIB;
+        for(const f of src.files){
+          valid(object(f)&&text(f.name,64)&&f.name.trim()&&typeof f.bytes==="string"&&/^[1-9]\d{0,10}$/.test(f.bytes));
+          const name=f.name.trim(), lower=name.toLowerCase(), n=BigInt(f.bytes);
+          valid(!names.has(lower)&&n<=free&&(p.fs!=="FAT32"||n<=FATMAX));
+          names.add(lower);free-=n;
+          p.files.push({name,bytes:f.bytes});
+        }
+      }
+      d.next=x.next;
+    }
+    return disks;
+  }
+  const src=report?obj.practical:obj.practice;
+  check(object(src)&&Array.isArray(src.log)&&src.log.length<=100&&src.log.every(x=>text(x,1024)),"Neispravan dnevnik praktične misije.");
+  const work=out.practice;
+  work.disks=disksFrom(src.disks);
+  work.log=src.log.slice();
+  const active=work.disks.find(d=>d.id===src.sel)||work.disks[0];
+  work.sel=active.id;
+  const part=active.parts.find(p=>p.id===src.part);
+  const space=gaps(active);
+  work.part=part?.id??(space.length?null:active.parts[0]?.id??null);
+  work.gap=part?.start??space.find(g=>g.start===src.gap)?.start??space[0]?.start??0;
+  function evidence(row){
+    check(object(row),"Nedostaju dokazi predaje.");
+    const disks=disksFrom(row.disks),criteria=practicalCriteria({disks});
+    return {score:criteria.reduce((n,r)=>n+(r.ok?r.n:0),0),at:time(row.at),criteria,disks};
+  }
+  const submissions=report?src.submissions:obj.practiceChecks;
+  check(object(submissions));
+  if(submissions.last!=null){
+    const last=evidence(submissions.last);
+    const prior=submissions.bestEvidence!=null?evidence(submissions.bestEvidence):last;
+    const bestEvidence=last.score>=prior.score?last:prior;
+    const history=submissions.history??[];
+    check(Array.isArray(history)&&history.length<=100);
+    // U izdanju 1.0 starije predaje imaju samo vrijeme i bodove.
+    // Čuvamo ih u povijesti bez pripisivanja bodova bez dokaza.
+    const rows=history.map((h,i)=>{
+      check(object(h)&&number(h.score,0,30),"Neispravna povijest predaja.");
+      const at=time(h.at);
+      const proof=i===history.length-1&&at===last.at?last:at===bestEvidence.at&&h.score===bestEvidence.score?bestEvidence:null;
+      return {at,score:proof?proof.score:h.score,verified:!!proof};
+    });
+    out.practiceChecks={last,best:bestEvidence.score,bestEvidence,history:rows};
+  }else check(submissions.bestEvidence==null&&submissions.best==null&&(!submissions.history||submissions.history.length===0),"Nedostaje snimka posljednje predaje.");
+  return out;
+}
+let diskImportPending=false;
+async function importDiskFile(file){
+  if(!file||diskImportPending)return;
+  diskImportPending=true;
+  function show(message){
+    const status=$("reportstatus");
+    if(status){status.textContent=message;announce()}
+  }
+  try{
+    if(!file.size||file.size>16*1024*1024){show("Odaberi neprazan JSON izvještaj do 16 MiB.");return}
+    const previous=state;
+    let obj,restored;
+    try{obj=JSON.parse((await file.text()).replace(/^\uFEFF/,""))}
+    catch(e){show("Datoteku nije moguće pročitati kao JSON. Postojeći rad ostaje sačuvan.");return}
+    try{restored=restoreDiskReport(obj)}
+    catch(e){show("Uvoz nije uspio. "+e.message+" Postojeći rad ostaje sačuvan.");return}
+    if(previous!==state||!$("reportstatus"))return;
+    if(!confirm("Uvesti rad za učenika „"+restored.name+"“?\n\nTime se zamjenjuju trenutačni rad i slobodni pokusi u području diskova. Prije zamjene izvezi rad koji želiš zadržati. RAID i sigurnosne kopije ostaju nepromijenjeni.")){
+      show("Uvoz je otkazan. Postojeći rad ostaje sačuvan.");return;
+    }
+    if(typeof recoveryClear==="function")recoveryClear();
+    if(typeof resetWorkspace==="function")resetWorkspace();
+    lab=newLab();frag=fragNew();draft={};feedback={};predDraft={};
+    activeMission=null;stage=0;exampleStep=0;seqChosen=[];
+    state=restored;
+    loadNotice="";
+    if(obj.recovery!=null&&typeof recoveryImport==="function")recoveryImport(obj.recovery);
+    nav="report";save();render();scrollTop();
+    const archived=state.practiceChecks.history?.some(h=>!h.verified&&h.score>state.practiceChecks.best);
+    show("Rad je uvezen. Bodovi su ponovno izračunani iz odgovora i snimki diskova."+(archived?" Stariji viši rezultat bez snimke ostao je u povijesti predaja.":"")+(!storageOK?" Preglednik ne dopušta spremanje. Izvezi rad prije zatvaranja.":""));
+  }finally{diskImportPending=false}
+}
+
+/* Pokus oporavka. Za nastavak rada čuvamo radnje, a diskove i dokaze ponovo izračunavamo. */
+const recoveryLab=(()=>{
+  const key="zljix-diskovi-oporavak-v1", file="mjerenje.csv", copyName=v=>"mjerenje-v"+v+".csv";
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  let owner=null, active=null, warning="", inputNote="";
+  function ensure(value){if(!value)throw Error("Neispravan slijed pokusa oporavka.")}
+  function prepare(id){
+    const d=disk(id,id===1?16384:8192);
+    ensure(init(d,"GPT").ok);
+    for(const l of (id===1?["D","E"]:id===2?[""]:["F"])){
+      const p=create(d,d.parts.length*8192,8192).p;
+      ensure(p&&format(d,p,id===3?"exFAT":"NTFS").ok);
+      if(l)ensure(letter([d],d,p,l).ok);
+    }
+    return d;
+  }
+  // Zapisi su u ASCII kodu. Obje verzije imaju isti naziv na D: i jednak broj bajtova.
+  function sample(v){
+    const content="t_s,T_C\n0,18\n1,"+(v===1?"20":"21")+"\n";
+    return {name:file,bytes:String(content.length),version:v,content};
+  }
+  function same(a,b){
+    return !!(a&&b&&a.bytes===b.bytes&&a.version===b.version&&a.content===b.content&&a.content.length===Number(a.bytes));
+  }
+  function volume(m,id){return m[id]?.parts[0]}
+  function second(m){return m[0]?.parts[1]}
+  function read(p,name=file){return p?.files.find(x=>x.name===name)}
+  function writeCopy(p,src,name=file){
+    ensure(p&&src?.content&&String(src.content.length)===src.bytes);
+    // Član zrcala nema zasebno slovo. Upis dolazi preko logičkog D:.
+    const dest={...p,letter:p.letter||"D",files:p.files.filter(x=>x.name!==name)};
+    ensure(write(dest,name,BigInt(src.bytes)).ok);
+    Object.assign(read(dest,name),{version:src.version,content:src.content});
+    p.files=dest.files;
+    ensure(same(read(p,name),src));
+  }
+  function both(m,src){writeCopy(volume(m,0),src);writeCopy(volume(m,1),src)}
+  function newRun(){
+    const base=[prepare(1),prepare(2),prepare(3)];
+    both(base,sample(1));
+    return {events:[],step:0,base,model:null,trial:0,experiments:[null,null],feedback:null};
+  }
+  const prep=["copy1","edit","copy2","unplug"];
+  function advance(r,action,at){
+    const i=r.trial, x=r.experiments[i], m=r.model||r.base;
+    let message="";
+    if(r.step<4){
+      ensure(action===prep[r.step]);
+      if(action==="copy1"){
+        const src=read(volume(m,0));
+        writeCopy(second(m),src);writeCopy(volume(m,2),src,copyName(1));
+        message="Na E: i F: snimljena je prva verzija. Obje sadrže 20 °C.";
+      }else if(action==="edit"){
+        both(m,sample(2));
+        message="Ispravak na D: promijenio je oba člana zrcala. Ranije kopije na E: i F: i dalje sadrže 20 °C.";
+      }else if(action==="copy2"){
+        writeCopy(volume(m,2),read(volume(m,0)),copyName(2));
+        message="F: sada čuva obje verzije. Na E: je ostala samo prva.";
+      }else{
+        m[2].offline=true;
+        r.model=clone(r.base);
+        message="F: je odspojen. Oba pokusa počinju iz ovog istog stanja.";
+      }
+      r.step++;
+    }else if(!x){
+      ensure(action==="incident-yes"||action==="incident-no");
+      const expected=read(volume(m,0));
+      ensure(expected&&same(expected,read(volume(m,1))));
+      if(i===0){
+        for(const d of [m[0],m[1]])d.parts[0].files=d.parts[0].files.filter(f=>f.name!==file);
+        message="Brisanje se prenijelo na oba člana zrcala. Na E: je stara verzija. Pronađi zadnju ispravnu kopiju i vrati je na D:.";
+      }else{
+        m[0]=null;
+        message="Disk 1 više nije čitljiv. E: je nestao zajedno s njim. D: radi s jednim članom i više nema zalihost.";
+      }
+      const onD=read(volume(m,0))||read(volume(m,1)), onE=read(second(m));
+      r.experiments[i]={
+        id:i?"B":"A",event:i?"kvar diska 1":"brisanje datoteke na D:",
+        predictedReadable:action==="incident-yes",readable:!!onD,
+        afterIncident:{D:onD?.version||null,E:onE?.version||null,Fconnected:!m[2].offline},
+        startedAt:at,expectedVersion:expected.version,attempts:[],verified:false
+      };
+    }else if(x.verified){
+      ensure(!i&&action==="next");
+      r.trial=1;r.model=clone(r.base);
+      message="Početno stanje je ponovljeno. Mijenja se samo događaj.";
+    }else if(action==="connect"){
+      ensure(!i&&!x.pending&&m[2].offline);
+      m[2].offline=false;
+      message="Disk 3 je priključen. F: sadrži dvije verzije istog mjerenja.";
+    }else if(["E","F1","F2"].includes(action)){
+      ensure(!i&&!x.pending&&!x.attempts.some(t=>t.source===action));
+      const src=action==="E"?read(second(m)):!m[2].offline&&read(volume(m,2),copyName(+action[1]));
+      ensure(src);
+      both(m,src);
+      x.pending=action;
+      message="Odabrana verzija vraćena je na D:. Provjeri sadržaj na oba člana zrcala.";
+    }else if(action==="open"){
+      ensure(i&&!x.opened&&!m[0]&&read(volume(m,1)));
+      x.opened=true;
+      message="Datoteka se otvara s diska 2. Završno očitanje iznosi "+temperature(read(volume(m,1)))+".";
+    }else if(action==="replace"){
+      ensure(i&&x.opened&&!m[0]);
+      m[0]=prepare(1);m[0].replacement=true;
+      message="Zamjenski disk je podijeljen i pripremljen. Prvi član zrcala i E: još su prazni.";
+    }else if(action==="rebuild"){
+      ensure(i&&m[0]?.replacement&&!x.pending&&read(volume(m,1)));
+      writeCopy(volume(m,0),read(volume(m,1)));
+      x.pending="disk2";
+      message="Podaci su preslikani s preživjelog diska 2 na zamjenski disk. Provjeri oba člana.";
+    }else{
+      ensure(action==="verify"&&x.pending);
+      // Izvornik prije događaja služi samo kao neovisni kriterij provjere, nikad kao izvor povrata.
+      const target=read(volume(r.base,0)), a=read(volume(m,0)), b=read(volume(m,1));
+      const passed=same(a,target)&&same(b,target);
+      x.attempts.push({source:x.pending,version:a?.version,bytes:a?.bytes,content:a?.content,mirrorMatches:same(a,b),verified:passed,at});
+      delete x.pending;
+      if(passed){
+        x.verified=true;x.verifiedAt=at;
+        message=i?"Zrcalo je obnovljeno. Nova particija E: ostala je prazna jer nije bila dio zrcala.":"Oba člana sada imaju traženu verziju s očitanjem 21 °C. Usporedba sadržaja je uspjela.";
+      }else{
+        r.feedback=fail("Naziv i veličina odgovaraju, ali zadnje je očitanje "+temperature(a)+". Za povrat treba 21 °C. Pokušaj s drugom kopijom.");
+      }
+    }
+    if(message)r.feedback=ok(message);
+    r.events.push({action,at});
+  }
+  function temperature(f){return f?f.content.trim().split(",").pop()+" °C":"—"}
+  function completed(r){return r.experiments.filter(x=>x?.verified).length}
+  function replay(obj){
+    ensure(obj?.schema==="disk-recovery-v1"&&Array.isArray(obj.events)&&obj.events.length<=20);
+    const r=newRun();
+    for(const e of obj.events){
+      ensure(typeof e?.action==="string"&&typeof e.at==="string"&&e.at.length===24&&new Date(e.at).toISOString()===e.at);
+      advance(r,e.action,e.at);
+    }
+    ensure(obj.completed===completed(r));
+    return r;
+  }
+  function describe(r){
+    return {schema:"disk-recovery-v1",completed:completed(r),max:2,experiments:clone(r.experiments),events:clone(r.events)};
+  }
+  function identity(){return JSON.stringify([state.name,state.started])}
+  function store(){
+    try{
+      localStorage.setItem(key,JSON.stringify({owner,report:describe(active)}));
+      warning="";
+    }catch{warning="Pokus nije bilo moguće spremiti. Prije zatvaranja izvezi rad u JSON."}
+  }
+  function currentRun(){
+    if(active&&owner===identity())return active;
+    owner=identity();active=newRun();warning="";inputNote="";
+    try{
+      const data=JSON.parse(localStorage.getItem(key)||"null");
+      if(data?.owner===owner)active=replay(data.report);
+    }catch{warning="Spremljeni pokus nije dostupan. Možeš ga ponoviti ili uvesti valjani izvještaj."}
+    return active;
+  }
+  function reset(){
+    active=null;owner=null;warning="";inputNote="";
+    try{localStorage.removeItem(key)}catch{}
+  }
+  function load(obj){
+    try{
+      const r=replay(obj);
+      owner=identity();active=r;inputNote="";store();return true;
+    }catch{return false}
+  }
+  function act(b){
+    if(!state.name)return;
+    const r=currentRun();
+    inputNote="";
+    let a=b.dataset.action.slice(4);
+    if(a==="incident"){
+      const value=$("recPredict")?.value;
+      if(!["yes","no"].includes(value)){inputNote="Prije događaja odaberi svoje predviđanje.";return}
+      a+="-"+value;
+    }
+    try{
+      const next=clone(r);
+      advance(next,a,new Date().toISOString());
+      active=next;store();
+    }catch{inputNote="Ta radnja sada nije dostupna. Provjeri koji je korak na redu."}
+  }
+  function command(text,what,primary=true){
+    return btn(text,"rec-"+what,"",primary?"primary":"");
+  }
+  function fileInfo(p,name=file){
+    const f=read(p,name);
+    return f?"v"+f.version+" · "+temperature(f)+" · "+f.bytes+" B":"Nema datoteke";
+  }
+  function layout(m){
+    function item(label,p,style="part",name=file){
+      return '<div class="seg '+style+'" style="flex-grow:1"><b>'+label+'</b><span>'+esc(fileInfo(p,name))+'</span></div>';
+    }
+    function card(n,title,desc,slots){
+      return '<div class="disk" style="min-width:0"><strong>Disk '+n+' · '+title+'</strong><div class="small">'+desc+'</div><div class="map">'+slots+'</div></div>';
+    }
+    return '<div class="cards">'+
+      card(1,!m[0]?"Kvar":m[0].replacement?"Zamjenski":"Unutarnji","Dva raspona po 8 GiB",m[0]?item("D: · član 1",volume(m,0))+item("E: · kopija",second(m),"raw"):'<div class="seg blocked" style="flex-grow:1"><b>Disk je nedostupan</b><span>Član 1 i E: nisu čitljivi.</span></div>')+
+      card(2,"Unutarnji","Drugi član istog zrcala · 8 GiB",item("D: · član 2",volume(m,1)))+
+      card(3,"Vanjski","F: · 8 GiB · "+(m[2].offline?"odspojen":"priključen"),m[2].offline?'<div class="seg free" style="flex-grow:1"><b>Odspojena kopija</b><span>Za čitanje priključi disk.</span></div>':item("F: · snimka 1",volume(m,2),"raw",copyName(1))+item("F: · snimka 2",volume(m,2),"raw",copyName(2)))+
+      '</div>';
+  }
+  function comparison(r){
+    const rows=r.experiments.map(x=>'<tr><th>'+x.id+' · '+esc(x.event)+'</th><td>'+(x.predictedReadable?"Da":"Ne")+'</td><td>'+(x.readable?"Čitljiva v2":"Obrisana")+'</td><td>'+(x.afterIncident.E?"Dostupna v1":"Nedostupna")+'</td><td>'+(x.id==="A"?"Povrat s F:":"Obnova s diska 2")+'</td></tr>').join("");
+    return '<h3>Usporedba nakon događaja</h3><div class="scroll"><table><thead><tr><th>Pokus</th><th>Predviđanje za D:</th><th>Datoteka na D:</th><th>Kopija na E:</th><th>Postupak</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="callout good"><b>Oba su pokusa dovršena.</b> Zrcalo je održalo dostupnost nakon kvara jednog diska. Brisanje se prenijelo na oba člana. Ranije snimljena verzija na zasebnom uređaju omogućila je povrat obrisanog rada. Druga particija na istom disku dijeli njegovu sudbinu pri kvaru.</div><div class="tools"><button class="primary" data-nav="report">Moj rad i izvoz</button>'+btn("Ponovi oba pokusa","rec-restart")+'</div>';
+  }
+  function show(){
+    const r=currentRun(), i=r.trial, x=r.experiments[i], m=r.model||r.base;
+    let title="",goal="",buttons="",observation="";
+    if(r.step<4){
+      title="Priprema za oba pokusa · "+(r.step+1)+" / 4";
+      goal=[
+        "Spremi početno mjerenje na E: i na vanjski uređaj F:. Oznaka v1 znači prvu verziju datoteke.",
+        "U tablici je pogreška. Na D: ispravi zadnje očitanje s 20 na 21 °C. Promatraj gdje će se pojaviti v2.",
+        "Sačuvaj ispravak na vanjskom uređaju, uz raniju verziju. Kopiju na E: ostavi nepromijenjenu.",
+        "Odspoji vanjski disk nakon snimanja. Zatim provjeri što se događa pri brisanju i pri kvaru."
+      ][r.step];
+      buttons=command(["Kopiraj v1 na E: i F:","Ispravi mjerenje na D:","Dodaj v2 na F:","Odspoji vanjski disk"][r.step],prep[r.step]);
+    }else{
+      title=i?"Pokus B · kvar diska 1":"Pokus A · brisanje na D:";
+      if(!x){
+        goal=(i?"Disk 1 će otkazati.":"Obrisat ćeš datoteku s D: bez koša za smeće.")+" Hoće li se mjerenje.csv odmah nakon događaja moći otvoriti na D: bez povrata iz kopije?";
+        buttons=selectField("recPredict","Moje predviđanje",[["","Odaberi"],["yes","Da"],["no","Ne"]],"")+command(i?"Simuliraj kvar diska 1":"Obriši mjerenje.csv","incident");
+      }else{
+        observation='<div class="small">Predviđanje za D: <strong>'+(x.predictedReadable?"da":"ne")+'</strong> · odmah nakon događaja <strong>'+(x.readable?"čitljivo":"nečitljivo")+'</strong> · '+(x.predictedReadable===x.readable?"podudara se":"ne podudara se")+'. Predviđanja se ne boduju.</div>';
+        if(x.verified){
+          goal=i?"Usporedi što je nakon svakog događaja ostalo dostupno.":"Datoteka je vraćena i provjerena. Ponovi pokus s istim rasporedom i kopijama, ovaj put uz kvar umjesto brisanja.";
+          if(!i)buttons=command("Prijeđi na pokus B","next");
+        }else if(x.pending){
+          goal="Usporedi naziv, veličinu i sadržaj s ispravljenom verzijom prije događaja. Provjeri i podudarnost članova zrcala.";
+          buttons=command("Provjeri sadržaj i zrcalo","verify");
+        }else if(!i){
+          goal="Vrati mjerenje.csv na D: tako da završno očitanje bude 21 °C. Povrat zamjenjuje trenutačni zapis na D:.";
+          const unused=src=>!x.attempts.some(t=>t.source===src);
+          if(unused("E"))buttons+=command("Vrati s E:","E",false);
+          if(m[2].offline)buttons+=command("Priključi F:","connect");
+          else{
+            if(unused("F1"))buttons+=command("Vrati v1 s F:","F1",false);
+            buttons+=command("Vrati v2 s F:","F2",false);
+          }
+        }else if(!x.opened){
+          goal="Provjeri možeš li otvoriti datoteku preko preostalog člana zrcala.";
+          buttons=command("Otvori mjerenje.csv na D:","open");
+        }else if(!m[0]){
+          goal="Zamijeni neispravan disk praznim diskom istog kapaciteta. Simulator će pripremiti particije kao na izvornom disku.";
+          buttons=command("Zamijeni disk 1","replace");
+        }else{
+          goal="Obnovi zrcalo. Za izvor koristi preživjeli član s posljednjom verzijom mjerenja.";
+          buttons=command("Obnovi zrcalo s diska 2","rebuild");
+        }
+      }
+    }
+    return '<section class="panel"><div class="row"><h2>Od diska do povrata</h2><div class="space"></div><span class="tag '+(completed(r)===2?"good":"")+'">'+completed(r)+' / 2 pokusa</span></div>'+
+      '<p>Datoteka <b>mjerenje.csv</b> nalazi se na D:. Zrcalo RAID 1 zapisuje istu promjenu na dva fizička diska. E: je druga particija na prvom disku. F: je zaseban uređaj za sigurnosne kopije.</p>'+
+      '<p class="small">Prikaz prati jednu datoteku na unaprijed pripremljenim diskovima. Obnova zrcala je pojednostavljena. Zadaci su zasebni i ne mijenjaju XP ni praktične bodove.</p>'+
+      (warning?'<div class="callout warn">'+esc(warning)+'</div>':"")+layout(m)+
+      '<div class="step" id="recovery-step"><h3>'+title+'</h3>'+observation+msg(r.feedback)+'<p>'+goal+'</p>'+
+      (buttons?'<div class="tools">'+buttons+'</div>':"")+
+      (inputNote?'<div class="callout warn" role="status">'+esc(inputNote)+'</div>':"")+
+      '</div>'+(completed(r)===2?comparison(r):"")+'</section>';
+  }
+  return {show,act,reset,load,report:()=>describe(currentRun()),valid:obj=>{try{replay(obj);return true}catch{return false}}};
+})();
+function renderRecovery(){return recoveryLab.show()}
+function recoveryAction(b){recoveryLab.act(b)}
+function recoveryReport(){return recoveryLab.report()}
+function recoveryClear(){recoveryLab.reset()}
+function recoveryValid(obj){return recoveryLab.valid(obj)}
+function recoveryImport(obj){return recoveryLab.load(obj)}
+
+if(window.parent!==window)document.body.classList?.add("embedded");
+try{
+  const raw=localStorage.getItem(KEY);
+  if(raw)state=restoreDiskLocal(JSON.parse(raw));
+}catch(e){
+  storageOK=false;
+  loadNotice="Prethodni zapis ne može se učitati. Ako imaš JSON izvještaj, vrati ga kroz Moj rad. Pokretanje novog učeničkog rada zamijenit će nečitljiv zapis.";
+}
 render();
 </script></body></html>

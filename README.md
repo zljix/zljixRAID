@@ -1,4 +1,4 @@
-# Laboratorij pohrane i oporavka · 2.1.0
+# Laboratorij pohrane i oporavka · 2.2.0
 
 Zajednički nastavni laboratorij na hrvatskom za **RAID i dostupnost podataka**, **sigurnosne kopije i povrat** te **diskove i datotečne sustave**. Učenik prati mehanizam, predviđa ishod, uspoređuje uvjete i provjerava razumijevanje.
 
@@ -18,7 +18,7 @@ Repozitorij i Pages adresa ostaju `zljixRAID` radi postojećih poveznica. Nova k
 | --- | --- | --- |
 | RAID i dostupnost | RAID 0, 1, 5, 6 i 10; šest diskova; kapacitet, paritet, kvarovi i rekonstrukcija | 6 misija, do 600 XP; opažanja, prvi odgovori i JSON izvještaj |
 | Sigurnosne kopije i povrat | Puna, inkrementalna i diferencijalna kopija; dnevne verzije, brisanje, izgubljena kopija, pohrana i ciljevi RPO/RTO | 6 misija, 16 uvjeta pokusa, do 600 XP; zaseban završni izazov /100, JSON izvoz i uvoz |
-| Diskovi i datotečni sustavi | MBR/GPT, nealokirani prostor, particije i volumeni, FAT32/exFAT/NTFS, slova pogona, veličine datoteka i fragmentacija | 6 misija, 12 uvjeta A/B, do 600 XP; praktična misija /30, JSON izvještaj i ispis |
+| Diskovi i datotečni sustavi | MBR/GPT, nealokirani prostor, particije i volumeni, FAT32/exFAT/NTFS, slova pogona, promjene veličine, kopiranje, premještanje i fragmentacija | 6 misija, 12 uvjeta A/B, do 600 XP, praktična misija /30, dva dodatna pokusa oporavka, JSON izvoz i uvoz te ispis |
 
 Odabir područja je pri vrhu stranice. Prebacivanje ne pokreće ponovno otvoreni simulator i ne briše njegove radne odabire. Sva tri područja imaju vlastiti pregled **Moj rad**; bodovi se ne zbrajaju u zajedničku ocjenu i imena se ne spajaju automatski.
 
@@ -36,7 +36,16 @@ Nema servisnog radnika/PWA. Za pouzdan offline rad treba preuzeti HTML. Mobilni 
 
 Polazište je [zljixOS — NASTAVA.md](https://github.com/zljix/zljixOS/blob/main/source/NASTAVA.md). Svaka misija slijedi **Razumij → Pogledaj primjer → Isprobaj → Provjeri**. Učenik prvo upoznaje pojmove, prati riješeni slučaj, predviđa i izvodi sve uvjete pokusa pa odgovara na novi slučaj s ishodom i razlogom.
 
-U RAID i backup području vođeno, samostalno i izazovno učenje imaju iste ciljeve i bodove, uz različitu pomoć. Područje diskova koristi jednu vođenu putanju s istim metodičkim slijedom i povratnom informacijom nakon pokušaja. Pogrešna predviđanja ne kažnjavaju se. Ponavljanje već dovršenog zadatka ne umnaža XP. Završni izazov sigurnosnih kopija prikazuje rezultat tek nakon predaje; ponovljeni pokušaj koristi istu banku i nije neovisni standardizirani ispit.
+U RAID i backup području vođeno, samostalno i izazovno učenje imaju iste ciljeve i bodove, uz različitu pomoć. Za diskove također možeš izabrati vođeni rad (dva odgovora i početak redoslijeda), samostalni rad (trag na zahtjev) ili izazovni rad (trag nakon pokušaja). Promjena pomoći čuva bodove. Nedovršena misija otvara se na prvom neriješenom koraku. Pogrešna predviđanja ne kažnjavaju se. Ponavljanje već dovršenog zadatka ne umnaža XP. Završni izazov sigurnosnih kopija prikazuje rezultat tek nakon predaje; ponovljeni pokušaj koristi istu banku i nije neovisni standardizirani ispit.
+
+## Brzi početak za učenike
+
+1. Na kartici **Diskovi i datotečni sustavi** odaberi **Upravljanje diskovima**. Na disku 1 odaberi GPT, inicijaliziraj ga, upiši 12288 MiB i stvori particiju. Formatiraj je kao NTFS i dodijeli slobodno slovo. Zapiši datoteku od 5 GiB. Usporedi slobodno mjesto na volumenu s nealokiranim prostorom na disku.
+2. U izborniku **Primjer za istraživanje** učitaj **A · susjedni prostor**. U rubrici **Promjena veličine** pokušaj proširiti D: za 4096 MiB. Ponovi s **B · razdvojeni prostor**. U oba je primjera ukupno 12 GiB nealokirano. Objasni ulogu položaja E:.
+3. Učitaj **Video od 5 GiB**. Pokušaj kopirati ili premjestiti video na E:. Prije promjene formata provjeri što se nalazi na oba volumena. Pripremi prazan E: za prihvat velike datoteke pa ponovno pokušaj kopiranje s D:. **Poništi radnju** u slobodnom radu vraća do 20 prethodnih stanja (uključujući učitavanje primjera).
+4. Na kartici **Fragmentacija** pripremi fragmentiranu datoteku X. Usporedi optimizaciju HDD-a i SSD-a. Prođi šest **Misija učenja** i **Praktičnu provjeru**. Predaj rezultat nakon provjere svih kriterija.
+5. U kartici **Od diska do povrata** pripremi dvije verzije mjerenja i odspoji vanjski disk. Predvidi ishod brisanja i kvara, provjeri sadržaj vraćene datoteke te obnovi zrcalo nakon zamjene uređaja. Usporedi dostupnost D: i E: u oba pokusa.
+6. Otvori **Moj rad** i izvezi JSON. Na drugom računalu otvori područje diskova, odaberi **Moj rad** i uvezi taj JSON. Uvoz traži potvrdu prije zamjene postojećeg rada. Za novog učenika odaberi **Novi učenik** tek nakon što si spremio rad.
 
 ## Model diskova i datotečnih sustava
 
@@ -46,6 +55,10 @@ Simulator upravlja isključivo virtualnim podatkovnim diskovima. Ne pristupa fiz
 - Stvaranje particije ostavlja je u RAW stanju. Formatiranjem nastaje datotečni sustav, a pridruživanjem jedinstvenog slova od D: do Z: pristup volumenu. Uklanjanje slova čuva sadržaj; brisanje particije ili formatiranje u modelu uklanja pristup postojećim datotekama.
 - FAT32 ograničava jednu datoteku na točno 4 GiB − 1 B. exFAT i NTFS dopuštaju veće datoteke ako ima dovoljno prostora. Model zanemaruje metapodatke, poravnanje, klastere i zasebna ograničenja alata za formatiranje.
 - Fragmentacija prikazuje 24 logička bloka i broj odsječaka datoteke. Defragmentacija HDD-a preslaguje blokove bez promjene sadržaja ili slobodnog kapaciteta. Simulirana SSD optimizacija/TRIM ne preslaguje blokove i nije mjerenje stvarnog uređaja.
+
+- [Smanjivanje](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/shrink-a-basic-volume) skraćuje NTFS ili praznu RAW particiju s desne strane. Model zadržava sve datoteke i najmanje 1 MiB particije. Ne modelira nepremjestive datoteke. [Proširenje](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume) je među ponuđenim sustavima dostupno za NTFS i troši samo susjedni nealokirani raspon desno na istom osnovnom disku.
+- Kopiranje provjerava odredišni format, zauzetost naziva i preostali kapacitet. Premještanje uklanja izvor tek nakon uspješnog upisa. Učenik može zadati veličinu u B, KiB, MiB ili GiB. Uobičajene nedopuštene znakove i nazive za Windows simulator odbija. Model koristi jedan direktorij i najviše 64 znaka po nazivu.
+- U dodatnom zadatku **Od diska do povrata** D: je zrcalo s dva člana, E: zaseban raspon prvog diska i F: odvojivi treći uređaj. Pokusi započinju iz istog stanja. A provjerava povrat obrisane datoteke iz točne verzije. B traži čitanje s preostalog člana, zamjenu uređaja, obnovu zrcala i usporedbu oba člana. Za v1 i v2 razlikuje se sadržaj uz isti broj bajtova. Početno stanje služi provjeri. Izvori oporavka su samo stvarno dostupne simulirane kopije i preživjeli član. Ovaj je pokus zaseban nastavni model s jednom datotekom.
 
 Šest misija vodi od inicijalizacije do fragmentacije. Prije oba uvjeta pokusa učenik predviđa ishod bez bodovanja, zatim uspoređuje opažanja i provjerava novi slučaj kroz ishod i razlog. Točan cilj zaključava se; ispravci ne umanjuju osvojive bodove. Izvoz odvojeno prikazuje točnost prvih odgovora, broj pokušaja i prvi/zadnji zabilježeni odabir predviđanja.
 
@@ -83,9 +96,15 @@ U RAID području ime se unosi kroz **Moj rad**, a JSON je izvještaj za predaju;
 
 Područje sigurnosnih kopija ima početni unos imena ili dogovorene oznake, **Novi učenik**, JSON izvoz/uvoz, nastavak završnog izazova i ispis. Slobodni simulator može se koristiti bez imena. Odabiri slobodnog simulatora traju tijekom otvorene sesije; nakon ponovnog otvaranja započinju iz početnog stanja.
 
-Područje diskova sprema rezultate misija i stanje praktične misije u lokalnu pohranu. Slobodni simulator diskova i fragmentacije traje u trenutačnoj sesiji. JSON izvoz služi predaji; uvoz diskovnog izvještaja nije implementiran. Promjena učenika briše samo napredak tog područja nakon potvrde.
+Područje diskova sprema rezultate misija i stanje praktične misije u lokalnu pohranu. Slobodni simulator diskova i fragmentacije traje u trenutačnoj sesiji. JSON izvještaj diskova vraća odgovore, izvedene pokuse, stanje praktičnih diskova, snimke predaja i napredak dodatnog zadatka oporavka. Nepredani odgovori nisu dio izvještaja. Pri uvozu v1.0 i v1.1 provjeravaju se koraci, odgovori i snimke diskova te ponovno izračunavaju bodovi. Od v1.1 čuvaju se snimke najbolje i zadnje predaje. Stariji viši rezultati bez snimke ostaju vidljivi u povijesti kao sažetak. Za dodatni zadatak služi zasebni ključ `zljix-diskovi-oporavak-v1` vezan uz početak rada učenika. Promjena učenika nakon potvrde uklanja i taj lokalni napredak. Broj dovršenih pokusa (0–2) prikazuje se odvojeno od XP i praktičnih bodova.
 
 Aplikacija ne šalje imena ni odgovore na poslužitelj. Lokalni zapisi mogu se promijeniti; XP i ime nisu službena ocjena, autentikacija ili dokaz samostalnosti. Prije zamjene učenika sačuvaj njegov izvještaj.
+
+## Promjene u 2.2.0
+
+- Dovršeno područje diskova (samostalno izdanje 1.1.0) s koracima za odabrani raspon, promjenom veličine, radom s datotekama i pripremljenim primjerima.
+- Dodana tri oblika pomoći, nastavak misija, provjera uvezenih rezultata i dvije povezane simulacije povrata s dokazima.
+- Zadržane tri poveznice cijelog laboratorija, izvorne RAID i backup aktivnosti i prethodni ključevi napretka.
 
 ## Promjene u 2.1.0
 
@@ -126,6 +145,9 @@ GitHub Pages objavljuje granu `main`, mapu `/`. Promjena aplikacije i preuzimanj
 - `node tests/verify.cjs`: postojeće RAID provjere rekonstrukcije, učeničkih misija i čistog izvoza.
 - `node tests/disk-model.cjs`: 199 provjera diskovnog modela i 70 provjera događaja, svih misija, praktične misije i izvoza u simuliranom DOM okruženju. To nije vizualni test preglednika.
 - `node tests/backup-model.cjs`: 5.671 provjera kopija, svih podskupova odabira i kombinacija gubitaka, brisanja i obnove iz neovisnog kataloga.
+- `node tests/workspace.cjs` provjerava radne primjere, granične veličine, kopiranje, premještanje, razine pomoći i uvoz obaju pokusa oporavka.
+- `node tests/recovery.cjs` provjerava obje vrste gubitka, pogrešne verzije, zamjenu diska, obnovu, ponovnu izgradnju stanja i rad bez lokalnog spremanja.
+- `node tests/disk-import.cjs` provjerava stariji format izvještaja, bodovanje iz dokaza i odbijanje neispravnog uvoza bez promjene rada.
 - `tests/integration.py`: Playwright provjera prebacivanja područja, očuvanja napretka, čistog preuzimanja, rada bez mreže i mobilnog prikaza. Potrebni su Python, Playwright i Chromium; putanja preglednika može se zadati varijablom `BROWSER_EXECUTABLE`.
 
 Testovi pri izradi sigurnosnih kopija dodatno su obuhvatili 626 DOM provjera i 50 provjera u pregledniku kroz cijeli učenički tijek. Testovi ne predstavljaju mjerenje stvarnih diskova ili vremena oporavka.
